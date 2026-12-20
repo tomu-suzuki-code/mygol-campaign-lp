@@ -226,6 +226,8 @@ function health(env) {
   const info = (v) => ({ set: typeof v === "string" && v.length > 0, length: typeof v === "string" ? v.length : 0 });
   return json({
     worker: env.WORKER_LABEL || "",
+    // いつデプロイされた版か（Cloudflare が付ける番号と日時）
+    version: env.CF_VERSION_METADATA ? { id: env.CF_VERSION_METADATA.id, deployed_at: env.CF_VERSION_METADATA.timestamp } : null,
     secrets: {
       SLACK_WEBHOOK_URL: {
         ...info(env.SLACK_WEBHOOK_URL),

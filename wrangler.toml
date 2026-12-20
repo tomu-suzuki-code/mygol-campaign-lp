@@ -20,6 +20,10 @@ run_worker_first = ["/api/*", "/"]
 [observability]
 enabled = true
 
+# デプロイされた版の番号と日時（テストの /api/health に表示）
+[version_metadata]
+binding = "CF_VERSION_METADATA"
+
 # ---------- 本番 ----------
 # 本番の公開手順のときに、下の routes の「#」を外します（今は外さないでください）
 workers_dev = false
@@ -58,6 +62,9 @@ META_PIXEL_ID = "1461672081667693"
 META_GRAPH_VERSION = "v27.0"
 # イベントマネージャの「テストイベント」画面に出るコードを入れると、テストの CV がそこに表示されます
 META_TEST_EVENT_CODE = ""
+
+[env.test.version_metadata]
+binding = "CF_VERSION_METADATA"
 
 [[env.test.ratelimits]]
 name = "ENTRY_RATE_LIMITER"

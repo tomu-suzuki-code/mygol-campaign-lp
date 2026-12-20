@@ -67,6 +67,14 @@ npx wrangler secret list --env test
 3. `src/index.js` の `CAMPAIGNS` に足す
 4. ページの選択肢を変えたら `node scripts/sync-options.mjs newyear-2028` で設定に写す
 
+## デプロイ（公開）
+
+テスト環境は Cloudflare の Workers Builds で GitHub とつながっています。
+ブランチ `claude/sweet-brahmagupta-7kh118` にプッシュすると、自動で `npx wrangler deploy --env test` が実行されます（手で実行する必要はありません）。
+反映されたかは `https://<テストURL>/api/health` の `version.deployed_at`（デプロイ日時）で分かります。
+
+本番（`mygol-campaign-lp`）はまだ GitHub とつないでいません。公開のときにつなぎます。
+
 ## テスト
 
 ```bash
