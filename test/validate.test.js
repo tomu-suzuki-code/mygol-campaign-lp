@@ -6,7 +6,7 @@ import c from "../src/campaigns/newyear-2027.js";
 const now = new Date("2026-12-20T03:00:00Z");
 const base = () => ({
   name: "山田 太郎", tel: "090-1234-5678", email: "taro@example.com",
-  stores: ["マイゴル浅草店"], date1: "2027-01-10", time1: "10:00〜12:00",
+  stores: ["マイゴル浅草店"], date1: "2027-01-10", time1: "9:00〜11:00",
   date2: "", time2: "", date3: "", time3: "",
   worries: ["スイングフォームを改善したい"], worry_other: "", detail: "",
   pro_choice: "自分でレッスンプロを選びたい", pro: "山口 琢馬", agree: true, privacy: true,
@@ -29,6 +29,7 @@ test("プライバシー同意がないと止まる", () => {
 test("リストにない店舗・時間帯は止まる", () => {
   assert.equal(validateEntry({ ...base(), stores: ["存在しない店"] }, c, now).ok, false);
   assert.equal(validateEntry({ ...base(), time1: "23:00〜24:00" }, c, now).ok, false);
+  assert.equal(validateEntry({ ...base(), time1: "8:00〜10:00" }, c, now).ok, false);
 });
 test("担当外のプロは止まる", () => {
   assert.equal(validateEntry({ ...base(), pro: "大沼 裕介" }, c, now).ok, false);
