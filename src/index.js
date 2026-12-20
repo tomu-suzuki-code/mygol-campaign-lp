@@ -41,7 +41,8 @@ export default {
     const url = new URL(request.url);
 
     if (url.pathname === "/") {
-      return Response.redirect("https://mygol.golf/", 302);
+      // アドレスのトップだけを開いた人は、開催中のキャンペーンページへ（次のキャンペーンのときに書き換える）
+      return Response.redirect(new URL("/newyear-2027/", url).toString(), 302);
     }
 
     if (url.pathname === "/api/health" && env.ENABLE_HEALTH === "1") {
