@@ -49,8 +49,8 @@ workers_dev = true
 preview_urls = false
 
 [env.test.vars]
-# テスト用のURL（〜.workers.dev）が決まったら、そのホスト名をここに入れます
-ALLOWED_HOSTNAMES = ""
+# テスト用のURLのホスト名（wrangler deploy --env test の出力から）
+ALLOWED_HOSTNAMES = "mygol-campaign-lp-test.kohei-oishi.workers.dev"
 SLACK_LABEL = "[テスト]"
 WORKER_LABEL = "test"
 ENABLE_HEALTH = "1"
