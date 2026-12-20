@@ -86,3 +86,11 @@ test("会員ではない方は会員専用の店舗を選べない", () => {
   assert.equal(validateEntry({ ...base(), member: non, stores: ["マイゴルフレンジ恵比寿"], pro_choice: "マイゴルにお任せしたい" }, c, now).ok, false);
   assert.equal(validateEntry({ ...base(), stores: ["マイゴルフレンジ恵比寿"], pro_choice: "マイゴルにお任せしたい" }, c, now).ok, true);
 });
+
+import { slackMentions } from "../src/index.js";
+test("Slack のメンションの形", () => {
+  assert.equal(slackMentions(""), "");
+  assert.equal(slackMentions("U012AB3CD, S0614TZR7"), "<@U012AB3CD> <!subteam^S0614TZR7>");
+  assert.equal(slackMentions("here"), "<!here>");
+  assert.equal(slackMentions("<!channel>, 山田"), "");
+});

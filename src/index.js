@@ -197,11 +197,29 @@ function weekday(ymd) {
   return `${Number(mo)}/${Number(d)}（${w}）`;
 }
 
+// SLACK_MENTION（カンマ区切り）を Slack のメンションの形にする
+//   U… / W…（人のメンバーID）→ <@U…>　S…（ユーザーグループID）→ <!subteam^S…>　here / channel → <!here> / <!channel>
+export function slackMentions(value) {
+  return String(value || "")
+    .split(",")
+    .map((x) => x.trim())
+    .filter(Boolean)
+    .map((x) => {
+      if (/^[UW][A-Z0-9]{2,}$/.test(x)) return `<@${x}>`;
+      if (/^S[A-Z0-9]{2,}$/.test(x)) return `<!subteam^${x}>`;
+      if (x === "here" || x === "channel") return `<!${x}>`;
+      return "";
+    })
+    .filter(Boolean)
+    .join(" ");
+}
+
 function buildSlackText(campaign, d, env) {
   const received = new Date(Date.now() + 9 * 3600 * 1000).toISOString().replace("T", " ").slice(0, 16);
   const label = env.SLACK_LABEL ? `${env.SLACK_LABEL} ` : "";
+  const mention = slackMentions(env.SLACK_MENTION);
   const lines = [
-    `:tada: ${esc(label)}*${esc(campaign.title)}* に新しいお申し込みがありました`,
+    `${mention ? mention + " " : ""}:tada: ${esc(label)}*${esc(campaign.title)}* に新しいお申し込みがありました`,
     `受付日時：${received}（日本時間）`,
     "",
     `*氏名*：${esc(d.name)}`,

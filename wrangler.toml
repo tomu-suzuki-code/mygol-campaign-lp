@@ -35,6 +35,8 @@ preview_urls = false
 [vars]
 ALLOWED_HOSTNAMES = "campaign.mygol.golf"
 SLACK_LABEL = ""
+# 通知でメンションする相手（カンマ区切り）。人のメンバーID（U…）、ユーザーグループID（S…）、here、channel。空ならメンションなし
+SLACK_MENTION = ""
 WORKER_LABEL = "production"
 META_PIXEL_ID = "1461672081667693"
 META_GRAPH_VERSION = "v27.0"
@@ -56,6 +58,7 @@ preview_urls = false
 # テスト用のURLのホスト名（wrangler deploy --env test の出力から）
 ALLOWED_HOSTNAMES = "mygol-campaign-lp-test.kohei-oishi.workers.dev"
 SLACK_LABEL = "[テスト]"
+SLACK_MENTION = ""
 WORKER_LABEL = "test"
 ENABLE_HEALTH = "1"
 META_PIXEL_ID = "1461672081667693"
