@@ -246,8 +246,8 @@
     border:1px solid #f6eedd;border-top:none;border-radius:0 0 6px 6px;
     padding:10px;background:var(--cream);gap:10px;
   }
-  .store .pro{grid-template-columns:72px 1fr !important;gap:6px 12px;padding:12px;align-items:center}
-  .store .pro .photo{width:72px !important;height:90px !important}
+  .store .pro{grid-template-columns:80px 1fr !important;gap:6px 12px;padding:12px;align-items:center}
+  .store .pro .photo{width:80px !important;height:80px !important}
   .store .pro .name{border-bottom:none;padding-bottom:0}
   .store .pro .pro-info{margin-top:2px}
   .store .pro .pro-msg{grid-column:1/-1;margin-top:4px}
@@ -781,7 +781,7 @@ fbq('track', 'PageView');
 
     <div class="areas">
       <!-- 構成：エリア（details.area）→ 都道府県（details.pref）→ 店舗（details.store）→ プロカード（div.pro）
-           写真があるとき：<div class="photo no-photo" aria-hidden="true"></div> を <div class="photo"><img src="写真URL" alt="氏名"></div> に差し替え
+           写真があるとき：<div class="photo no-photo" aria-hidden="true"></div> を <div class="photo"><img src="写真URL" alt="氏名" loading="lazy"></div> に差し替え（写真は正方形 1:1）
            資格（ある人だけ）：名前の下（<div class="name">…</div> のすぐ後）に <dl class="pro-info"><dt>資格</dt><dd>資格名</dd></dl>
            ひとこと（全員・40〜50文字まで）：カードの下に横幅いっぱいで出すため、名前を囲む <div> の外（div.pro の最後）に <p class="pro-msg">ひとこと</p>
            ない項目は書かない（空欄や「なし」は入れない） -->
