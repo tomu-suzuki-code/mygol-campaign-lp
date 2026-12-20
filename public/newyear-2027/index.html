@@ -791,6 +791,7 @@ fbq('track', 'PageView');
       <li>
         <h3>お申し込み・LINE登録</h3>
         <p>ページ下部のお申し込みフォームから、ご希望の店舗と日時を選んでお申し込みください。日時は<b>お申し込み日の2日後以降</b>からお選びいただけます。お支払いは、LINEで日程確定のご連絡をする際にご案内いたします（LINEをご利用でない方には、メールまたはSMSでご案内します）。</p>
+        <p>レッスンプロとの日程調整をLINEで行うため、フォームの送信後、<b>公式LINEでフルネームをお送りいただいた時点で、お申し込み完了</b>となります。</p>
       </li>
       <li>
         <h3>日程調整・ご予約確定</h3>
@@ -1516,6 +1517,7 @@ fbq('track', 'PageView');
     <h2 class="sec-title"><span class="en">NOTICE</span>注意事項</h2>
     <ul class="notes">
       <li>お申し込みは2026年12月28日（月）〜2027年1月29日（金）の期間に限ります。お申し込み期間を過ぎてのお申し込みはお受けできませんので、ご了承ください。</li>
+      <li><b>フォームの送信後、公式LINEでフルネームをお送りいただいた時点で、お申し込み完了となります。</b>レッスンプロとの日程調整をLINEで行うためです（LINEをご利用でない方は、メールまたはSMSでご連絡いたします）。</li>
       <li>受講期間は2027年1月3日（日）〜1月31日（日）です。期間外は通常料金となります。</li>
       <li>キャンペーン価格のご利用は、レッスンプロごとにお一人さま1回までです（複数のレッスンプロを1回ずつ受講することは可能です）。</li>
       <li>会員の方・非会員の方どちらもご利用いただけます（一部の店舗は会員の方のみとなります。対象プロ一覧では「会員限定」と表示しています）。</li>
@@ -1712,15 +1714,14 @@ fbq('track', 'PageView');
 
       <p class="form-error" id="form-error" role="alert" hidden></p>
       <button type="submit" class="btn">この内容で申し込む<span class="arrow">›</span></button>
-      <p class="after-note">送信後、<b>お申し込み完了画面より公式LINEを友だち登録し、トーク画面にフルネームを送って</b>日程確定のご連絡をお待ちください。この時点ではご予約は確定していません。</p>
+      <p class="after-note">レッスンプロとの日程調整をLINEで行うため、フォームの送信後、<b>公式LINEでフルネームをお送りいただいた時点で、お申し込み完了</b>となります。送信後すぐに、公式LINEの友だち登録とフルネームの送信をお願いします。</p>
     </form>
     <div class="form-done" id="form-done" hidden>
       <span class="done-check" aria-hidden="true"></span>
-      <p class="form-done-title">お申し込み完了</p>
-      <p class="form-done-sub">お申し込み内容は送信済みです。</p>
-      <div class="done-alert"><span class="alert-icon">!</span><p>まだご予約確定ではございません。</p></div>
-      <p class="done-q">LINE登録はお済みですか？</p>
-      <p class="done-text"><span class="nb">まだの方は公式LINEを友だち登録し、</span><span class="nb">トーク画面より</span><br><b>フルネームを“必ず”お送りください。</b></p>
+      <p class="form-done-title">あと1ステップで完了です</p>
+      <p class="form-done-sub">フォームの送信は完了しました。</p>
+      <div class="done-alert"><span class="alert-icon">!</span><p><span class="nb">まだお申し込みは</span><span class="nb">完了していません。</span></p></div>
+      <p class="done-text"><span class="nb">レッスンプロとの日程調整のため、</span><br><b><span class="nb">公式LINEでフルネームを</span><span class="nb">お送りいただいた時点で、</span><span class="nb">お申し込み完了</span></b><span class="nb">となります。</span></p>
       <a class="done-line" href="https://lin.ee/ufuEt71" target="_blank" rel="noopener">公式LINEを友だち登録する<span class="arrow">›</span></a>
       <a class="form-again" href="#" id="form-again">別のプロのレッスンを追加で申し込む場合はこちら</a>
     </div>
@@ -1753,16 +1754,16 @@ fbq('track', 'PageView');
     </div>
     <div class="done-alert">
       <span class="alert-icon">!</span>
-      <p id="done-title">まだご予約確定ではございません。</p>
+      <p id="done-title"><span class="nb">まだお申し込みは</span><span class="nb">完了していません。</span></p>
     </div>
-    <p class="done-text"><span class="nb">公式LINEより</span><span class="nb">日程調整等のご連絡を</span><span class="nb">いたしますので、</span><span class="nb">トーク画面より</span><br><b>フルネームを“必ず”お送りください。</b></p>
+    <p class="done-text"><span class="nb">レッスンプロとの日程調整を</span><span class="nb">LINEで行うため、</span><br><b><span class="nb">公式LINEでフルネームを</span><span class="nb">お送りいただいた時点で、</span><span class="nb">お申し込み完了</span></b><span class="nb">となります。</span></p>
     <ol class="done-steps">
       <li><span>1</span>公式LINEを友だち登録</li>
       <li><span>2</span>トーク画面にフルネームを送信</li>
       <li><span>3</span>日程確定のご連絡をお待ちください</li>
     </ol>
     <a class="done-line" href="https://lin.ee/ufuEt71" target="_blank" rel="noopener">公式LINEを友だち登録する<span class="arrow">›</span></a>
-    <p class="done-note">※お送りいただけない場合、ご予約ができないことがあります。</p>
+    <p class="done-note">※フルネームが届かない場合、日程の調整ができないため、お申し込みは完了となりません。</p>
     <a class="done-back" href="#" id="done-back">ページに戻る</a>
   </div>
 </div>
