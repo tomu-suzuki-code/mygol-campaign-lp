@@ -258,5 +258,6 @@ function health(env) {
     rate_limiter: !!env.ENTRY_RATE_LIMITER,
     meta: { pixel_id: env.META_PIXEL_ID || "", graph_version: env.META_GRAPH_VERSION || "", test_event_code_set: !!env.META_TEST_EVENT_CODE },
     allowed_hostnames: allowedHosts(env),
+    slack_mention: slackMentions(env.SLACK_MENTION),
   });
 }

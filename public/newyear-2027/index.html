@@ -425,6 +425,9 @@
   .points dt{background:#f6eedd;font-weight:700;font-size:13px;color:var(--red-dark)}
   .points dd{font-size:14px}
   .points dl > :nth-last-child(-n+2){border-bottom:none}
+  .points .price-row{font-size:17px;font-weight:700;color:var(--red)}
+  .points .fee-note{display:inline-block;margin-top:4px;font-size:12px;font-weight:700;color:var(--red-dark)}
+  .pros-link{text-align:center;margin-bottom:4px}
   .points .big{font-family:var(--serif);font-size:22px;color:var(--red);font-weight:700}
   .note-sm{font-size:12px;color:var(--muted)}
   .highlight{
@@ -673,18 +676,10 @@ fbq('track', 'PageView');
   <!-- 2. キャンペーンの要点 -->
   <section id="summary">
     <h2 class="sec-title"><span class="en">CAMPAIGN</span>キャンペーンの内容</h2>
-    <div class="pochi compact">
-      <span class="label">お年玉価格</span>
-      <p class="lead">対象プロのレッスン（50分）が</p>
-      <p class="price"><span class="pre">一律</span><span class="num">3,000</span><span class="yen">円</span></p>
-      <p class="tax">（税込）</p>
-      <p class="discount">通常マンツーマンレッスンから<br><b>最大7,000円割引<span class="ex">！？</span></b></p>
-      <p class="regular"><span class="nb">キャンペーン中は、</span><span class="nb">対象のプロであれば</span><span class="nb">一律同じ料金です</span></p>
-      <p class="facility">※マイゴルのプランに登録していない方は、<br><strong>別途施設利用料金がかかります。</strong></p>
-      <a class="btn-sm" href="#pros">対象のプロを確認する<span class="arrow">›</span></a>
-    </div>
-    <div class="points" style="margin-top:18px">
+    <div class="points">
       <dl>
+        <dt>料金</dt>
+        <dd><span class="price-row">一律3,000円</span>（税込）<br><span class="note-sm">対象のプロであれば、どのプロでも同じ料金です</span><br><span class="fee-note">※会員ではない方は、別途施設利用料金がかかります（店舗ごとに異なります）</span></dd>
         <dt>内容</dt>
         <dd>インドアでのマンツーマンレッスン（50分）</dd>
         <dt>申込期間</dt>
@@ -699,6 +694,7 @@ fbq('track', 'PageView');
         <dd>レッスンプロごとに1回まで</dd>
       </dl>
     </div>
+    <p class="pros-link"><a class="btn-sm" href="#pros">対象のプロを確認する<span class="arrow">›</span></a></p>
     <div class="highlight">
       ご利用は<b>プロごとに1回</b>なので、<b>気になるプロを何人か受け比べる</b>こともできます。自分に合うプロを見つけるチャンスです。
     </div>
