@@ -32,6 +32,8 @@ preview_urls = false
 ALLOWED_HOSTNAMES = "campaign.mygol.golf"
 SLACK_LABEL = ""
 WORKER_LABEL = "production"
+META_PIXEL_ID = "1461672081667693"
+META_GRAPH_VERSION = "v27.0"
 
 # 送りすぎ防止：同じ接続元から 1分に3回まで
 # namespace_id は、このアカウントの中で他と重ならない番号を自分で決めるものです
@@ -52,6 +54,10 @@ ALLOWED_HOSTNAMES = ""
 SLACK_LABEL = "[テスト]"
 WORKER_LABEL = "test"
 ENABLE_HEALTH = "1"
+META_PIXEL_ID = "1461672081667693"
+META_GRAPH_VERSION = "v27.0"
+# イベントマネージャの「テストイベント」画面に出るコードを入れると、テストの CV がそこに表示されます
+META_TEST_EVENT_CODE = ""
 
 [[env.test.ratelimits]]
 name = "ENTRY_RATE_LIMITER"

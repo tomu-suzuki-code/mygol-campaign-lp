@@ -5,8 +5,10 @@
 // 必要な秘密の値（wrangler secret put で登録）
 //   SLACK_WEBHOOK_URL     … Slack の Incoming Webhook のURL
 //   TURNSTILE_SECRET_KEY  … Turnstile のシークレットキー
+//   META_CAPI_TOKEN       … Meta コンバージョンAPI のアクセストークン（任意）
 
 import { validateEntry } from "./validate.js";
+import { sendMetaLead } from "./meta.js";
 import newyear2027 from "./campaigns/newyear-2027.js";
 
 // キャンペーンを増やすときは、ここに足します
@@ -149,6 +151,9 @@ async function handleEntry(request, env, ctx, campaign) {
     return json({ ok: false, errors: ["ただいま受付できません。時間をおいてお試しいただくか、公式LINEからご連絡ください。"] }, 502);
   }
 
+  // 9) Meta 広告の CV（サーバーから送る分）。お客さまを待たせないよう、返事のあとで送る
+  ctx.waitUntil(sendMetaLead({ env, request, campaign, data: result.data, eventId: input.event_id }));
+
   return json({ ok: true });
 }
 
@@ -227,8 +232,10 @@ function health(env) {
         looks_like_slack_webhook: typeof env.SLACK_WEBHOOK_URL === "string" && env.SLACK_WEBHOOK_URL.startsWith("https://hooks.slack.com/"),
       },
       TURNSTILE_SECRET_KEY: info(env.TURNSTILE_SECRET_KEY),
+      META_CAPI_TOKEN: info(env.META_CAPI_TOKEN),
     },
     rate_limiter: !!env.ENTRY_RATE_LIMITER,
+    meta: { pixel_id: env.META_PIXEL_ID || "", graph_version: env.META_GRAPH_VERSION || "", test_event_code_set: !!env.META_TEST_EVENT_CODE },
     allowed_hostnames: allowedHosts(env),
   });
 }

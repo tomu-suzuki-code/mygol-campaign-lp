@@ -2022,6 +2022,8 @@ fbq('track', 'PageView');
     if(!token){showErr('<b>送信前の確認が完了していません。</b>「確認」の表示が終わるまで少しお待ちいただき、もう一度お試しください。'); return;}
     function all(n){return Array.prototype.map.call(form.querySelectorAll('input[name='+n+']:checked'),function(b){return b.value;});}
     var pc=form.querySelector('input[name=pro_choice]:checked');
+    // 広告の CV をブラウザとサーバーの両方から送るため、同じ番号を付ける（Meta 側で二重に数えない）
+    var eventId=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():('l'+Date.now().toString(36)+Math.random().toString(36).slice(2,12));
     var data={
       name:form.elements['name'].value, tel:form.elements['tel'].value, email:form.elements['email'].value,
       stores:all('store'),
@@ -2033,6 +2035,7 @@ fbq('track', 'PageView');
       pro_choice:pc?pc.value:'', pro:pro.value,
       agree:form.agree.checked, privacy:form.privacy.checked,
       website:form.elements['website'].value,
+      event_id:eventId,
       turnstile_token:token
     };
     var btn=form.querySelector('button[type=submit]'), btnHtml=btn.innerHTML;
@@ -2041,8 +2044,8 @@ fbq('track', 'PageView');
       .then(function(r){return r.json().catch(function(){return {ok:false};}).then(function(j){return {status:r.status,body:j};});})
       .then(function(res){
         if(res.body && res.body.ok){
-          try{ if(window.gtag) gtag('event','generate_lead',{campaign_id:'newyear-2027',form_id:'entry-form'}); }catch(x){}
-          try{ if(window.fbq) fbq('track','Lead',{content_name:'newyear-2027'}); }catch(x){}
+          try{ if(window.gtag) gtag('event','generate_lead',{campaign_id:'newyear-2027',form_id:'entry-form',value:3000,currency:'JPY'}); }catch(x){}
+          try{ if(window.fbq) fbq('track','Lead',{content_name:'newyear-2027',value:3000,currency:'JPY'},{eventID:eventId}); }catch(x){}
           showDone();
           return;
         }

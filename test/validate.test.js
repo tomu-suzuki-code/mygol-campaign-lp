@@ -60,3 +60,13 @@ test("おまかせの場合はプロ名を無視", () => {
   const r = validateEntry({ ...base(), pro_choice: "マイゴルにお任せしたい", pro: "適当" }, c, now);
   assert.equal(r.ok, true); assert.equal(r.data.pro, "");
 });
+
+import { normalizePhone, normalizeEmail, isValidEventId } from "../src/meta.js";
+test("Meta 用の電話番号・メールの整え方", () => {
+  assert.equal(normalizePhone("090-1234-5678"), "819012345678");
+  assert.equal(normalizePhone("０３（１２３４）５６７８"), "81312345678");
+  assert.equal(normalizePhone("+81 90 1234 5678"), "819012345678");
+  assert.equal(normalizeEmail(" Taro@Example.COM "), "taro@example.com");
+  assert.equal(isValidEventId("123e4567-e89b-12d3-a456-426614174000"), true);
+  assert.equal(isValidEventId("<script>"), false);
+});

@@ -14,8 +14,13 @@
                     4. Turnstile（いたずら送信よけ）
                     5. 入力内容のチェック
                     6. Slack に送る
+                    7. Meta コンバージョンAPI に Lead を送る（トークン登録時のみ）
          → 成功したらページに完了画面 ＋ 計測イベント（GA4: generate_lead / Meta: Lead）
 ```
+
+Meta の Lead は、ブラウザ（ピクセル）とサーバー（コンバージョンAPI）の両方から、同じ event_id を付けて送ります。
+Meta 側で1件にまとめられるので二重には数えられず、広告ブロック等でピクセルが動かない場合も CV を取りこぼしにくくなります。
+サーバーから送るメールアドレス・電話番号は、Meta の決まりどおり暗号のような形（SHA-256）に変えてから送ります。
 
 申込み内容は Slack に送るだけで、どこにも保存しません。
 
@@ -38,6 +43,7 @@
 |---|---|
 | `SLACK_WEBHOOK_URL` | Slack の Incoming Webhook のURL |
 | `TURNSTILE_SECRET_KEY` | Turnstile のシークレットキー |
+| `META_CAPI_TOKEN` | Meta コンバージョンAPI のアクセストークン（イベントマネージャで発行） |
 
 ```bash
 npx wrangler secret put SLACK_WEBHOOK_URL --env test

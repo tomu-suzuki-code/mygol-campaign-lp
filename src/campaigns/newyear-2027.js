@@ -11,6 +11,8 @@ export default {
   minDaysAhead: 2,
   // 申込み締切（日本時間）。これを過ぎた送信は受け付けません
   deadline: "2027-01-29T23:59:59+09:00",
+  // 広告の CV に付ける金額（円）。レッスン代 3,000円
+  leadValue: 3000,
   options: {
     "stores": [
       "マイゴルフレンジ高輪台店",
