@@ -6,6 +6,7 @@ import c from "../src/campaigns/newyear-2027.js";
 const now = new Date("2026-12-20T03:00:00Z");
 const base = () => ({
   name: "山田 太郎", tel: "090-1234-5678", email: "taro@example.com",
+  member: "会員（月額プランに登録している）",
   stores: ["マイゴル浅草店"], date1: "2027-01-10", time1: "9:00〜11:00",
   date2: "", time2: "", date3: "", time3: "",
   worries: ["スイングフォームを改善したい"], worry_other: "", detail: "",
@@ -70,4 +71,18 @@ test("Meta 用の電話番号・メールの整え方", () => {
   assert.equal(normalizeEmail(" Taro@Example.COM "), "taro@example.com");
   assert.equal(isValidEventId("123e4567-e89b-12d3-a456-426614174000"), true);
   assert.equal(isValidEventId("<script>"), false);
+});
+
+test("会員かどうかは必須", () => {
+  assert.equal(validateEntry({ ...base(), member: "" }, c, now).ok, false);
+  assert.equal(validateEntry({ ...base(), member: "たぶん会員" }, c, now).ok, false);
+  const r = validateEntry({ ...base(), member: "会員ではない（はじめて・ビジター）" }, c, now);
+  assert.equal(r.ok, true, JSON.stringify(r.errors));
+  assert.equal(r.data.member, "会員ではない（はじめて・ビジター）");
+});
+test("会員ではない方は会員専用の店舗を選べない", () => {
+  const non = "会員ではない（はじめて・ビジター）";
+  assert.equal(c.options.memberOnlyStores.length, 10);
+  assert.equal(validateEntry({ ...base(), member: non, stores: ["マイゴルフレンジ恵比寿"], pro_choice: "マイゴルにお任せしたい" }, c, now).ok, false);
+  assert.equal(validateEntry({ ...base(), stores: ["マイゴルフレンジ恵比寿"], pro_choice: "マイゴルにお任せしたい" }, c, now).ok, true);
 });

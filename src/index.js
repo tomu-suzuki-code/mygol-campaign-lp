@@ -207,6 +207,7 @@ function buildSlackText(campaign, d, env) {
     `*氏名*：${esc(d.name)}`,
     `*電話番号*：${esc(d.tel)}`,
     `*メール*：${esc(d.email)}`,
+    ...(d.member ? [`*会員*：${esc(d.member)}`] : []),
     `*希望店舗*：${d.stores.map(esc).join("、")}`,
     `*希望日時*：`,
     ...d.slots.map((s) => `　第${s.rank}希望　${weekday(s.date)} ${esc(s.time)}`),

@@ -307,6 +307,9 @@
   .st-selected{font-size:12px;color:var(--red-dark);margin-top:8px;line-height:1.6}
   .st-fee{display:block;font-size:11px;color:var(--muted);margin-top:1px}
   .st-fee.ng{color:var(--red-dark)}
+  .st-note{font-size:12px;line-height:1.6;color:var(--red-dark);background:#fff6f5;border:1px solid #f0c9c5;border-radius:6px;padding:8px 10px;margin-top:8px}
+  .st-note[hidden]{display:none}
+  .st-list.nonmember .st-fee:not(.ng){color:var(--red);font-weight:700}
   /* 次の項目へ */
   .entry-form .field,.entry-form .dt-row,.entry-form .agree{scroll-margin-top:16px}
   .next-btn{display:block;margin:10px 0 0 auto;font:inherit;font-size:13px;font-weight:700;color:var(--red-dark);
@@ -1739,6 +1742,14 @@ fbq('track', 'PageView');
         <label for="f-mail">メールアドレス<span class="req">必須</span></label>
         <input id="f-mail" type="email" name="email" autocomplete="email" enterkeyhint="next" placeholder="例：mygolf@example.com" required>
       </div>
+      <div class="field" id="field-member">
+        <p class="label">マイゴルの会員ですか？<span class="req">必須</span></p>
+        <p class="help">マイゴルの会員とは、月額プランにご登録いただいている方のことです。</p>
+        <div class="radio-list">
+          <label class="rad"><input type="radio" name="member" value="会員（月額プランに登録している）" required><span>会員（月額プランに登録している）</span></label>
+          <label class="rad"><input type="radio" name="member" value="会員ではない（はじめて・ビジター）"><span>会員ではない（はじめて・ビジター）</span></label>
+        </div>
+      </div>
       <div class="field" id="field-stores">
         <p class="label">希望店舗（複数選択可）<span class="req">必須</span></p>
         <p class="help">エリアをタップして、ご希望の店舗にチェックを入れてください。</p>
@@ -1749,11 +1760,11 @@ fbq('track', 'PageView');
             <p class="st-pref">東京都</p>
             <label class="chk"><input type="checkbox" name="store" value="マイゴルフレンジ高輪台店"><span>マイゴルフレンジ高輪台店<small class="st-fee">非会員の施設利用料 3,300円（税込）</small></span></label>
             <label class="chk"><input type="checkbox" name="store" value="マイゴルフレンジ ランドル高輪ゲートウェイ店"><span>マイゴルフレンジ ランドル高輪ゲートウェイ店<small class="st-fee">非会員の施設利用料 1,100円（税込）</small></span></label>
-            <label class="chk"><input type="checkbox" name="store" value="マイゴルフレンジ恵比寿"><span>マイゴルフレンジ恵比寿<small class="st-fee ng">会員の方のみ</small></span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴルフレンジ恵比寿" data-member-only><span>マイゴルフレンジ恵比寿<small class="st-fee ng">会員の方のみ</small></span></label>
             <label class="chk"><input type="checkbox" name="store" value="マイゴルフレンジ恵比寿西店"><span>マイゴルフレンジ恵比寿西店<small class="st-fee">非会員の施設利用料 3,300円（税込）</small></span></label>
-            <label class="chk"><input type="checkbox" name="store" value="マイゴルフレンジ六本木"><span>マイゴルフレンジ六本木<small class="st-fee ng">会員の方のみ</small></span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴルフレンジ六本木" data-member-only><span>マイゴルフレンジ六本木<small class="st-fee ng">会員の方のみ</small></span></label>
             <label class="chk"><input type="checkbox" name="store" value="マイゴルフレンジ赤坂1st店"><span>マイゴルフレンジ赤坂1st店<small class="st-fee">非会員の施設利用料 3,300円（税込）</small></span></label>
-            <label class="chk"><input type="checkbox" name="store" value="マイゴルフレンジ赤坂2nd店"><span>マイゴルフレンジ赤坂2nd店<small class="st-fee ng">会員の方のみ</small></span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴルフレンジ赤坂2nd店" data-member-only><span>マイゴルフレンジ赤坂2nd店<small class="st-fee ng">会員の方のみ</small></span></label>
             <label class="chk"><input type="checkbox" name="store" value="マイゴルフレンジ代官山店"><span>マイゴルフレンジ代官山店<small class="st-fee">非会員の施設利用料 3,300円（税込）</small></span></label>
             <label class="chk"><input type="checkbox" name="store" value="マイゴルフレンジ白金高輪"><span>マイゴルフレンジ白金高輪<small class="st-fee">非会員の施設利用料 3,300円（税込）</small></span></label>
             <label class="chk"><input type="checkbox" name="store" value="マイゴルフレンジエグゼクティブ渋谷店"><span>マイゴルフレンジエグゼクティブ渋谷店<small class="st-fee">非会員の施設利用料 4,400円（税込）</small></span></label>
@@ -1761,12 +1772,12 @@ fbq('track', 'PageView');
             <label class="chk"><input type="checkbox" name="store" value="マイゴルフレーン三河島駅前店"><span>マイゴルフレーン三河島駅前店<small class="st-fee">非会員の施設利用料 2,200円（税込）</small></span></label>
             <label class="chk"><input type="checkbox" name="store" value="マイゴル東村山駅前店"><span>マイゴル東村山駅前店<small class="st-fee">非会員の施設利用料 2,200円（税込）</small></span></label>
             <p class="st-pref">神奈川県</p>
-            <label class="chk"><input type="checkbox" name="store" value="マイゴルららぽーと横浜店"><span>マイゴルららぽーと横浜店<small class="st-fee ng">会員の方のみ</small></span></label>
-            <label class="chk"><input type="checkbox" name="store" value="マイゴル西横浜店"><span>マイゴル西横浜店<small class="st-fee ng">会員の方のみ</small></span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴルららぽーと横浜店" data-member-only><span>マイゴルららぽーと横浜店<small class="st-fee ng">会員の方のみ</small></span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴル西横浜店" data-member-only><span>マイゴル西横浜店<small class="st-fee ng">会員の方のみ</small></span></label>
             <label class="chk"><input type="checkbox" name="store" value="マイゴル横浜藤が丘店"><span>マイゴル横浜藤が丘店<small class="st-fee">非会員の施設利用料 4,400円（税込）</small></span></label>
-            <label class="chk"><input type="checkbox" name="store" value="マイゴルフレーン白楽駅前店"><span>マイゴルフレーン白楽駅前店<small class="st-fee ng">会員の方のみ</small></span></label>
-            <label class="chk"><input type="checkbox" name="store" value="マイゴルフレーンイオン本牧店"><span>マイゴルフレーンイオン本牧店<small class="st-fee ng">会員の方のみ</small></span></label>
-            <label class="chk"><input type="checkbox" name="store" value="マイゴル武蔵中原駅前店"><span>マイゴル武蔵中原駅前店<small class="st-fee ng">会員の方のみ</small></span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴルフレーン白楽駅前店" data-member-only><span>マイゴルフレーン白楽駅前店<small class="st-fee ng">会員の方のみ</small></span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴルフレーンイオン本牧店" data-member-only><span>マイゴルフレーンイオン本牧店<small class="st-fee ng">会員の方のみ</small></span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴル武蔵中原駅前店" data-member-only><span>マイゴル武蔵中原駅前店<small class="st-fee ng">会員の方のみ</small></span></label>
             <label class="chk"><input type="checkbox" name="store" value="マイゴル川崎野川店"><span>マイゴル川崎野川店<small class="st-fee">非会員の施設利用料 3,300円（税込）</small></span></label>
             <label class="chk"><input type="checkbox" name="store" value="マイゴルブランチ茅ヶ崎店"><span>マイゴルブランチ茅ヶ崎店<small class="st-fee">非会員の施設利用料 2,200円（税込）</small></span></label>
             <label class="chk"><input type="checkbox" name="store" value="マイゴル厚木林店"><span>マイゴル厚木林店<small class="st-fee">非会員の施設利用料 2,200円（税込）</small></span></label>
@@ -1786,9 +1797,9 @@ fbq('track', 'PageView');
             <p class="st-pref">大阪府</p>
             <label class="chk"><input type="checkbox" name="store" value="マイゴルフレーン茨木市駅前店"><span>マイゴルフレーン茨木市駅前店<small class="st-fee">非会員の施設利用料 2,200円（税込）</small></span></label>
             <label class="chk"><input type="checkbox" name="store" value="マイゴルフレーン天王寺店"><span>マイゴルフレーン天王寺店<small class="st-fee">非会員の施設利用料 2,200円（税込）</small></span></label>
-            <label class="chk"><input type="checkbox" name="store" value="マイゴル平野瓜破店"><span>マイゴル平野瓜破店<small class="st-fee ng">会員の方のみ</small></span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴル平野瓜破店" data-member-only><span>マイゴル平野瓜破店<small class="st-fee ng">会員の方のみ</small></span></label>
             <p class="st-pref">兵庫県</p>
-            <label class="chk"><input type="checkbox" name="store" value="マイゴルイオンタウン川西店"><span>マイゴルイオンタウン川西店<small class="st-fee ng">会員の方のみ</small></span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴルイオンタウン川西店" data-member-only><span>マイゴルイオンタウン川西店<small class="st-fee ng">会員の方のみ</small></span></label>
             </div>
           </details>
           <details class="st-area">
@@ -1811,6 +1822,7 @@ fbq('track', 'PageView');
             </div>
           </details>
         </div>
+        <p class="st-note" id="store-member-note" hidden>会員ではない方は、「会員の方のみ」の店舗は選べません。各店舗の施設利用料もご確認ください。</p>
         <p class="st-selected" id="store-selected">選択中の店舗：なし</p>
         <button type="button" class="next-btn" id="next-stores" data-next="field-dates" hidden>店舗を決めて次へ ›</button>
       </div>
@@ -1986,6 +1998,22 @@ fbq('track', 'PageView');
     form.querySelectorAll('.st-area').forEach(function(d){d.querySelector('summary').classList.toggle('has-sel',!!d.querySelector('input:checked'));});
   }
   storeBoxes.forEach(function(b){b.addEventListener('change',fillPros);});
+  // 会員かどうか：会員ではない方は「会員の方のみ」の店舗を選べないようにする
+  var NONMEMBER='会員ではない（はじめて・ビジター）';
+  var storeList=document.getElementById('store-list'), memberNote=document.getElementById('store-member-note');
+  function applyMember(){
+    var m=form.querySelector('input[name=member]:checked');
+    var non=!!m && m.value===NONMEMBER, removed=false;
+    form.querySelectorAll('input[name=store][data-member-only]').forEach(function(b){
+      if(non && b.checked){b.checked=false; removed=true;}
+      b.disabled=non;
+    });
+    storeList.classList.toggle('nonmember',non);
+    memberNote.hidden=!non;
+    memberNote.textContent=removed?'会員ではない方は「会員の方のみ」の店舗は選べないため、その店舗の選択を外しました。各店舗の施設利用料もご確認ください。':'会員ではない方は、「会員の方のみ」の店舗は選べません。各店舗の施設利用料もご確認ください。';
+    fillPros();
+  }
+  form.querySelectorAll('input[name=member]').forEach(function(r){r.addEventListener('change',applyMember);});
   function toggleP(){
     var c=form.querySelector('input[name=pro_choice]:checked');
     var self=c && c.value==='自分でレッスンプロを選びたい';
@@ -2010,12 +2038,15 @@ fbq('track', 'PageView');
       if(e.key!=='Enter'||e.isComposing) return;
       e.preventDefault();
       if(i<textOrder.length-1) document.getElementById(textOrder[i+1]).focus();
-      else { this.blur(); goTo('field-stores'); }
+      else { this.blur(); goTo('field-member'); }
     });
   });
   // 店舗：選んだら「次へ」ボタンを出す（複数選べるので自動では動かさない）
   var nextStores=document.getElementById('next-stores');
-  storeBoxes.forEach(function(b){b.addEventListener('change',function(){nextStores.hidden=!selectedStores().length;});});
+  function updNextStores(){nextStores.hidden=!selectedStores().length;}
+  storeBoxes.forEach(function(b){b.addEventListener('change',updNextStores);});
+  // 会員かどうかを選んだら店舗へ
+  form.querySelectorAll('input[name=member]').forEach(function(r){r.addEventListener('change',function(){updNextStores(); goTo('field-stores');});});
   // 希望日時：日付と時間がそろったら次の希望へ。第3希望のあとは「教わりたいこと」へ
   var nextDates=document.getElementById('next-dates');
   [1,2,3].forEach(function(i){
@@ -2050,7 +2081,7 @@ fbq('track', 'PageView');
   function showDone(){markSent(); done.hidden=false; document.body.style.overflow='hidden';}
   try{ if(localStorage.getItem(KEY)==='1'){ form.hidden=true; formDone.hidden=false; } }catch(e){}
   document.getElementById('form-again').addEventListener('click',function(e){
-    e.preventDefault(); form.reset(); upd(); fillPros(); toggleP(); form.querySelectorAll('.next-btn').forEach(function(b){b.hidden=true;}); try{ if(window.turnstile) turnstile.reset(); }catch(x){}
+    e.preventDefault(); form.reset(); upd(); fillPros(); toggleP(); form.querySelectorAll('.next-btn').forEach(function(b){b.hidden=true;}); applyMember(); try{ if(window.turnstile) turnstile.reset(); }catch(x){}
     form.hidden=false; formDone.hidden=true;
     try{localStorage.removeItem(KEY);}catch(e){}
     form.scrollIntoView({behavior:'smooth'});
@@ -2072,6 +2103,7 @@ fbq('track', 'PageView');
       if((d&&!tm)||(!d&&tm)){msgs.push('第'+i+'希望は、日付と時間の両方をお選びください。');}
       if(d&&(d<min||d>'2027-01-31')){form['date'+i].classList.add('invalid');msgs.push('第'+i+'希望の日付は、受講期間内かつお申し込み日の2日後以降でお選びください。');}
     }
+    if(!form.querySelector('input[name=member]:checked')) msgs.push('マイゴルの会員かどうかをお選びください。');
     if(!selectedStores().length) msgs.push('希望店舗を1つ以上お選びください。');
     if(!form.querySelector('input[name=worry]:checked')) msgs.push('教わりたいことを1つ以上お選びください。');
     if(other.checked && !otherText.value.trim()){otherText.classList.add('invalid');msgs.push('「その他」の内容をご記入ください。');}
@@ -2086,10 +2118,12 @@ fbq('track', 'PageView');
     if(!token){showErr('<b>送信前の確認が完了していません。</b>「確認」の表示が終わるまで少しお待ちいただき、もう一度お試しください。'); return;}
     function all(n){return Array.prototype.map.call(form.querySelectorAll('input[name='+n+']:checked'),function(b){return b.value;});}
     var pc=form.querySelector('input[name=pro_choice]:checked');
+    var mb=form.querySelector('input[name=member]:checked');
     // 広告の CV をブラウザとサーバーの両方から送るため、同じ番号を付ける（Meta 側で二重に数えない）
     var eventId=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():('l'+Date.now().toString(36)+Math.random().toString(36).slice(2,12));
     var data={
       name:form.elements['name'].value, tel:form.elements['tel'].value, email:form.elements['email'].value,
+      member:mb?mb.value:'',
       stores:all('store'),
       date1:form.date1.value, time1:form.time1.value,
       date2:form.date2.value, time2:form.time2.value,

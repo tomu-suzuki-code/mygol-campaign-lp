@@ -16,6 +16,8 @@ const values = (re) => [...html.matchAll(re)].map((m) => unescape(m[1]));
 const stores = values(/name="store" value="([^"]*)"/g);
 const worries = values(/name="worry" value="([^"]*)"/g);
 const proChoices = values(/name="pro_choice" value="([^"]*)"/g);
+const members = values(/name="member" value="([^"]*)"/g);
+const memberOnlyStores = values(/name="store" value="([^"]*)" data-member-only/g);
 const timeSelect = html.match(/<select name="time1"[^>]*>([\s\S]*?)<\/select>/);
 const timeValues = timeSelect ? [...timeSelect[1].matchAll(/value="([^"]+)"/g)].map((m) => m[1]) : [];
 const storeProsMatch = html.match(/var STORE_PROS = (\{.*?\});/);
@@ -25,7 +27,7 @@ for (const s of Object.keys(storePros)) {
   if (!stores.includes(s)) throw new Error(`STORE_PROS にある店舗がフォームにありません: ${s}`);
 }
 
-const options = { stores, worries, times: timeValues, proChoices, storePros };
+const options = { stores, worries, times: timeValues, proChoices, members, memberOnlyStores, storePros };
 const path = `src/campaigns/${id}.js`;
 const src = readFileSync(path, "utf8");
 const start = src.indexOf("  options: ");

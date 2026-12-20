@@ -52,6 +52,7 @@ export function validateEntry(input, campaign, now = new Date()) {
   const name = oneLine(input.name);
   const tel = oneLine(input.tel);
   const email = oneLine(input.email);
+  const member = oneLine(input.member);
   const stores = [...new Set(arr(input.stores))];
   const worries = [...new Set(arr(input.worries))];
   const worryOther = oneLine(input.worry_other);
@@ -72,9 +73,21 @@ export function validateEntry(input, campaign, now = new Date()) {
   else if (email.length > LIMITS.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
     errors.push("メールアドレスの形式が正しくありません。");
 
+  // 会員かどうか（選択肢の1つ目が会員、2つ目が会員ではない）
+  const members = o.members || [];
+  if (members.length) {
+    if (!member) errors.push("マイゴルの会員かどうかをお選びください。");
+    else if (!members.includes(member)) errors.push("会員かどうかの選択に誤りがあります。");
+  }
+  const isNonMember = members.length > 1 && member === members[1];
+
   // 店舗
   if (stores.length === 0) errors.push("希望店舗を1つ以上お選びください。");
   else if (stores.some((s) => !o.stores.includes(s))) errors.push("希望店舗の選択に誤りがあります。");
+  else if (isNonMember) {
+    const ng = stores.filter((s) => (o.memberOnlyStores || []).includes(s));
+    if (ng.length) errors.push(`${ng.join("、")}は会員の方のみご利用いただけます。会員ではない方は、ほかの店舗をお選びください。`);
+  }
 
   // 希望日時
   const minDate = (() => {
@@ -139,6 +152,7 @@ export function validateEntry(input, campaign, now = new Date()) {
       name,
       tel,
       email,
+      member: members.includes(member) ? member : "",
       stores,
       slots,
       worries,
