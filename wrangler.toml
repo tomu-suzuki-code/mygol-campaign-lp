@@ -1,0 +1,59 @@
+# キャンペーンLP（campaign.mygol.golf）
+# 予約システム（mygol-fitting-lp）とは別の Worker です。
+#
+# ・本番:   npx wrangler deploy               → Worker 名 mygol-campaign-lp
+# ・テスト: npx wrangler deploy --env test    → Worker 名 mygol-campaign-lp-test（workers.dev のURL）
+
+name = "mygol-campaign-lp"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+account_id = "e1af7dc211e751ff713e7ad8406bbc7c"
+
+# ページ（public/ 以下）を配信。/api/* と トップ（/）だけプログラムに回す
+[assets]
+directory = "./public"
+binding = "ASSETS"
+html_handling = "auto-trailing-slash"
+not_found_handling = "404-page"
+run_worker_first = ["/api/*", "/"]
+
+[observability]
+enabled = true
+
+# ---------- 本番 ----------
+# 本番の公開手順のときに、下の routes の「#」を外します（今は外さないでください）
+workers_dev = false
+preview_urls = false
+# routes = [
+#   { pattern = "campaign.mygol.golf", custom_domain = true }
+# ]
+
+[vars]
+ALLOWED_HOSTNAMES = "campaign.mygol.golf"
+SLACK_LABEL = ""
+WORKER_LABEL = "production"
+
+# 送りすぎ防止：同じ接続元から 1分に3回まで
+# namespace_id は、このアカウントの中で他と重ならない番号を自分で決めるものです
+[[ratelimits]]
+name = "ENTRY_RATE_LIMITER"
+namespace_id = "20270101"
+simple = { limit = 3, period = 60 }
+
+# ---------- テスト ----------
+[env.test]
+name = "mygol-campaign-lp-test"
+workers_dev = true
+preview_urls = false
+
+[env.test.vars]
+# テスト用のURL（〜.workers.dev）が決まったら、そのホスト名をここに入れます
+ALLOWED_HOSTNAMES = ""
+SLACK_LABEL = "[テスト]"
+WORKER_LABEL = "test"
+ENABLE_HEALTH = "1"
+
+[[env.test.ratelimits]]
+name = "ENTRY_RATE_LIMITER"
+namespace_id = "20270102"
+simple = { limit = 3, period = 60 }

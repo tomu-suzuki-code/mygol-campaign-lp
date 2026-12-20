@@ -1,0 +1,16 @@
+{
+  "name": "mygol-campaign-lp",
+  "version": "1.0.0",
+  "description": "マイゴル キャンペーンLP（campaign.mygol.golf）",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy:test": "wrangler deploy --env test",
+    "sync:newyear-2027": "node scripts/sync-options.mjs newyear-2027",
+    "test": "node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "wrangler": "4.176.0"
+  },
+  "private": true,
+  "type": "module"
+}

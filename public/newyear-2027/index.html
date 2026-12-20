@@ -1,0 +1,2067 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新春お年玉キャンペーン｜プライベートゴルフレッスン50分 3,000円</title>
+<meta name="description" content="通常5,000円〜のマンツーマン インドアゴルフレッスン（50分）が、新春お年玉価格3,000円で受けられます。申込期間：2027年1月1日（金）〜1月29日（金）">
+<!--
+  ▼ 公開前に置き換える箇所
+  1. 講師カード：写真・名前・プロフィール・所在地を差し替え（カードは増減自由）
+  ※ フォームの送信先は /api/entry/newyear-2027（同じサイト内の受付プログラム）です。
+  ※ Turnstile のサイトキー（公開してよい値）は、フォーム内の data-sitekey に入れます。
+-->
+<style>
+  :root{
+    --red:#b3242a;
+    --red-dark:#8c1a1f;
+    --gold:#c39b46;
+    --gold-light:#e6cf98;
+    --cream:#fbf6ec;
+    --paper:#fffdf8;
+    --ink:#2b2522;
+    --muted:#6f6560;
+    --line:#e8dcc6;
+    --serif:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif;
+    --sans:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","YuGothic","Noto Sans JP","Meiryo",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--sans);
+    color:var(--ink);
+    line-height:1.8;
+    font-size:15px;
+    background-color:#a61f25;
+    background-image:
+      radial-gradient(circle at 100% 150%, #a61f25 24%, #b8343a 24%, #b8343a 28%, #a61f25 28%, #a61f25 36%, #b8343a 36%, #b8343a 40%, transparent 40%, transparent),
+      radial-gradient(circle at 0 150%, #a61f25 24%, #b8343a 24%, #b8343a 28%, #a61f25 28%, #a61f25 36%, #b8343a 36%, #b8343a 40%, transparent 40%, transparent),
+      radial-gradient(circle at 50% 100%, #b8343a 10%, #a61f25 10%, #a61f25 23%, #b8343a 23%, #b8343a 30%, #a61f25 30%, #a61f25 43%, #b8343a 43%, #b8343a 50%, #a61f25 50%, #a61f25 63%, #b8343a 63%, #b8343a 71%, transparent 71%, transparent),
+      radial-gradient(circle at 100% 50%, #b8343a 5%, #a61f25 5%, #a61f25 15%, #b8343a 15%, #b8343a 20%, #a61f25 20%, #a61f25 29%, #b8343a 29%, #b8343a 34%, #a61f25 34%, #a61f25 44%, #b8343a 44%, #b8343a 49%, transparent 49%, transparent),
+      radial-gradient(circle at 0 50%, #b8343a 5%, #a61f25 5%, #a61f25 15%, #b8343a 15%, #b8343a 20%, #a61f25 20%, #a61f25 29%, #b8343a 29%, #b8343a 34%, #a61f25 34%, #a61f25 44%, #b8343a 44%, #b8343a 49%, transparent 49%, transparent);
+    background-size:80px 40px;
+    background-attachment:fixed;
+  }
+  .page{
+    max-width:480px;
+    margin:0 auto;
+    background:var(--cream);
+    box-shadow:0 0 40px rgba(0,0,0,.25);
+    padding-bottom:84px;
+  }
+  .todo{background:linear-gradient(transparent 55%,#fff27a 55%);font-weight:600}
+
+  /* ---------- ファーストビュー ---------- */
+  .hero{
+    position:relative;
+    text-align:center;
+    color:#fff;
+    padding:36px 22px 40px;
+    background:
+      linear-gradient(180deg,rgba(140,26,31,.15),rgba(140,26,31,.55)),
+      var(--red);
+    overflow:hidden;
+  }
+  .hero::before,.hero::after{
+    content:"";position:absolute;left:0;right:0;height:10px;
+    background:repeating-linear-gradient(90deg,var(--gold) 0 14px,transparent 14px 20px);
+    opacity:.8;
+  }
+  .hero::before{top:0}.hero::after{bottom:0}
+  .hero .kicker{
+    display:inline-block;
+    font-family:var(--serif);
+    letter-spacing:.3em;
+    font-size:13px;
+    border-top:1px solid var(--gold-light);
+    border-bottom:1px solid var(--gold-light);
+    padding:4px 4px 4px 1.3em;
+    color:var(--gold-light);
+  }
+  .hero h1{
+    font-family:var(--serif);
+    font-weight:700;
+    font-size:30px;
+    line-height:1.45;
+    margin:18px 0 6px;
+    letter-spacing:.04em;
+  }
+  .hero .sub{font-size:14px;opacity:.95}
+
+  /* ポチ袋風の価格カード（ヒーロー・キャンペーン内容で共通） */
+  .pochi{
+    position:relative;
+    margin:30px auto 0;
+    width:100%;
+    max-width:330px;
+    background:var(--paper);
+    color:var(--ink);
+    text-align:center;
+    border:3px solid var(--gold);
+    border-radius:6px 6px 10px 10px;
+    padding:38px 18px 20px;
+    box-shadow:0 0 0 6px rgba(230,207,152,.35),0 14px 30px rgba(0,0,0,.35);
+  }
+  .pochi::before{ /* 水引 */
+    content:"";position:absolute;left:0;right:0;top:14px;height:6px;
+    background:linear-gradient(180deg,var(--red) 0 2px,transparent 2px 4px,var(--gold) 4px 6px);
+  }
+  .pochi .label{
+    display:inline-block;background:var(--red);color:#fff;
+    font-size:13px;font-weight:700;padding:3px 18px;border-radius:999px;letter-spacing:.2em;
+  }
+  .pochi .lead{font-size:16px;font-weight:700;margin-top:12px;line-height:1.5}
+  .pochi .price{
+    font-family:var(--serif);color:var(--red);font-weight:700;
+    line-height:1;margin-top:6px;white-space:nowrap;
+  }
+  .pochi .price .pre{font-size:26px;margin-right:4px}
+  .pochi .price .num{font-size:68px;letter-spacing:-.01em}
+  .pochi .price .yen{font-size:26px;margin-left:2px}
+  .pochi .tax{font-size:11px;color:var(--muted);margin-top:4px}
+  .pochi .regular{
+    margin-top:12px;padding-top:10px;border-top:1px dashed var(--gold);
+    font-size:12px;color:var(--muted);line-height:1.6;
+  }
+  .pochi .regular s{text-decoration-thickness:1px}
+  .nb{display:inline-block}
+  .cta-mid{margin-top:28px}
+  .cta-mid .btn{margin-top:0}
+  #entry{scroll-margin-top:0}
+  .pro{grid-template-columns:128px 1fr !important;align-items:start}
+  .pro .photo{width:128px !important;height:160px !important}
+  .pro .name{margin-top:2px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+  .pro-info{margin-top:8px;font-size:13px;line-height:1.6}
+  .pro-info dt{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--red);border-radius:3px;padding:0 6px;margin-top:6px}
+  .pro-info dd{color:#4a413c;margin-top:2px}
+  .pochi .discount{
+    margin-top:10px;font-size:13px;line-height:1.5;color:var(--ink);
+  }
+  .pochi .discount b{
+    display:inline-block;margin-top:4px;
+    font-size:20px;color:#fff;background:var(--red);
+    padding:2px 14px;border-radius:4px;letter-spacing:.03em;
+  }
+  .pochi .facility{
+    margin-top:12px;font-size:12px;line-height:1.6;color:var(--ink);
+    background:#fff4f2;border:1px solid #f0c9c5;border-radius:6px;padding:8px 10px;
+  }
+  .pochi .facility strong{color:var(--red);font-size:14px}
+  .hero .limited-hero{margin-top:18px;font-size:12px;color:var(--gold-light)}
+  .hero .limited-hero + .period{margin-top:6px}
+  .last .limited{font-weight:700;font-size:16px;margin-bottom:8px;color:var(--gold-light)}
+  .line-mini{
+    display:inline-block;margin-top:10px;font-size:13px;font-weight:700;text-decoration:none;
+    color:#06a046;border:1px solid #06c755;background:#fff;border-radius:999px;padding:6px 16px;
+  }
+  .line-mini .arrow{margin-left:6px}
+  details.store > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;border-radius:8px}
+  details.store > summary::-webkit-details-marker{display:none}
+  details.store[open] > summary{border-radius:8px 8px 0 0}
+  .store-text{flex:1;display:flex;flex-direction:column}
+  .store-name{font-family:var(--serif);font-size:18px;line-height:1.4;font-weight:700}
+  .store-addr{font-size:12px;opacity:.9}
+  .store-count{font-size:11px;background:rgba(255,255,255,.18);border-radius:999px;padding:2px 10px;white-space:nowrap}
+  details.store > summary::after{
+    content:"";flex:0 0 auto;width:8px;height:8px;margin:0 4px 4px 2px;
+    border:solid var(--gold-light);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s;
+  }
+  details.store[open] > summary::after{transform:rotate(-135deg);margin-bottom:-4px}
+  .store{margin-bottom:12px}
+  .pochi .discount .ex{letter-spacing:-.35em;margin-right:.35em}
+  .hero dl.period{
+    display:grid;grid-template-columns:auto auto;justify-content:center;
+    column-gap:14px;row-gap:2px;text-align:left;white-space:nowrap;
+  }
+  .hero dl.period dt{font-size:13px;opacity:.9}
+  .hero dl.period dd{font-size:15px;font-weight:700}
+  .alert{
+    margin-top:12px;border-radius:8px;overflow:hidden;
+    border:2px solid var(--red);background:#fff;
+    box-shadow:0 3px 10px rgba(179,36,42,.15);
+  }
+  .alert-head{
+    display:flex;align-items:center;gap:10px;
+    background:var(--red);color:#fff;font-weight:800;font-size:16px;line-height:1.45;
+    padding:10px 14px;
+  }
+  .alert-icon{
+    flex:0 0 26px;height:26px;border-radius:50%;background:#fff;color:var(--red);
+    display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;
+  }
+  .flow .alert-head{color:#fff;margin-top:0}
+  .flow .alert-body{color:var(--ink);margin-top:0}
+  .alert-body{padding:10px 14px;font-size:13px;line-height:1.7}
+  .alert-body b{color:var(--red)}
+  /* 対象プロ一覧：エリア → 都道府県 → 店舗 */
+  .areas{display:grid;gap:10px}
+  .acc > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px}
+  .acc > summary::-webkit-details-marker{display:none}
+  .acc > summary::after{
+    content:"";flex:0 0 auto;width:8px;height:8px;margin:0 4px 4px 2px;
+    border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);
+  }
+  .acc[open] > summary::after{transform:rotate(-135deg);margin-bottom:-4px}
+  .acc-name{flex:1}
+  .acc-text{flex:1;display:flex;flex-direction:column}
+  .acc-text .acc-name{flex:none}
+  .acc-count{font-size:11px;font-weight:600;border-radius:999px;padding:2px 10px;white-space:nowrap}
+
+  /* エリア */
+  .area > summary{
+    background:var(--red);color:#fff;border-radius:8px;padding:16px 18px;
+    border-bottom:3px solid var(--gold);
+  }
+  .area > summary .acc-name{font-family:var(--serif);font-size:20px;font-weight:700;letter-spacing:.1em}
+  .area > summary .acc-count{background:rgba(255,255,255,.18)}
+  .area[open] > summary{border-radius:8px 8px 0 0}
+  .area > .acc-body{
+    border:1px solid var(--line);border-top:none;border-radius:0 0 8px 8px;
+    background:#fff;padding:10px;display:grid;gap:8px;
+  }
+
+  /* 都道府県 */
+  .pref > summary{
+    background:var(--paper);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--red);
+    border-radius:6px;padding:12px 14px;
+  }
+  .pref > summary .acc-name{font-weight:700;font-size:16px}
+  .pref > summary .acc-count{background:#f6eedd;color:var(--red-dark)}
+  .pref > summary::after{color:var(--red)}
+  .pref > .acc-body{padding:8px 0 4px 10px;display:grid;gap:8px}
+
+  /* 店舗 */
+  .acc.store{margin:0}
+  .store > summary{
+    background:#f6eedd;color:var(--ink);border-radius:6px;padding:10px 14px;
+  }
+  .store[open] > summary{border-radius:6px 6px 0 0}
+  .store > summary .acc-name{font-family:var(--sans);font-weight:700;font-size:14px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+  .store > summary .acc-sub{font-size:11px;color:var(--muted)}
+  .store > summary .acc-count{background:#fff;color:var(--red-dark)}
+  .store > summary::after{color:var(--gold)}
+  .store > .pros{
+    border:1px solid #f6eedd;border-top:none;border-radius:0 0 6px 6px;
+    padding:10px;background:var(--cream);gap:10px;
+  }
+  .store .pro{grid-template-columns:110px 1fr !important;gap:12px;padding:12px}
+  .store .pro .photo{width:110px !important;height:138px !important}
+  /* お申し込みフォーム */
+  .entry-form{
+    margin-top:24px;text-align:left;background:var(--paper);color:var(--ink);
+    border-radius:10px;padding:24px 18px;border:2px solid var(--gold);
+  }
+  .form-title{font-family:var(--serif);font-size:20px;text-align:center;color:var(--red-dark)}
+  .form-lead{font-size:12px;text-align:center;color:var(--muted);margin:4px 0 8px}
+  .field{padding:16px 0;border-bottom:1px dashed var(--line)}
+  .field > label,.field .label{display:block;font-weight:700;font-size:14px;line-height:1.6;margin-bottom:8px}
+  .field .help{font-size:12px;color:var(--muted);line-height:1.6;margin:-4px 0 10px}
+  .field .help b{color:var(--red-dark)}
+  .req,.opt{display:inline-block;font-size:10px;font-weight:700;border-radius:3px;padding:0 6px;margin-left:6px;vertical-align:2px;line-height:1.7}
+  .req{background:var(--red);color:#fff}
+  .opt{background:#e9e2d4;color:var(--muted)}
+  .entry-form input[type=text],.entry-form input[type=tel],.entry-form input[type=email],
+  .entry-form input[type=date],.entry-form select,.entry-form textarea{
+    width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;
+    border:1px solid #d8cbb2;border-radius:6px;padding:11px 12px;appearance:none;-webkit-appearance:none;
+  }
+  .entry-form select{
+    background-image:linear-gradient(45deg,transparent 50%,var(--red) 50%),linear-gradient(135deg,var(--red) 50%,transparent 50%);
+    background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%;background-size:5px 5px;background-repeat:no-repeat;padding-right:32px;
+  }
+  .entry-form input:focus,.entry-form select:focus,.entry-form textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+  .entry-form .invalid{border-color:var(--red) !important;background-color:#fff6f5 !important}
+  .dt-row{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px;margin-bottom:12px}
+  .dt-label{grid-column:1/-1;font-size:13px;font-weight:700}
+  .chk-list,.radio-list{display:grid;gap:6px}
+  .chk,.rad{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.5;cursor:pointer;
+    background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+  .chk input,.rad input{flex:0 0 auto;width:18px;height:18px;margin-top:1px;accent-color:var(--red)}
+  .chk:has(input:checked),.rad:has(input:checked){border-color:var(--red);background:#fff6f5}
+  .chk:has(input:disabled){opacity:.45}
+  .other-text{margin-top:2px}
+  .count{font-size:12px;color:var(--muted);text-align:right;margin-top:6px}
+  .pro-select{padding:0 0 4px 28px}
+  .agree{padding:18px 0 4px}
+  .agree a{color:var(--red-dark)}
+  .form-error{margin-top:12px;font-size:13px;font-weight:700;color:var(--red);background:#fff6f5;border:1px solid #f0c9c5;border-radius:6px;padding:10px 12px}
+  .entry-form .btn{border:none;cursor:pointer;font-family:inherit;margin-top:18px}
+  .after-note{font-size:12px;line-height:1.7;color:var(--muted);margin-top:14px}
+  .after-note b{color:var(--red-dark)}
+  /* 店舗の複数選択 */
+  .st-list{display:grid;gap:6px}
+  .st-area{border:1px solid var(--line);border-radius:6px;background:#fff;overflow:hidden}
+  .st-area > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:11px 12px;font-weight:700;font-size:15px}
+  .st-area > summary::-webkit-details-marker{display:none}
+  .st-area > summary span{margin-left:auto;font-size:11px;font-weight:600;color:var(--red-dark);background:#f6eedd;border-radius:999px;padding:1px 8px}
+  .st-area > summary::after{content:"";width:7px;height:7px;border:solid var(--red);border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 2px 3px 4px}
+  .st-area[open] > summary::after{transform:rotate(-135deg);margin-bottom:-3px}
+  .st-area > summary.has-sel{color:var(--red-dark)}
+  .st-body{padding:0 10px 10px;display:grid;gap:6px}
+  .st-pref{font-size:12px;font-weight:700;color:var(--muted);margin-top:6px;border-left:3px solid var(--red);padding-left:6px}
+  .st-selected{font-size:12px;color:var(--red-dark);margin-top:8px;line-height:1.6}
+
+  /* お申し込み完了画面 */
+  .done{position:fixed;inset:0;z-index:50;background:rgba(60,10,12,.72);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+  .done[hidden]{display:none}
+  .done-card{width:100%;max-width:420px;background:var(--paper);border:3px solid var(--gold);border-radius:10px;padding:26px 20px 20px;text-align:center}
+  .done-sent{padding-bottom:16px;margin-bottom:16px;border-bottom:1px dashed var(--gold)}
+  .done-check{
+    display:block;width:52px;height:52px;margin:0 auto 10px;border-radius:50%;
+    background:var(--gold);position:relative;
+  }
+  .done-check::after{
+    content:"";position:absolute;left:19px;top:12px;width:12px;height:22px;
+    border:solid #fff;border-width:0 4px 4px 0;transform:rotate(45deg);
+  }
+  .done-sent-title{font-family:var(--serif);font-size:22px;font-weight:700;line-height:1.45;color:var(--ink)}
+  .done-sent-sub{margin-top:6px;font-size:13px;font-weight:700;color:var(--muted)}
+  .done-alert{margin-top:0 !important}
+  .done-alert{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;background:var(--red);color:#fff;border-radius:8px;padding:10px 12px}
+  .done-alert .alert-icon{flex-basis:22px;height:22px;font-size:14px}
+  .done-alert p{font-size:15px;font-weight:800;line-height:1.45;text-align:left}
+  .done-text{margin-top:16px;font-size:15px;line-height:1.7}
+  .done-text b{color:var(--red);font-size:17px}
+  .done-steps{list-style:none;margin:16px 0 0;text-align:left;display:grid;gap:6px}
+  .done-steps li{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:9px 12px;font-size:14px;font-weight:700}
+  .done-steps span{flex:0 0 24px;height:24px;border-radius:50%;background:var(--red);color:#fff;font-family:var(--serif);display:flex;align-items:center;justify-content:center;font-size:13px}
+  .done-line{display:block;margin-top:18px;background:#06c755;color:#fff;text-decoration:none;font-weight:800;font-size:17px;border-radius:999px;padding:15px 16px;box-shadow:0 4px 0 #04943f}
+  .done-line .arrow{margin-left:6px}
+  .done-note{margin-top:14px;font-size:13px;font-weight:700;color:var(--red)}
+  .done-back{display:inline-block;margin-top:14px;font-size:12px;color:var(--muted)}
+  .form-done{
+    margin-top:24px;background:var(--paper);color:var(--ink);text-align:center;
+    border-radius:10px;padding:26px 18px 20px;border:2px solid var(--gold);
+  }
+  .last .form-done-title{font-family:var(--serif);font-size:24px;font-weight:700;color:var(--ink)}
+  .last .form-done-sub{font-size:14px;color:var(--muted);margin:4px 0 16px}
+  .last .done-q{
+    display:inline-block;margin-top:18px;font-size:17px;font-weight:800;color:#06a046;
+    border-bottom:3px solid #06c755;padding:0 4px 2px;
+  }
+  .form-done .done-text{margin-top:10px}
+  .form-again{display:inline-block;margin-top:16px;font-size:12px;color:var(--muted)}
+  .form-error b{display:block;font-size:15px;margin-bottom:4px}
+  .btn-sm{
+    display:inline-block;margin-top:14px;
+    font-size:13px;font-weight:700;color:var(--red-dark);text-decoration:none;
+    border:1px solid var(--red);border-radius:999px;padding:7px 20px;background:#fff;
+  }
+  .btn-sm .arrow{margin-left:6px}
+  .btn-sm:active{background:#f6eedd}
+  .pochi.compact{margin-top:0;max-width:none;box-shadow:0 2px 10px rgba(110,80,40,.1)}
+  @media (max-width:380px){
+    .pochi .price .num{font-size:58px}
+    .pochi .price .pre,.pochi .price .yen{font-size:22px}
+  }
+  .hero .period{
+    margin-top:22px;font-size:14px;
+  }
+  .hero .period{white-space:nowrap;font-size:13px}
+  .hero .period b{font-size:15px}
+
+  .btn{
+    display:block;
+    width:100%;
+    max-width:340px;
+    margin:22px auto 0;
+    text-align:center;
+    text-decoration:none;
+    font-weight:700;
+    font-size:17px;
+    letter-spacing:.05em;
+    color:var(--red-dark);
+    background:linear-gradient(180deg,#f3e2b4,var(--gold));
+    border-radius:999px;
+    padding:16px 20px;
+    box-shadow:0 4px 0 #8e6f2c,0 8px 16px rgba(0,0,0,.2);
+  }
+  .btn:active{transform:translateY(2px);box-shadow:0 2px 0 #8e6f2c}
+  .btn.red{color:#fff;background:linear-gradient(180deg,#cf3a40,var(--red));box-shadow:0 4px 0 #6d1418,0 8px 16px rgba(0,0,0,.15)}
+  .btn .arrow{margin-left:6px}
+
+  /* ---------- 共通セクション ---------- */
+  section{padding:48px 22px}
+  section:nth-of-type(even){background:var(--paper)}
+  .sec-title{
+    text-align:center;
+    font-family:var(--serif);
+    font-size:22px;
+    line-height:1.5;
+    margin-bottom:26px;
+  }
+  .sec-title .en{
+    display:block;
+    font-size:11px;
+    letter-spacing:.35em;
+    color:var(--gold);
+    font-family:var(--sans);
+    margin-bottom:4px;
+  }
+  .sec-title::after{
+    content:"";display:block;width:44px;height:3px;margin:12px auto 0;
+    background:linear-gradient(90deg,var(--red) 50%,var(--gold) 50%);
+  }
+
+  /* 要点 */
+  .points{border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}
+  .points dl{display:grid;grid-template-columns:92px 1fr}
+  .points dt,.points dd{padding:14px 14px;border-bottom:1px solid var(--line)}
+  .points dt{background:#f6eedd;font-weight:700;font-size:13px;color:var(--red-dark)}
+  .points dd{font-size:14px}
+  .points dl > :nth-last-child(-n+2){border-bottom:none}
+  .points .big{font-family:var(--serif);font-size:22px;color:var(--red);font-weight:700}
+  .note-sm{font-size:12px;color:var(--muted)}
+  .highlight{
+    margin-top:18px;
+    background:var(--red);
+    color:#fff;
+    border-radius:10px;
+    padding:16px 18px;
+    font-size:14px;
+  }
+  .highlight b{color:var(--gold-light)}
+
+  /* チェックリスト */
+  .check{list-style:none;background:#fff;border-radius:10px;border:1px solid var(--line);padding:8px 18px}
+  .check li{position:relative;padding:14px 0 14px 34px;border-bottom:1px dashed var(--line);font-size:15px}
+  .check li:last-child{border-bottom:none}
+  .check li::before{
+    content:"";position:absolute;left:0;top:16px;width:20px;height:20px;border-radius:4px;
+    background:var(--red);
+  }
+  .check li::after{
+    content:"";position:absolute;left:6px;top:19px;width:6px;height:11px;
+    border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);
+  }
+  .after-check{text-align:center;margin-top:18px;font-family:var(--serif);font-size:16px}
+  .after-check b{color:var(--red)}
+
+  /* 魅力 */
+  .merit{display:grid;gap:16px}
+  .merit-item{
+    background:#fff;border-radius:10px;padding:20px 18px 18px;
+    border-top:4px solid var(--red);
+    box-shadow:0 2px 10px rgba(110,80,40,.08);
+  }
+  .merit-item .num{
+    font-family:var(--serif);color:var(--gold);font-size:13px;letter-spacing:.2em;
+  }
+  .merit-item h3{font-family:var(--serif);font-size:18px;line-height:1.5;margin:2px 0 8px}
+  .merit-item p{font-size:14px;color:#4a413c}
+
+  /* 当日の流れ */
+  .flow{list-style:none;counter-reset:step}
+  .flow li{
+    position:relative;counter-increment:step;
+    padding:0 0 22px 58px;
+  }
+  .flow li::before{
+    content:counter(step);
+    position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;
+    background:var(--red);color:#fff;font-family:var(--serif);font-weight:700;font-size:18px;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 0 0 3px var(--cream),0 0 0 4px var(--gold);
+  }
+  .flow li::after{
+    content:"";position:absolute;left:19px;top:44px;bottom:2px;width:2px;background:var(--gold-light);
+  }
+  .flow li:last-child::after{display:none}
+  .flow li:last-child{padding-bottom:0}
+  .flow h3{font-size:16px;line-height:1.5;padding-top:8px}
+  .flow p{font-size:14px;color:#4a413c;margin-top:4px}
+
+  /* 講師 */
+  .pros{display:grid;gap:16px}
+  .pro{
+    display:grid;grid-template-columns:96px 1fr;gap:14px;
+    background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;
+  }
+  .pro .photo{
+    width:96px;height:120px;border-radius:6px;
+    background:#efe5d2;
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    font-size:11px;color:var(--muted);
+    border:1px dashed #cdb98f;
+    overflow:hidden;
+  }
+  .pro .photo img{width:100%;height:100%;object-fit:cover}
+  .pro .name{font-family:var(--serif);font-weight:700;font-size:17px}
+  .pro .role{font-size:12px;color:var(--gold);letter-spacing:.08em}
+  .pro .tags{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+  .pro .tags span{font-size:11px;background:#f6eedd;color:var(--red-dark);border-radius:3px;padding:1px 6px}
+  .pro .desc{font-size:13px;color:#4a413c;line-height:1.7}
+  .pro .place{font-size:12px;color:var(--muted);margin-top:6px}
+  .pros-note{font-size:13px;text-align:center;margin-top:16px;color:var(--muted)}
+
+  /* FAQ */
+  .faq details{
+    background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;overflow:hidden;
+  }
+  .faq summary{
+    list-style:none;cursor:pointer;position:relative;
+    padding:16px 44px 16px 48px;font-weight:700;font-size:15px;line-height:1.6;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::before{
+    content:"Q";position:absolute;left:16px;top:14px;
+    font-family:var(--serif);color:var(--red);font-size:20px;line-height:1.3;
+  }
+  .faq summary::after{
+    content:"＋";position:absolute;right:16px;top:15px;color:var(--gold);font-weight:700;
+  }
+  .faq details[open] summary::after{content:"－"}
+  .faq .a{
+    position:relative;padding:0 18px 16px 48px;font-size:14px;color:#4a413c;
+  }
+  .faq .a::before{
+    content:"A";position:absolute;left:16px;top:-3px;
+    font-family:var(--serif);color:var(--gold);font-size:20px;
+  }
+
+  /* 注意事項 */
+  .notes{list-style:none;font-size:13px;color:#4a413c}
+  .notes li{position:relative;padding-left:1.2em;margin-bottom:8px}
+  .notes li::before{content:"※";position:absolute;left:0;color:var(--red)}
+
+  /* ラストCTA */
+  .last{
+    text-align:center;color:#fff;
+    background:linear-gradient(180deg,var(--red),var(--red-dark)) !important;
+    position:relative;
+  }
+  .last .sec-title{color:#fff}
+  .last .sec-title .en{color:var(--gold-light)}
+  .last .deadline{
+    display:inline-block;margin:4px 0 14px;
+    background:var(--paper);color:var(--red-dark);
+    border-radius:8px;padding:12px 20px;
+    font-weight:700;line-height:1.6;
+  }
+  .last .deadline .d{font-family:var(--serif);font-size:24px;color:var(--red)}
+  .last p{font-size:14px}
+  .contact{
+    display:flex;align-items:center;gap:14px;
+    margin-top:34px;text-align:left;text-decoration:none;
+    background:var(--paper);color:var(--ink);
+    border:1px solid var(--gold);
+    outline:1px solid var(--gold);outline-offset:-6px;
+    border-radius:4px;padding:18px 18px 18px 20px;
+  }
+  .contact-icon{
+    flex:0 0 44px;height:44px;border-radius:50%;
+    background:#06c755;display:flex;align-items:center;justify-content:center;
+  }
+  .contact-body{flex:1;display:flex;flex-direction:column;line-height:1.5}
+  .contact-label{font-size:10px;letter-spacing:.3em;color:var(--gold)}
+  .contact-title{font-family:var(--serif);font-weight:700;font-size:16px;color:var(--red-dark)}
+  .contact-desc{font-size:12px;color:var(--muted);margin-top:2px}
+  .contact-arrow{font-size:24px;color:var(--gold);line-height:1}
+
+  /* 当日までの流れ：注意書き */
+  .flow .caution{
+    margin-top:10px;background:#fff;border-left:3px solid var(--red);
+    padding:10px 12px;font-size:13px;color:var(--ink);border-radius:0 6px 6px 0;
+  }
+  .flow .caution b{color:var(--red)}
+  .flow .caution span{display:block;margin-top:4px;font-size:12px;color:var(--muted)}
+
+  /* 店舗ごとのプロ一覧 */
+  .pros-lead{text-align:center;font-size:14px;margin:-8px 0 22px;color:var(--muted)}
+  .store{margin-bottom:28px}
+  .store:last-of-type{margin-bottom:0}
+  .store-head{
+    background:var(--red);color:#fff;border-radius:8px 8px 0 0;padding:12px 16px;
+    border-bottom:3px solid var(--gold);
+  }
+  .store-head h3{font-family:var(--serif);font-size:18px;line-height:1.4}
+  .store-head p{font-size:12px;opacity:.9}
+  .store .pros{border:1px solid var(--line);border-top:none;border-radius:0 0 8px 8px;padding:12px;background:var(--cream);gap:12px}
+
+  /* キャンセル料の表 */
+  .cancel{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
+  .cancel th,.cancel td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+  .cancel th{background:#f6eedd;font-weight:600;width:60%}
+  .cancel td{font-weight:700;color:var(--red-dark)}
+
+  footer{text-align:center;font-size:11px;color:var(--muted);padding:22px}
+
+  /* 追従CTA */
+  .sticky{
+    position:fixed;left:0;right:0;bottom:0;z-index:10;
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(255,253,248,.96);
+    border-top:1px solid var(--line);
+    backdrop-filter:blur(6px);
+  }
+  .sticky-inner{max-width:452px;margin:0 auto;display:flex;align-items:center;gap:10px}
+  .sticky .txt{font-size:11px;line-height:1.4;color:var(--muted);white-space:nowrap}
+  .sticky .txt b{display:block;font-family:var(--serif);font-size:18px;color:var(--red)}
+  .sticky .btn{margin:0;padding:12px 10px;font-size:15px;box-shadow:0 3px 0 #6d1418}
+</style>
+<!-- Google tag (gtag.js) GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JK29YQ6QC8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-JK29YQ6QC8');
+</script>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1461672081667693');
+fbq('track', 'PageView');
+</script>
+<!-- Cloudflare Turnstile -->
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<style>
+  .agree + .agree{padding-top:6px}
+  .ts-wrap{margin-top:16px;min-height:65px}
+  .hp-field{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+  .entry-form .btn[disabled]{opacity:.6;cursor:wait}
+</style>
+</head>
+<body>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1461672081667693&ev=PageView&noscript=1" alt=""></noscript>
+<div class="page">
+
+  <!-- 1. ファーストビュー -->
+  <header class="hero">
+    <span class="kicker">新春お年玉キャンペーン</span>
+    <h1>今年の初打ちは、<br>プロと一緒に。</h1>
+    <p class="sub">マンツーマンのインドアゴルフレッスンを<br>お年玉価格でお試しいただけます。</p>
+
+    <div class="pochi">
+      <span class="label">お年玉価格</span>
+      <p class="lead">対象プロのレッスン（50分）が</p>
+      <p class="price"><span class="pre">一律</span><span class="num">3,000</span><span class="yen">円</span></p>
+      <p class="tax">（税込）</p>
+      <p class="discount">通常マンツーマンレッスンから<br><b>最大7,000円割引<span class="ex">！？</span></b></p>
+    </div>
+
+    <p class="limited-hero"><span class="nb">お申し込み枠には限りがあります。</span><span class="nb">お早めにお申し込みください。</span></p>
+    <dl class="period">
+      <dt>申込期間</dt><dd>2027年1月1日（金）〜1月29日（金）</dd>
+      <dt>受講期間</dt><dd>2027年1月3日（日）〜1月31日（日）</dd>
+      <dt>予約日</dt><dd>お申し込み日の2日後以降</dd>
+    </dl>
+
+    <a class="btn" href="#entry">お年玉価格で申し込む<span class="arrow">›</span></a>
+  </header>
+
+  <!-- 2. キャンペーンの要点 -->
+  <section id="summary">
+    <h2 class="sec-title"><span class="en">CAMPAIGN</span>キャンペーンの内容</h2>
+    <div class="pochi compact">
+      <span class="label">お年玉価格</span>
+      <p class="lead">対象プロのレッスン（50分）が</p>
+      <p class="price"><span class="pre">一律</span><span class="num">3,000</span><span class="yen">円</span></p>
+      <p class="tax">（税込）</p>
+      <p class="discount">通常マンツーマンレッスンから<br><b>最大7,000円割引<span class="ex">！？</span></b></p>
+      <p class="regular"><span class="nb">キャンペーン中は、</span><span class="nb">対象のプロであれば</span><span class="nb">一律同じ料金です</span></p>
+      <p class="facility">※マイゴルのプランに登録していない方は、<br><strong>別途施設利用料金がかかります。</strong></p>
+      <a class="btn-sm" href="#pros">対象のプロを確認する<span class="arrow">›</span></a>
+    </div>
+    <div class="points" style="margin-top:18px">
+      <dl>
+        <dt>内容</dt>
+        <dd>インドアでのマンツーマンレッスン（50分）</dd>
+        <dt>申込期間</dt>
+        <dd>2027年1月1日（金）〜<br>1月29日（金）</dd>
+        <dt>受講期間</dt>
+        <dd>2027年1月3日（日）〜<br>1月31日（日）</dd>
+        <dt>予約日</dt>
+        <dd>お申し込み日の2日後以降の日程でお選びください<br><span class="note-sm"><span class="nb">例：1月10日にお申し込み</span><span class="nb">→ 1月12日以降</span></span></dd>
+        <dt>対象</dt>
+        <dd>会員の方・非会員の方どちらも可</dd>
+        <dt>回数</dt>
+        <dd>レッスンプロごとに1回まで</dd>
+      </dl>
+    </div>
+    <div class="highlight">
+      ご利用は<b>プロごとに1回</b>なので、<b>気になるプロを何人か受け比べる</b>こともできます。自分に合うプロを見つけるチャンスです。
+    </div>
+    <div class="cta-mid">
+      <a class="btn red" href="#entry">お年玉価格で申し込む<span class="arrow">›</span></a>
+    </div>
+  </section>
+
+  <!-- 3. こんな方におすすめ -->
+  <section id="recommend">
+    <h2 class="sec-title"><span class="en">FOR YOU</span>こんな方におすすめ</h2>
+    <ul class="check">
+      <li>新しい年に、何か新しいことを始めたい</li>
+      <li>レッスンに興味はあったけれど、料金や敷居の高さで迷っていた</li>
+      <li>自己流で練習しているが、スコアやスイングが伸び悩んでいる</li>
+      <li>ゴルフを始めたばかり、またはこれから始めたい</li>
+      <li>自分に合うプロを、受けてから選びたい</li>
+    </ul>
+    <p class="after-check">ひとつでも当てはまったら、<br><b>この機会にお試しください。</b></p>
+    <div class="cta-mid">
+      <a class="btn red" href="#entry">お年玉価格で申し込む<span class="arrow">›</span></a>
+    </div>
+  </section>
+
+  <!-- 4. レッスンの魅力 -->
+  <section id="merit">
+    <h2 class="sec-title"><span class="en">POINT</span>レッスンの魅力</h2>
+    <div class="merit">
+      <div class="merit-item">
+        <div class="num">POINT 01</div>
+        <h3>50分間、あなただけのマンツーマン</h3>
+        <p>プロがあなた一人に向き合うプライベートレッスン。レベルや目標、気になっている悩みに合わせて内容を組み立てます。</p>
+      </div>
+      <div class="merit-item">
+        <div class="num">POINT 02</div>
+        <h3>インドアだから、真冬でも快適</h3>
+        <p>寒さや雨、日没を気にせず練習できます。冬のあいだにスイングを整えて、春のシーズンに備えましょう。</p>
+      </div>
+      <div class="merit-item">
+        <div class="num">POINT 03</div>
+        <h3>相性の合うプロを、受けて選べる</h3>
+        <p>「どのプロが自分に合うかわからない」という方も安心。プロごとに1回ずつ利用できるので、実際に受けて比べられます。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 当日の流れ -->
+  <section id="flow">
+    <h2 class="sec-title"><span class="en">FLOW</span>当日までの流れ</h2>
+    <ol class="flow">
+      <li>
+        <h3>お申し込み・LINE登録</h3>
+        <p>ページ下部のお申し込みフォームから、ご希望の店舗と日時を選んでお申し込みください。日時は<b>お申し込み日の2日後以降</b>からお選びいただけます。お支払いはお申し込み時の事前決済です。</p>
+        <div class="alert">
+          <p class="alert-head"><span class="alert-icon">!</span><span><span class="nb">この時点では、</span><span class="nb">まだご予約は</span><span class="nb">確定していません</span></span></p>
+          <p class="alert-body">日程確定のご連絡はLINEでお送りします。公式LINEを友だち登録し、トーク画面に<b>フルネーム</b>を送ってお待ちください。</p>
+        </div>
+        <a class="line-mini" href="https://lin.ee/ufuEt71" target="_blank" rel="noopener">公式LINEを友だち登録する<span class="arrow">›</span></a>
+        <p class="caution">こちらのご予約は、<b>専用サイトからのお申し込み</b>となります。<b>アプリ内のレッスン予約機能は対象外</b>です。誤ってアプリ内からご予約された場合でも、ご返金などの対応はいたしかねますので、あらかじめご了承ください。</p>
+      </li>
+      <li>
+        <h3>日程調整・ご予約確定</h3>
+        <p>LINEで日程の調整が済んだら、ご予約確定です。</p>
+      </li>
+      <li>
+        <h3>ご来店・レッスン</h3>
+        <p>ご希望の店舗へ、ご予約の時間にお越しください。50分間、プロがマンツーマンでレッスンします。</p>
+        <p class="caution">店舗へは<b>ご予約時間の5分前（◯時55分）から</b>入店いただけます。それより前はご入店いただけません。<br>また、<b>店舗によってはご予約時間ちょうど（◯時00分）にならないと入店できません</b>ので、ご注意ください。<br><span>例：10:00のご予約 → 9:55から入店可（店舗により10:00から）</span></p>
+      </li>
+      <li>
+        <h3>アンケートへのご回答</h3>
+        <p>レッスン後、アンケートへのご回答をお願いします。いただいたご意見は、今後のレッスンづくりに役立てます。</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- 6. 講師紹介 -->
+  <section id="pros">
+    <h2 class="sec-title"><span class="en">PROFESSIONAL</span>対象プロ一覧</h2>
+    <p class="pros-lead"><span class="nb">エリア → 都道府県 → 店舗の順に</span><span class="nb">タップすると、</span><span class="nb">対象のプロが表示されます。</span></p>
+
+    <div class="areas">
+      <!-- 構成：エリア（details.area）→ 都道府県（details.pref）→ 店舗（details.store）→ プロカード（div.pro）
+           写真は <div class="photo">写真</div> を <div class="photo"><img src="写真URL" alt="氏名"></div> に差し替え -->
+      <details class="acc area">
+        <summary>
+          <span class="acc-name">関東</span>
+          <span class="acc-count">27店舗</span>
+        </summary>
+        <div class="acc-body">
+          <details class="acc pref">
+            <summary>
+              <span class="acc-name">東京都</span>
+              <span class="acc-count">13店舗</span>
+            </summary>
+            <div class="acc-body">
+              <details class="acc store">
+                <summary>
+                  <span class="acc-name">マイゴルフレンジ高輪台店</span>
+                  <span class="acc-count">プロ 1名</span>
+                </summary>
+                <div class="pros">
+                  <div class="pro">
+                    <div class="photo">写真</div>
+                    <div>
+                      <div class="name">大沼 裕介</div>
+                      <dl class="pro-info">
+                        <dt>経歴</dt><dd>経歴を記載します</dd>
+                        <dt>資格</dt><dd>資格を記載します</dd>
+                      </dl>
+                    </div>
+                  </div>
+                </div>
+              </details>
+              <details class="acc store">
+                <summary>
+                  <span class="acc-name">マイゴルフレンジ ランドル高輪ゲートウェイ店</span>
+                  <span class="acc-count">プロ 2名</span>
+                </summary>
+                <div class="pros">
+                  <div class="pro">
+                    <div class="photo">写真</div>
+                    <div>
+                      <div class="name">大沼 裕介</div>
+                      <dl class="pro-info">
+                        <dt>経歴</dt><dd>経歴を記載します</dd>
+                        <dt>資格</dt><dd>資格を記載します</dd>
+                      </dl>
+                    </div>
+                  </div>
+                  <div class="pro">
+                    <div class="photo">写真</div>
+                    <div>
+                      <div class="name">緒方 亮達</div>
+                      <dl class="pro-info">
+                        <dt>経歴</dt><dd>経歴を記載します</dd>
+                        <dt>資格</dt><dd>資格を記載します</dd>
+                      </dl>
+                    </div>
+                  </div>
+                </div>
+              </details>
+              <details class="acc store">
+                <summary>
+                  <span class="acc-name">マイゴルフレンジ恵比寿</span>
+                  <span class="acc-count">プロ 1名</span>
+                </summary>
+                <div class="pros">
+                  <div class="pro">
+                    <div class="photo">写真</div>
+                    <div>
+                      <div class="name">小澤 勇之</div>
+                      <dl class="pro-info">
+                        <dt>経歴</dt><dd>経歴を記載します</dd>
+                        <dt>資格</dt><dd>資格を記載します</dd>
+                      </dl>
+                    </div>
+                  </div>
+                </div>
+              </details>
+              <details class="acc store">
+                <summary>
+                  <span class="acc-name">マイゴルフレンジ恵比寿西店</span>
+                  <span class="acc-count">プロ 1名</span>
+                </summary>
+                <div class="pros">
+                  <div class="pro">
+                    <div class="photo">写真</div>
+                    <div>
+                      <div class="name">緒方 亮達</div>
+                      <dl class="pro-info">
+                        <dt>経歴</dt><dd>経歴を記載します</dd>
+                        <dt>資格</dt><dd>資格を記載します</dd>
+                      </dl>
+                    </div>
+                  </div>
+                </div>
+              </details>
+              <details class="acc store">
+                <summary>
+                  <span class="acc-name">マイゴルフレンジ六本木</span>
+                  <span class="acc-count">プロ 1名</span>
+                </summary>
+                <div class="pros">
+                  <div class="pro">
+                    <div class="photo">写真</div>
+                    <div>
+                      <div class="name">小澤 勇之</div>
+                      <dl class="pro-info">
+                        <dt>経歴</dt><dd>経歴を記載します</dd>
+                        <dt>資格</dt><dd>資格を記載します</dd>
+                      </dl>
+                    </div>
+                  </div>
+                </div>
+              </details>
+              <details class="acc store">
+                <summary>
+                  <span class="acc-name">マイゴルフレンジ赤坂1st店</span>
+                  <span class="acc-count">プロ 1名</span>
+                </summary>
+                <div class="pros">
+                  <div class="pro">
+                    <div class="photo">写真</div>
+                    <div>
+                      <div class="name">原 まさき</div>
+                      <dl class="pro-info">
+                        <dt>経歴</dt><dd>経歴を記載します</dd>
+                        <dt>資格</dt><dd>資格を記載します</dd>
+                      </dl>
+                    </div>
+                  </div>
+                </div>
+              </details>
+              <details class="acc store">
+                <summary>
+                  <span class="acc-name">マイゴルフレンジ赤坂2nd店</span>
+                  <span class="acc-count">プロ 1名</span>
+                </summary>
+                <div class="pros">
+                  <div class="pro">
+                    <div class="photo">写真</div>
+                    <div>
+                      <div class="name">原 まさき</div>
+                      <dl class="pro-info">
+                        <dt>経歴</dt><dd>経歴を記載します</dd>
+                        <dt>資格</dt><dd>資格を記載します</dd>
+                      </dl>
+                    </div>
+                  </div>
+                </div>
+              </details>
+              <details class="acc store">
+                <summary>
+                  <span class="acc-name">マイゴルフレンジ代官山店</span>
+                  <span class="acc-count">プロ 1名</span>
+                </summary>
+                <div class="pros">
+                  <div class="pro">
+                    <div class="photo">写真</div>
+                    <div>
+                      <div class="name">原 まさき</div>
+                      <dl class="pro-info">
+                        <dt>経歴</dt><dd>経歴を記載します</dd>
+                        <dt>資格</dt><dd>資格を記載します</dd>
+                      </dl>
+                    </div>
+                  </div>
+                </div>
+              </details>
+              <details class="acc store">
+                <summary>
+                  <span class="acc-name">マイゴルフレンジ白金高輪</span>
+                  <span class="acc-count">プロ 1名</span>
+                </summary>
+                <div class="pros">
+                  <div class="pro">
+                    <div class="photo">写真</div>
+                    <div>
+                      <div class="name">磯田 晃圭</div>
+                      <dl class="pro-info">
+                        <dt>経歴</dt><dd>経歴を記載します</dd>
+                        <dt>資格</dt><dd>資格を記載します</dd>
+                      </dl>
+                    </div>
+                  </div>
+                </div>
+              </details>
+              <details class="acc store">
+                <summary>
+                  <span class="acc-name">マイゴルフレンジエグゼクティブ渋谷店</span>
+                  <span class="acc-count">プロ 1名</span>
+                </summary>
+                <div class="pros">
+                  <div class="pro">
+                    <div class="photo">写真</div>
+                    <div>
+                      <div class="name">磯田 晃圭</div>
+                      <dl class="pro-info">
+                        <dt>経歴</dt><dd>経歴を記載します</dd>
+                        <dt>資格</dt><dd>資格を記載します</dd>
+                      </dl>
+                    </div>
+                  </div>
+                </div>
+              </details>
+              <details class="acc store">
+                <summary>
+                  <span class="acc-name">マイゴル浅草店</span>
+                  <span class="acc-count">プロ 1名</span>
+                </summary>
+                <div class="pros">
+                  <div class="pro">
+                    <div class="photo">写真</div>
+                    <div>
+                      <div class="name">山口 琢馬</div>
+                      <dl class="pro-info">
+                        <dt>経歴</dt><dd>経歴を記載します</dd>
+                        <dt>資格</dt><dd>資格を記載します</dd>
+                      </dl>
+                    </div>
+                  </div>
+                </div>
+              </details>
+              <details class="acc store">
+                <summary>
+                  <span class="acc-name">マイゴルフレーン三河島駅前店</span>
+                  <span class="acc-count">プロ 1名</span>
+                </summary>
+                <div class="pros">
+                  <div class="pro">
+                    <div class="photo">写真</div>
+                    <div>
+                      <div class="name">山口 琢馬</div>
+                      <dl class="pro-info">
+                        <dt>経歴</dt><dd>経歴を記載します</dd>
+                        <dt>資格</dt><dd>資格を記載します</dd>
+                      </dl>
+                    </div>
+                  </div>
+                </div>
+              </details>
+              <details class="acc store">
+                <summary>
+                  <span class="acc-name">マイゴル東村山駅前店</span>
+                  <span class="acc-count">プロ 1名</span>
+                </summary>
+                <div class="pros">
+                  <div class="pro">
+                    <div class="photo">写真</div>
+                    <div>
+                      <div class="name">西村 和也</div>
+                      <dl class="pro-info">
+                        <dt>経歴</dt><dd>経歴を記載します</dd>
+                        <dt>資格</dt><dd>資格を記載します</dd>
+                      </dl>
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </details>
+          <details class="acc pref">
+            <summary>
+              <span class="acc-name">神奈川県</span>
+              <span class="acc-count">9店舗</span>
+            </summary>
+            <div class="acc-body">
+              <details class="acc store">
+                <summary>
+                  <span class="acc-name">マイゴルららぽーと横浜店</span>
+                  <span class="acc-count">プロ 2名</span>
+                </summary>
+                <div class="pros">
+                  <div class="pro">
+                    <div class="photo">写真</div>
+                    <div>
+                      <div class="name">井上 朋美</div>
+                      <dl class="pro-info">
+                        <dt>経歴</dt><dd>経歴を記載します</dd>
+                        <dt>資格</dt><dd>資格を記載します</dd>
+                      </dl>
+                    </div>
+                  </div>
+                  <div class="pro">
+                    <div class="photo">写真</div>
+                    <div>
+                      <div class="name">川瀬 裕之</div>
+                      <dl class="pro-info">
+                        <dt>経歴</dt><dd>経歴を記載します</dd>
+                        <dt>資格</dt><dd>資格を記載します</dd>
+                      </dl>
+                    </div>
+                  </div>
+                </div>
+              </details>
+              <details class="acc store">
+                <summary>
+                  <span class="acc-name">マイゴル西横浜店</span>
+                  <span class="acc-count">プロ 3名</span>
+                </summary>
+                <div class="pros">
+                  <div class="pro">
+                    <div class="photo">写真</div>
+                    <div>
+                      <div class="name">井上 朋美</div>
+                      <dl class="pro-info">
+                        <dt>経歴</dt><dd>経歴を記載します</dd>
+                        <dt>資格</dt><dd>資格を記載します</dd>
+                      </dl>
+                    </div>
+                  </div>
+                  <div class="pro">
+                    <div class="photo">写真</div>
+                    <div>
+                      <div class="name">斉藤 響貴</div>
+                      <dl class="pro-info">
+                        <dt>経歴</dt><dd>経歴を記載します</dd>
+                        <dt>資格</dt><dd>資格を記載します</dd>
+                      </dl>
+                    </div>
+                  </div>
+                  <div class="pro">
+                    <div class="photo">写真</div>
+                    <div>
+                      <div class="name">川瀬 裕之</div>
+                      <dl class="pro-info">
+                        <dt>経歴</dt><dd>経歴を記載します</dd>
+                        <dt>資格</dt><dd>資格を記載します</dd>
+                      </dl>
+                    </div>
+                  </div>
+                </div>
+              </details>
+              <details class="acc store">
+                <summary>
+                  <span class="acc-name">マイゴル横浜藤が丘店</span>
+                  <span class="acc-count">プロ 1名</span>
+                </summary>
+                <div class="pros">
+                  <div class="pro">
+                    <div class="photo">写真</div>
+                    <div>
+                      <div class="name">斉藤 響貴</div>
+                      <dl class="pro-info">
+                        <dt>経歴</dt><dd>経歴を記載します</dd>
+                        <dt>資格</dt><dd>資格を記載します</dd>
+                      </dl>
+                    </div>
+                  </div>
+                </div>
+              </details>
+              <details class="acc store">
+                <summary>
+                  <span class="acc-name">マイゴルフレーン白楽駅前店</span>
+                  <span class="acc-count">プロ 1名</span>
+                </summary>
+                <div class="pros">
+                  <div class="pro">
+                    <div class="photo">写真</div>
+                    <div>
+                      <div class="name">井上 朋美</div>
+                      <dl class="pro-info">
+                        <dt>経歴</dt><dd>経歴を記載します</dd>
+                        <dt>資格</dt><dd>資格を記載します</dd>
+                      </dl>
+                    </div>
+                  </div>
+                </div>
+              </details>
+              <details class="acc store">
+                <summary>
+                  <span class="acc-name">マイゴルフレーンイオン本牧店</span>
+                  <span class="acc-count">プロ 1名</span>
+                </summary>
+                <div class="pros">
+                  <div class="pro">
+                    <div class="photo">写真</div>
+                    <div>
+                      <div class="name">川瀬 裕之</div>
+                      <dl class="pro-info">
+                        <dt>経歴</dt><dd>経歴を記載します</dd>
+                        <dt>資格</dt><dd>資格を記載します</dd>
+                      </dl>
+                    </div>
+                  </div>
+                </div>
+              </details>
+              <details class="acc store">
+                <summary>
+                  <span class="acc-name">マイゴル武蔵中原駅前店</span>
+                  <span class="acc-count">プロ 1名</span>
+                </summary>
+                <div class="pros">
+                  <div class="pro">
+                    <div class="photo">写真</div>
+                    <div>
+                      <div class="name">西本 尚功</div>
+                      <dl class="pro-info">
+                        <dt>経歴</dt><dd>経歴を記載します</dd>
+                        <dt>資格</dt><dd>資格を記載します</dd>
+                      </dl>
+                    </div>
+                  </div>
+                </div>
+              </details>
+              <details class="acc store">
+                <summary>
+                  <span class="acc-name">マイゴル川崎野川店</span>
+                  <span class="acc-count">プロ 1名</span>
+                </summary>
+                <div class="pros">
+                  <div class="pro">
+                    <div class="photo">写真</div>
+                    <div>
+                      <div class="name">西本 尚功</div>
+                      <dl class="pro-info">
+                        <dt>経歴</dt><dd>経歴を記載します</dd>
+                        <dt>資格</dt><dd>資格を記載します</dd>
+                      </dl>
+                    </div>
+                  </div>
+                </div>
+              </details>
+              <details class="acc store">
+                <summary>
+                  <span class="acc-name">マイゴルブランチ茅ヶ崎店</span>
+                  <span class="acc-count">プロ 1名</span>
+                </summary>
+                <div class="pros">
+                  <div class="pro">
+                    <div class="photo">写真</div>
+                    <div>
+                      <div class="name">斉藤 響貴</div>
+                      <dl class="pro-info">
+                        <dt>経歴</dt><dd>経歴を記載します</dd>
+                        <dt>資格</dt><dd>資格を記載します</dd>
+                      </dl>
+                    </div>
+                  </div>
+                </div>
+              </details>
+              <details class="acc store">
+                <summary>
+                  <span class="acc-name">マイゴル厚木林店</span>
+                  <span class="acc-count">プロ 1名</span>
+                </summary>
+                <div class="pros">
+                  <div class="pro">
+                    <div class="photo">写真</div>
+                    <div>
+                      <div class="name">徳山 歩</div>
+                      <dl class="pro-info">
+                        <dt>経歴</dt><dd>経歴を記載します</dd>
+                        <dt>資格</dt><dd>資格を記載します</dd>
+                      </dl>
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </details>
+          <details class="acc pref">
+            <summary>
+              <span class="acc-name">埼玉県</span>
+              <span class="acc-count">3店舗</span>
+            </summary>
+            <div class="acc-body">
+              <details class="acc store">
+                <summary>
+                  <span class="acc-name">マイゴル川口店</span>
+                  <span class="acc-count">プロ 1名</span>
+                </summary>
+                <div class="pros">
+                  <div class="pro">
+                    <div class="photo">写真</div>
+                    <div>
+                      <div class="name">緒方 亮達</div>
+                      <dl class="pro-info">
+                        <dt>経歴</dt><dd>経歴を記載します</dd>
+                        <dt>資格</dt><dd>資格を記載します</dd>
+                      </dl>
+                    </div>
+                  </div>
+                </div>
+              </details>
+              <details class="acc store">
+                <summary>
+                  <span class="acc-name">マイゴル草加（獨協大学前駅）店</span>
+                  <span class="acc-count">プロ 1名</span>
+                </summary>
+                <div class="pros">
+                  <div class="pro">
+                    <div class="photo">写真</div>
+                    <div>
+                      <div class="name">古俣 佳吾</div>
+                      <dl class="pro-info">
+                        <dt>経歴</dt><dd>経歴を記載します</dd>
+                        <dt>資格</dt><dd>資格を記載します</dd>
+                      </dl>
+                    </div>
+                  </div>
+                </div>
+              </details>
+              <details class="acc store">
+                <summary>
+                  <span class="acc-name">マイゴルフレーン小手指店</span>
+                  <span class="acc-count">プロ 1名</span>
+                </summary>
+                <div class="pros">
+                  <div class="pro">
+                    <div class="photo">写真</div>
+                    <div>
+                      <div class="name">西村 和也</div>
+                      <dl class="pro-info">
+                        <dt>経歴</dt><dd>経歴を記載します</dd>
+                        <dt>資格</dt><dd>資格を記載します</dd>
+                      </dl>
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </details>
+          <details class="acc pref">
+            <summary>
+              <span class="acc-name">茨城県</span>
+              <span class="acc-count">1店舗</span>
+            </summary>
+            <div class="acc-body">
+              <details class="acc store">
+                <summary>
+                  <span class="acc-name">マイゴルフレーンイオンタウン守谷店</span>
+                  <span class="acc-count">プロ 1名</span>
+                </summary>
+                <div class="pros">
+                  <div class="pro">
+                    <div class="photo">写真</div>
+                    <div>
+                      <div class="name">小林 豊司</div>
+                      <dl class="pro-info">
+                        <dt>経歴</dt><dd>経歴を記載します</dd>
+                        <dt>資格</dt><dd>資格を記載します</dd>
+                      </dl>
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </details>
+          <details class="acc pref">
+            <summary>
+              <span class="acc-name">長野県</span>
+              <span class="acc-count">1店舗</span>
+            </summary>
+            <div class="acc-body">
+              <details class="acc store">
+                <summary>
+                  <span class="acc-name">マイゴル佐久平店</span>
+                  <span class="acc-count">プロ 1名</span>
+                </summary>
+                <div class="pros">
+                  <div class="pro">
+                    <div class="photo">写真</div>
+                    <div>
+                      <div class="name">小澤 勇之</div>
+                      <dl class="pro-info">
+                        <dt>経歴</dt><dd>経歴を記載します</dd>
+                        <dt>資格</dt><dd>資格を記載します</dd>
+                      </dl>
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="acc area">
+        <summary>
+          <span class="acc-name">関西</span>
+          <span class="acc-count">4店舗</span>
+        </summary>
+        <div class="acc-body">
+          <details class="acc pref">
+            <summary>
+              <span class="acc-name">大阪府</span>
+              <span class="acc-count">3店舗</span>
+            </summary>
+            <div class="acc-body">
+              <details class="acc store">
+                <summary>
+                  <span class="acc-name">マイゴルフレーン茨木市駅前店</span>
+                  <span class="acc-count">プロ 1名</span>
+                </summary>
+                <div class="pros">
+                  <div class="pro">
+                    <div class="photo">写真</div>
+                    <div>
+                      <div class="name">西之辻 泰宏</div>
+                      <dl class="pro-info">
+                        <dt>経歴</dt><dd>経歴を記載します</dd>
+                        <dt>資格</dt><dd>資格を記載します</dd>
+                      </dl>
+                    </div>
+                  </div>
+                </div>
+              </details>
+              <details class="acc store">
+                <summary>
+                  <span class="acc-name">マイゴルフレーン天王寺店</span>
+                  <span class="acc-count">プロ 1名</span>
+                </summary>
+                <div class="pros">
+                  <div class="pro">
+                    <div class="photo">写真</div>
+                    <div>
+                      <div class="name">山本 雅彦</div>
+                      <dl class="pro-info">
+                        <dt>経歴</dt><dd>経歴を記載します</dd>
+                        <dt>資格</dt><dd>資格を記載します</dd>
+                      </dl>
+                    </div>
+                  </div>
+                </div>
+              </details>
+              <details class="acc store">
+                <summary>
+                  <span class="acc-name">マイゴル平野瓜破店</span>
+                  <span class="acc-count">プロ 1名</span>
+                </summary>
+                <div class="pros">
+                  <div class="pro">
+                    <div class="photo">写真</div>
+                    <div>
+                      <div class="name">安宅 秀平</div>
+                      <dl class="pro-info">
+                        <dt>経歴</dt><dd>経歴を記載します</dd>
+                        <dt>資格</dt><dd>資格を記載します</dd>
+                      </dl>
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </details>
+          <details class="acc pref">
+            <summary>
+              <span class="acc-name">兵庫県</span>
+              <span class="acc-count">1店舗</span>
+            </summary>
+            <div class="acc-body">
+              <details class="acc store">
+                <summary>
+                  <span class="acc-name">マイゴルイオンタウン川西店</span>
+                  <span class="acc-count">プロ 1名</span>
+                </summary>
+                <div class="pros">
+                  <div class="pro">
+                    <div class="photo">写真</div>
+                    <div>
+                      <div class="name">山本 直樹</div>
+                      <dl class="pro-info">
+                        <dt>経歴</dt><dd>経歴を記載します</dd>
+                        <dt>資格</dt><dd>資格を記載します</dd>
+                      </dl>
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="acc area">
+        <summary>
+          <span class="acc-name">中部</span>
+          <span class="acc-count">4店舗</span>
+        </summary>
+        <div class="acc-body">
+          <details class="acc pref">
+            <summary>
+              <span class="acc-name">愛知県</span>
+              <span class="acc-count">4店舗</span>
+            </summary>
+            <div class="acc-body">
+              <details class="acc store">
+                <summary>
+                  <span class="acc-name">マイゴル藤が丘店</span>
+                  <span class="acc-count">プロ 1名</span>
+                </summary>
+                <div class="pros">
+                  <div class="pro">
+                    <div class="photo">写真</div>
+                    <div>
+                      <div class="name">鷹見 修</div>
+                      <dl class="pro-info">
+                        <dt>経歴</dt><dd>経歴を記載します</dd>
+                        <dt>資格</dt><dd>資格を記載します</dd>
+                      </dl>
+                    </div>
+                  </div>
+                </div>
+              </details>
+              <details class="acc store">
+                <summary>
+                  <span class="acc-name">マイゴル熱田店</span>
+                  <span class="acc-count">プロ 3名</span>
+                </summary>
+                <div class="pros">
+                  <div class="pro">
+                    <div class="photo">写真</div>
+                    <div>
+                      <div class="name">鷹見 修</div>
+                      <dl class="pro-info">
+                        <dt>経歴</dt><dd>経歴を記載します</dd>
+                        <dt>資格</dt><dd>資格を記載します</dd>
+                      </dl>
+                    </div>
+                  </div>
+                  <div class="pro">
+                    <div class="photo">写真</div>
+                    <div>
+                      <div class="name">荻田 裕次</div>
+                      <dl class="pro-info">
+                        <dt>経歴</dt><dd>経歴を記載します</dd>
+                        <dt>資格</dt><dd>資格を記載します</dd>
+                      </dl>
+                    </div>
+                  </div>
+                  <div class="pro">
+                    <div class="photo">写真</div>
+                    <div>
+                      <div class="name">古賀 義邦</div>
+                      <dl class="pro-info">
+                        <dt>経歴</dt><dd>経歴を記載します</dd>
+                        <dt>資格</dt><dd>資格を記載します</dd>
+                      </dl>
+                    </div>
+                  </div>
+                </div>
+              </details>
+              <details class="acc store">
+                <summary>
+                  <span class="acc-name">マイゴルみよし店</span>
+                  <span class="acc-count">プロ 2名</span>
+                </summary>
+                <div class="pros">
+                  <div class="pro">
+                    <div class="photo">写真</div>
+                    <div>
+                      <div class="name">鷹見 修</div>
+                      <dl class="pro-info">
+                        <dt>経歴</dt><dd>経歴を記載します</dd>
+                        <dt>資格</dt><dd>資格を記載します</dd>
+                      </dl>
+                    </div>
+                  </div>
+                  <div class="pro">
+                    <div class="photo">写真</div>
+                    <div>
+                      <div class="name">古賀 義邦</div>
+                      <dl class="pro-info">
+                        <dt>経歴</dt><dd>経歴を記載します</dd>
+                        <dt>資格</dt><dd>資格を記載します</dd>
+                      </dl>
+                    </div>
+                  </div>
+                </div>
+              </details>
+              <details class="acc store">
+                <summary>
+                  <span class="acc-name">マイゴル刈谷店</span>
+                  <span class="acc-count">プロ 2名</span>
+                </summary>
+                <div class="pros">
+                  <div class="pro">
+                    <div class="photo">写真</div>
+                    <div>
+                      <div class="name">古賀 義邦</div>
+                      <dl class="pro-info">
+                        <dt>経歴</dt><dd>経歴を記載します</dd>
+                        <dt>資格</dt><dd>資格を記載します</dd>
+                      </dl>
+                    </div>
+                  </div>
+                  <div class="pro">
+                    <div class="photo">写真</div>
+                    <div>
+                      <div class="name">永田 侑也</div>
+                      <dl class="pro-info">
+                        <dt>経歴</dt><dd>経歴を記載します</dd>
+                        <dt>資格</dt><dd>資格を記載します</dd>
+                      </dl>
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details class="acc area">
+        <summary>
+          <span class="acc-name">九州</span>
+          <span class="acc-count">3店舗</span>
+        </summary>
+        <div class="acc-body">
+          <details class="acc pref">
+            <summary>
+              <span class="acc-name">福岡県</span>
+              <span class="acc-count">3店舗</span>
+            </summary>
+            <div class="acc-body">
+              <details class="acc store">
+                <summary>
+                  <span class="acc-name">マイゴル福岡昭代店</span>
+                  <span class="acc-count">プロ 1名</span>
+                </summary>
+                <div class="pros">
+                  <div class="pro">
+                    <div class="photo">写真</div>
+                    <div>
+                      <div class="name">山本 英樹</div>
+                      <dl class="pro-info">
+                        <dt>経歴</dt><dd>経歴を記載します</dd>
+                        <dt>資格</dt><dd>資格を記載します</dd>
+                      </dl>
+                    </div>
+                  </div>
+                </div>
+              </details>
+              <details class="acc store">
+                <summary>
+                  <span class="acc-name">マイゴル天神南店</span>
+                  <span class="acc-count">プロ 2名</span>
+                </summary>
+                <div class="pros">
+                  <div class="pro">
+                    <div class="photo">写真</div>
+                    <div>
+                      <div class="name">山本 英樹</div>
+                      <dl class="pro-info">
+                        <dt>経歴</dt><dd>経歴を記載します</dd>
+                        <dt>資格</dt><dd>資格を記載します</dd>
+                      </dl>
+                    </div>
+                  </div>
+                  <div class="pro">
+                    <div class="photo">写真</div>
+                    <div>
+                      <div class="name">濱田 和也</div>
+                      <dl class="pro-info">
+                        <dt>経歴</dt><dd>経歴を記載します</dd>
+                        <dt>資格</dt><dd>資格を記載します</dd>
+                      </dl>
+                    </div>
+                  </div>
+                </div>
+              </details>
+              <details class="acc store">
+                <summary>
+                  <span class="acc-name">マイゴルブランチ博多パピヨンガーデン店</span>
+                  <span class="acc-count">プロ 1名</span>
+                </summary>
+                <div class="pros">
+                  <div class="pro">
+                    <div class="photo">写真</div>
+                    <div>
+                      <div class="name">山本 英樹</div>
+                      <dl class="pro-info">
+                        <dt>経歴</dt><dd>経歴を記載します</dd>
+                        <dt>資格</dt><dd>資格を記載します</dd>
+                      </dl>
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </details>
+        </div>
+      </details>
+    </div>
+    <div class="cta-mid">
+      <a class="btn red" href="#entry">お年玉価格で申し込む<span class="arrow">›</span></a>
+    </div>
+  </section>
+
+  <!-- 7. よくある質問 -->
+  <section id="faq" class="faq">
+    <h2 class="sec-title"><span class="en">Q&amp;A</span>よくある質問</h2>
+    <details>
+      <summary>ゴルフ初心者でも受けられますか？</summary>
+      <div class="a">はい、もちろんです。マンツーマンなので、クラブの握り方など基本からレベルに合わせて進めます。</div>
+    </details>
+    <details>
+      <summary>複数のプロのレッスンを受けてもいいですか？</summary>
+      <div class="a">はい。キャンペーン価格はプロごとに1回ずつご利用いただけます。気になるプロを受け比べて、相性の合うプロを見つけてください。</div>
+    </details>
+    <details>
+      <summary>持ち物は何が必要ですか？</summary>
+      <div class="a">クラブはレンタルがあるので、手ぶらでもお越しいただけます。グローブ・シューズの貸し出しは店舗によって異なりますので、ご注意ください。</div>
+    </details>
+    <details>
+      <summary>レッスン後に入会などの勧誘はありますか？</summary>
+      <div class="a">無理な勧誘はいたしません。レッスンを続けたい方には、レッスンプロからご案内できます。</div>
+    </details>
+    <details>
+      <summary>予約後のキャンセルはできますか？</summary>
+      <div class="a">ご予約後のキャンセルはできません。日程をよくご確認のうえ、お申し込みください。</div>
+    </details>
+    <details>
+      <summary>支払い方法を教えてください。</summary>
+      <div class="a">お申し込み時の事前決済となります。</div>
+    </details>
+  </section>
+
+  <!-- 8. 注意事項 -->
+  <section id="notes">
+    <h2 class="sec-title"><span class="en">NOTICE</span>注意事項</h2>
+    <ul class="notes">
+      <li>お申し込みは2027年1月1日（金）〜1月29日（金）の期間に限ります。お申し込み期間を過ぎてのご連絡は対応できませんので、ご了承ください。</li>
+      <li>受講期間は2027年1月3日（日）〜1月31日（日）です。期間外は通常料金となります。</li>
+      <li>キャンペーン価格のご利用は、レッスンプロごとにお一人さま1回までです。</li>
+      <li>会員の方・非会員の方どちらもご利用いただけます。</li>
+      <li><b>マイゴルのプランに登録していない方は、別途施設利用料金がかかります。</b>また、プランによっては、プラン登録店舗以外で受講する場合も同様に施設利用料金がかかりますので、ご注意ください。</li>
+      <li>お申し込み後、公式LINEで日程を調整し、ご予約確定となります。お申し込みの時点では確定していません。</li>
+      <li>お申し込み枠には限りがあります。</li>
+      <li>お支払いは、お申し込み時の事前決済です。</li>
+      <li>ご予約は各プロの空き状況によります。ご希望の日時に添えない場合があります。</li>
+      <li>他のキャンペーン・割引との併用はできません。</li>
+      <li><b>ご予約後のキャンセルはできません。</b></li>
+      <li>こちらのご予約は専用サイトからのお申し込みとなります。アプリ内のレッスン予約機能は対象外です。誤ってアプリ内からご予約された場合でも、ご返金などの対応はいたしかねますので、あらかじめご了承ください。</li>
+    </ul>
+  </section>
+
+  <!-- 9. 最後のひと押し -->
+  <section class="last" id="entry">
+    <h2 class="sec-title"><span class="en">ENTRY</span>お年玉価格は1月だけ</h2>
+    <div class="deadline">
+      申込締切<br><span class="d">1月29日（金）</span>
+    </div>
+    <p class="limited">お申し込み枠には限りがあります。<br>お早めにお申し込みください。</p>
+    <p>受講期間は<b>1月3日（日）〜1月31日（日）</b>です。</p>
+
+    <!-- ▼ お申し込みフォーム（送信先：/api/entry/newyear-2027） -->
+    <form class="entry-form" id="entry-form" action="/api/entry/newyear-2027" method="post" novalidate>
+      <h3 class="form-title">お申し込みフォーム</h3>
+      <p class="form-lead"><span class="req">必須</span>の項目は必ずご入力ください。</p>
+
+      <div class="field">
+        <label for="f-name">氏名<span class="req">必須</span></label>
+        <input id="f-name" type="text" name="name" autocomplete="name" placeholder="例：山田 太郎" required>
+      </div>
+      <div class="field">
+        <label for="f-tel">電話番号<span class="req">必須</span></label>
+        <input id="f-tel" type="tel" name="tel" autocomplete="tel" inputmode="tel" placeholder="例：090-1234-5678" required>
+      </div>
+      <div class="field">
+        <label for="f-mail">メールアドレス<span class="req">必須</span></label>
+        <input id="f-mail" type="email" name="email" autocomplete="email" placeholder="例：mygolf@example.com" required>
+      </div>
+      <div class="field">
+        <p class="label">希望店舗（複数選択可）<span class="req">必須</span></p>
+        <p class="help">エリアをタップして、ご希望の店舗にチェックを入れてください。</p>
+        <div class="st-list" id="store-list">
+          <details class="st-area">
+            <summary>関東<span>27店舗</span></summary>
+            <div class="st-body">
+            <p class="st-pref">東京都</p>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴルフレンジ高輪台店"><span>マイゴルフレンジ高輪台店</span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴルフレンジ ランドル高輪ゲートウェイ店"><span>マイゴルフレンジ ランドル高輪ゲートウェイ店</span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴルフレンジ恵比寿"><span>マイゴルフレンジ恵比寿</span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴルフレンジ恵比寿西店"><span>マイゴルフレンジ恵比寿西店</span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴルフレンジ六本木"><span>マイゴルフレンジ六本木</span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴルフレンジ赤坂1st店"><span>マイゴルフレンジ赤坂1st店</span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴルフレンジ赤坂2nd店"><span>マイゴルフレンジ赤坂2nd店</span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴルフレンジ代官山店"><span>マイゴルフレンジ代官山店</span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴルフレンジ白金高輪"><span>マイゴルフレンジ白金高輪</span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴルフレンジエグゼクティブ渋谷店"><span>マイゴルフレンジエグゼクティブ渋谷店</span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴル浅草店"><span>マイゴル浅草店</span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴルフレーン三河島駅前店"><span>マイゴルフレーン三河島駅前店</span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴル東村山駅前店"><span>マイゴル東村山駅前店</span></label>
+            <p class="st-pref">神奈川県</p>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴルららぽーと横浜店"><span>マイゴルららぽーと横浜店</span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴル西横浜店"><span>マイゴル西横浜店</span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴル横浜藤が丘店"><span>マイゴル横浜藤が丘店</span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴルフレーン白楽駅前店"><span>マイゴルフレーン白楽駅前店</span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴルフレーンイオン本牧店"><span>マイゴルフレーンイオン本牧店</span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴル武蔵中原駅前店"><span>マイゴル武蔵中原駅前店</span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴル川崎野川店"><span>マイゴル川崎野川店</span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴルブランチ茅ヶ崎店"><span>マイゴルブランチ茅ヶ崎店</span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴル厚木林店"><span>マイゴル厚木林店</span></label>
+            <p class="st-pref">埼玉県</p>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴル川口店"><span>マイゴル川口店</span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴル草加（獨協大学前駅）店"><span>マイゴル草加（獨協大学前駅）店</span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴルフレーン小手指店"><span>マイゴルフレーン小手指店</span></label>
+            <p class="st-pref">茨城県</p>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴルフレーンイオンタウン守谷店"><span>マイゴルフレーンイオンタウン守谷店</span></label>
+            <p class="st-pref">長野県</p>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴル佐久平店"><span>マイゴル佐久平店</span></label>
+            </div>
+          </details>
+          <details class="st-area">
+            <summary>関西<span>4店舗</span></summary>
+            <div class="st-body">
+            <p class="st-pref">大阪府</p>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴルフレーン茨木市駅前店"><span>マイゴルフレーン茨木市駅前店</span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴルフレーン天王寺店"><span>マイゴルフレーン天王寺店</span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴル平野瓜破店"><span>マイゴル平野瓜破店</span></label>
+            <p class="st-pref">兵庫県</p>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴルイオンタウン川西店"><span>マイゴルイオンタウン川西店</span></label>
+            </div>
+          </details>
+          <details class="st-area">
+            <summary>中部<span>4店舗</span></summary>
+            <div class="st-body">
+            <p class="st-pref">愛知県</p>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴル藤が丘店"><span>マイゴル藤が丘店</span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴル熱田店"><span>マイゴル熱田店</span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴルみよし店"><span>マイゴルみよし店</span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴル刈谷店"><span>マイゴル刈谷店</span></label>
+            </div>
+          </details>
+          <details class="st-area">
+            <summary>九州<span>3店舗</span></summary>
+            <div class="st-body">
+            <p class="st-pref">福岡県</p>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴル福岡昭代店"><span>マイゴル福岡昭代店</span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴル天神南店"><span>マイゴル天神南店</span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴルブランチ博多パピヨンガーデン店"><span>マイゴルブランチ博多パピヨンガーデン店</span></label>
+            </div>
+          </details>
+        </div>
+        <p class="st-selected" id="store-selected">選択中の店舗：なし</p>
+      </div>
+      <div class="field">
+        <p class="label">希望日時（3つまで）</p>
+        <p class="help">受講期間：1月3日（日）〜1月31日（日）／お申し込み日の2日後以降からお選びいただけます</p>
+          <div class="dt-row">
+            <span class="dt-label">第1希望<span class="req">必須</span></span>
+            <input type="date" name="date1" class="js-date" required>
+            <select name="time1" required><option value="">時間帯</option><option value="7:00〜9:00">7:00〜9:00</option><option value="8:00〜10:00">8:00〜10:00</option><option value="9:00〜11:00">9:00〜11:00</option><option value="10:00〜12:00">10:00〜12:00</option><option value="11:00〜13:00">11:00〜13:00</option><option value="12:00〜14:00">12:00〜14:00</option><option value="13:00〜15:00">13:00〜15:00</option><option value="14:00〜16:00">14:00〜16:00</option><option value="15:00〜17:00">15:00〜17:00</option><option value="16:00〜18:00">16:00〜18:00</option><option value="17:00〜19:00">17:00〜19:00</option><option value="18:00〜20:00">18:00〜20:00</option><option value="19:00〜21:00">19:00〜21:00</option><option value="20:00〜22:00">20:00〜22:00</option></select>
+          </div>
+          <div class="dt-row">
+            <span class="dt-label">第2希望<span class="opt">任意</span></span>
+            <input type="date" name="date2" class="js-date">
+            <select name="time2"><option value="">時間帯</option><option value="7:00〜9:00">7:00〜9:00</option><option value="8:00〜10:00">8:00〜10:00</option><option value="9:00〜11:00">9:00〜11:00</option><option value="10:00〜12:00">10:00〜12:00</option><option value="11:00〜13:00">11:00〜13:00</option><option value="12:00〜14:00">12:00〜14:00</option><option value="13:00〜15:00">13:00〜15:00</option><option value="14:00〜16:00">14:00〜16:00</option><option value="15:00〜17:00">15:00〜17:00</option><option value="16:00〜18:00">16:00〜18:00</option><option value="17:00〜19:00">17:00〜19:00</option><option value="18:00〜20:00">18:00〜20:00</option><option value="19:00〜21:00">19:00〜21:00</option><option value="20:00〜22:00">20:00〜22:00</option></select>
+          </div>
+          <div class="dt-row">
+            <span class="dt-label">第3希望<span class="opt">任意</span></span>
+            <input type="date" name="date3" class="js-date">
+            <select name="time3"><option value="">時間帯</option><option value="7:00〜9:00">7:00〜9:00</option><option value="8:00〜10:00">8:00〜10:00</option><option value="9:00〜11:00">9:00〜11:00</option><option value="10:00〜12:00">10:00〜12:00</option><option value="11:00〜13:00">11:00〜13:00</option><option value="12:00〜14:00">12:00〜14:00</option><option value="13:00〜15:00">13:00〜15:00</option><option value="14:00〜16:00">14:00〜16:00</option><option value="15:00〜17:00">15:00〜17:00</option><option value="16:00〜18:00">16:00〜18:00</option><option value="17:00〜19:00">17:00〜19:00</option><option value="18:00〜20:00">18:00〜20:00</option><option value="19:00〜21:00">19:00〜21:00</option><option value="20:00〜22:00">20:00〜22:00</option></select>
+          </div>
+      </div>
+
+      <div class="field">
+        <p class="label">今回のレッスンで、どんなことを教わりたいですか？<span class="req">必須</span></p>
+        <p class="help">ご希望に合ったレッスンプロをご紹介するため、現在のお悩みや改善したいことを教えてください。<br><b>（複数選択可・最大3つまで）</b></p>
+        <div class="chk-list" id="worry-list">
+            <label class="chk"><input type="checkbox" name="worry" value="ゴルフを始めたばかりなので基礎から教わりたい"><span>ゴルフを始めたばかりなので基礎から教わりたい</span></label>
+            <label class="chk"><input type="checkbox" name="worry" value="スイングフォームを改善したい"><span>スイングフォームを改善したい</span></label>
+            <label class="chk"><input type="checkbox" name="worry" value="ドライバーの飛距離を伸ばしたい"><span>ドライバーの飛距離を伸ばしたい</span></label>
+            <label class="chk"><input type="checkbox" name="worry" value="スライス・フックを改善したい"><span>スライス・フックを改善したい</span></label>
+            <label class="chk"><input type="checkbox" name="worry" value="ダフリ・トップ・シャンクを改善したい"><span>ダフリ・トップ・シャンクを改善したい</span></label>
+            <label class="chk"><input type="checkbox" name="worry" value="ショットの方向性・安定性を高めたい"><span>ショットの方向性・安定性を高めたい</span></label>
+            <label class="chk"><input type="checkbox" name="worry" value="アイアンが上手くなりたい"><span>アイアンが上手くなりたい</span></label>
+            <label class="chk"><input type="checkbox" name="worry" value="フェアウェイウッド・ユーティリティが上手くなりたい"><span>フェアウェイウッド・ユーティリティが上手くなりたい</span></label>
+            <label class="chk"><input type="checkbox" name="worry" value="アプローチが上手くなりたい"><span>アプローチが上手くなりたい</span></label>
+            <label class="chk"><input type="checkbox" name="worry" value="パターが上手くなりたい"><span>パターが上手くなりたい</span></label>
+            <label class="chk"><input type="checkbox" name="worry" value="スコアを改善したい（100切り・90切りなど）"><span>スコアを改善したい（100切り・90切りなど）</span></label>
+            <label class="chk"><input type="checkbox" name="worry" value="自分に合った練習方法を知りたい"><span>自分に合った練習方法を知りたい</span></label>
+            <label class="chk"><input type="checkbox" name="worry" value="自分の課題が分からないのでプロに診断してほしい"><span>自分の課題が分からないのでプロに診断してほしい</span></label>
+            <label class="chk"><input type="checkbox" name="worry" value="その他" id="worry-other"><span>その他（自由記述）</span></label>
+            <input type="text" name="worry_other" id="worry-other-text" class="other-text" placeholder="その他の内容をご記入ください" disabled>
+        </div>
+        <p class="count" id="worry-count">0 / 3 選択中</p>
+      </div>
+      <div class="field">
+        <label for="f-detail">その他、ご希望や具体的なお悩みがあればご記入ください。<span class="opt">任意</span></label>
+        <textarea id="f-detail" name="detail" rows="4" placeholder="例：ドライバーで右に曲がることが多く、OBを減らしたいです。"></textarea>
+      </div>
+
+      <div class="field">
+        <p class="label">レッスンプロの選択方法をお選びください<span class="req">必須</span></p>
+        <div class="radio-list">
+          <label class="rad"><input type="radio" name="pro_choice" value="自分でレッスンプロを選びたい" required><span>自分でレッスンプロを選びたい</span></label>
+          <div class="pro-select" id="pro-select" hidden>
+            <select name="pro" id="f-pro"><option value="">先に希望店舗を選択してください</option></select>
+          </div>
+          <label class="rad"><input type="radio" name="pro_choice" value="マイゴルにお任せしたい"><span>マイゴルにお任せしたい</span></label>
+          <label class="rad"><input type="radio" name="pro_choice" value="特に希望はない（日時を優先したい）"><span>特に希望はない（日時を優先したい）</span></label>
+        </div>
+      </div>
+
+      <div class="agree">
+        <label class="chk"><input type="checkbox" name="agree" required><span><a href="#notes">注意事項</a>（ご予約後のキャンセル不可・施設利用料金・LINEでの日程確定など）を確認し、同意します。<span class="req">必須</span></span></label>
+      </div>
+      <div class="agree">
+        <label class="chk"><input type="checkbox" name="privacy" required><span><a href="https://mygol.golf/privacy" target="_blank" rel="noopener">プライバシーポリシー</a>を確認し、同意します。<span class="req">必須</span></span></label>
+      </div>
+      <div class="hp-field" aria-hidden="true"><label>ウェブサイト<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="ts-wrap"><div class="cf-turnstile" data-sitekey="__TURNSTILE_SITE_KEY__" data-language="ja"></div></div>
+
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+      <button type="submit" class="btn">この内容で申し込む<span class="arrow">›</span></button>
+      <p class="after-note">送信後、<b>お申し込み完了画面より公式LINEを友だち登録し、トーク画面にフルネームを送って</b>日程確定のご連絡をお待ちください。この時点ではご予約は確定していません。</p>
+    </form>
+    <div class="form-done" id="form-done" hidden>
+      <span class="done-check" aria-hidden="true"></span>
+      <p class="form-done-title">お申し込み完了</p>
+      <p class="form-done-sub">お申し込み内容は送信済みです。</p>
+      <div class="done-alert"><span class="alert-icon">!</span><p>まだご予約確定ではございません。</p></div>
+      <p class="done-q">LINE登録はお済みですか？</p>
+      <p class="done-text"><span class="nb">まだの方は公式LINEを友だち登録し、</span><span class="nb">トーク画面より</span><br><b>フルネームを“必ず”お送りください。</b></p>
+      <a class="done-line" href="https://lin.ee/ufuEt71" target="_blank" rel="noopener">公式LINEを友だち登録する<span class="arrow">›</span></a>
+      <a class="form-again" href="#" id="form-again">別のプロのレッスンを追加で申し込む場合はこちら</a>
+    </div>
+    <!-- ▲ お申し込みフォームここまで -->
+
+    <a class="contact" href="https://lin.ee/ufuEt71" target="_blank" rel="noopener">
+      <span class="contact-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path fill="#fff" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6C21.4 14.2 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg>
+      </span>
+      <span class="contact-body">
+        <span class="contact-label">CONTACT</span>
+        <span class="contact-title">お問い合わせは公式LINEへ</span>
+        <span class="contact-desc">プロ選びやご予約のご相談など、<br>「マイゴル上達サポート」がお答えします。</span>
+      </span>
+      <span class="contact-arrow" aria-hidden="true">›</span>
+    </a>
+  </section>
+
+  <footer>新春お年玉キャンペーン</footer>
+</div>
+
+
+<!-- ▼ お申し込み完了画面
+     フォームサービス側の「送信後の移動先」を、このページのURL末尾に #complete を付けたものにすると表示されます -->
+<div class="done" id="complete" hidden>
+  <div class="done-card" role="dialog" aria-modal="true" aria-labelledby="done-title">
+    <div class="done-sent">
+      <span class="done-check" aria-hidden="true"></span>
+      <p class="done-sent-title">お申し込み内容を<br>送信しました</p>
+    </div>
+    <div class="done-alert">
+      <span class="alert-icon">!</span>
+      <p id="done-title">まだご予約確定ではございません。</p>
+    </div>
+    <p class="done-text"><span class="nb">公式LINEより</span><span class="nb">日程調整等のご連絡を</span><span class="nb">いたしますので、</span><span class="nb">トーク画面より</span><br><b>フルネームを“必ず”お送りください。</b></p>
+    <ol class="done-steps">
+      <li><span>1</span>公式LINEを友だち登録</li>
+      <li><span>2</span>トーク画面にフルネームを送信</li>
+      <li><span>3</span>日程確定のご連絡をお待ちください</li>
+    </ol>
+    <a class="done-line" href="https://lin.ee/ufuEt71" target="_blank" rel="noopener">公式LINEを友だち登録する<span class="arrow">›</span></a>
+    <p class="done-note">※お送りいただけない場合、ご予約ができないことがあります。</p>
+    <a class="done-back" href="#" id="done-back">ページに戻る</a>
+  </div>
+</div>
+
+<!-- 追従CTA -->
+<div class="sticky">
+  <div class="sticky-inner">
+    <div class="txt">対象プロのレッスン<b>一律3,000円</b>1/29（金）まで</div>
+    <a class="btn red" href="#entry">申し込む<span class="arrow">›</span></a>
+  </div>
+</div>
+<script>
+(function(){
+  var STORE_PROS = {"マイゴルフレンジ高輪台店": ["大沼 裕介"], "マイゴルフレンジ ランドル高輪ゲートウェイ店": ["大沼 裕介", "緒方 亮達"], "マイゴルフレーン茨木市駅前店": ["西之辻 泰宏"], "マイゴルフレンジ恵比寿": ["小澤 勇之"], "マイゴルフレンジ六本木": ["小澤 勇之"], "マイゴル佐久平店": ["小澤 勇之"], "マイゴルみよし店": ["鷹見 修", "古賀 義邦"], "マイゴル藤が丘店": ["鷹見 修"], "マイゴル熱田店": ["鷹見 修", "荻田 裕次", "古賀 義邦"], "マイゴルららぽーと横浜店": ["井上 朋美", "川瀬 裕之"], "マイゴルフレーン白楽駅前店": ["井上 朋美"], "マイゴル西横浜店": ["井上 朋美", "斉藤 響貴", "川瀬 裕之"], "マイゴル福岡昭代店": ["山本 英樹"], "マイゴルブランチ博多パピヨンガーデン店": ["山本 英樹"], "マイゴル天神南店": ["山本 英樹", "濱田 和也"], "マイゴルフレンジ赤坂1st店": ["原 まさき"], "マイゴルフレンジ赤坂2nd店": ["原 まさき"], "マイゴルフレンジ代官山店": ["原 まさき"], "マイゴルイオンタウン川西店": ["山本 直樹"], "マイゴルブランチ茅ヶ崎店": ["斉藤 響貴"], "マイゴル横浜藤が丘店": ["斉藤 響貴"], "マイゴルフレンジ恵比寿西店": ["緒方 亮達"], "マイゴル川口店": ["緒方 亮達"], "マイゴル刈谷店": ["古賀 義邦", "永田 侑也"], "マイゴルフレーン小手指店": ["西村 和也"], "マイゴル東村山駅前店": ["西村 和也"], "マイゴルフレーンイオンタウン守谷店": ["小林 豊司"], "マイゴルフレーン天王寺店": ["山本 雅彦"], "マイゴルフレンジ白金高輪": ["磯田 晃圭"], "マイゴルフレンジエグゼクティブ渋谷店": ["磯田 晃圭"], "マイゴル平野瓜破店": ["安宅 秀平"], "マイゴル浅草店": ["山口 琢馬"], "マイゴルフレーン三河島駅前店": ["山口 琢馬"], "マイゴルフレーンイオン本牧店": ["川瀬 裕之"], "マイゴル草加（獨協大学前駅）店": ["古俣 佳吾"], "マイゴル厚木林店": ["徳山 歩"], "マイゴル武蔵中原駅前店": ["西本 尚功"], "マイゴル川崎野川店": ["西本 尚功"]};
+  var form=document.getElementById('entry-form'); if(!form) return;
+
+  // 希望日：受講期間（1/3〜1/31）かつ申込日の2日後以降
+  function ymd(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+  var t=new Date(); t.setHours(0,0,0,0); t.setDate(t.getDate()+2);
+  var min=ymd(t)>'2027-01-03'?ymd(t):'2027-01-03';
+  form.querySelectorAll('.js-date').forEach(function(el){el.min=min; el.max='2027-01-31';});
+
+  // お悩み：最大3つ
+  var boxes=form.querySelectorAll('input[name=worry]'), cnt=document.getElementById('worry-count');
+  var other=document.getElementById('worry-other'), otherText=document.getElementById('worry-other-text');
+  function upd(){
+    var n=form.querySelectorAll('input[name=worry]:checked').length;
+    boxes.forEach(function(b){b.disabled=!b.checked && n>=3;});
+    cnt.textContent=n+' / 3 選択中';
+    otherText.disabled=!other.checked; if(!other.checked) otherText.value='';
+  }
+  boxes.forEach(function(b){b.addEventListener('change',upd);});
+
+  // 店舗（複数選択）とプロ選択
+  var proWrap=document.getElementById('pro-select'), pro=document.getElementById('f-pro'), selTxt=document.getElementById('store-selected');
+  var storeBoxes=form.querySelectorAll('input[name=store]');
+  function selectedStores(){return Array.prototype.map.call(form.querySelectorAll('input[name=store]:checked'),function(b){return b.value;});}
+  function fillPros(){
+    var st=selectedStores(), map={}, order=[];
+    st.forEach(function(x){(STORE_PROS[x]||[]).forEach(function(n){if(!map[n]){map[n]=[];order.push(n);} map[n].push(x);});});
+    var cur=pro.value; pro.innerHTML='';
+    var o=document.createElement('option'); o.value='';
+    o.textContent=st.length?'レッスンプロを選択してください':'先に希望店舗を選択してください'; pro.appendChild(o);
+    order.forEach(function(n){var x=document.createElement('option'); x.value=n; x.textContent=n+'（'+map[n].join('・')+'）'; pro.appendChild(x);});
+    if(map[cur]) pro.value=cur;
+    selTxt.textContent='選択中の店舗：'+(st.length?st.join('、'):'なし');
+    form.querySelectorAll('.st-area').forEach(function(d){d.querySelector('summary').classList.toggle('has-sel',!!d.querySelector('input:checked'));});
+  }
+  storeBoxes.forEach(function(b){b.addEventListener('change',fillPros);});
+  function toggleP(){
+    var c=form.querySelector('input[name=pro_choice]:checked');
+    var self=c && c.value==='自分でレッスンプロを選びたい';
+    proWrap.hidden=!self; pro.required=!!self;
+  }
+  form.querySelectorAll('input[name=pro_choice]').forEach(function(r){r.addEventListener('change',toggleP);});
+
+  // 完了画面
+  var done=document.getElementById('complete');
+  var formDone=document.getElementById('form-done'), KEY='mygolf_otoshidama2027_sent';
+  function markSent(){
+    form.hidden=true; formDone.hidden=false;
+    try{localStorage.setItem(KEY,'1');}catch(e){}
+  }
+  function showDone(){markSent(); done.hidden=false; document.body.style.overflow='hidden';}
+  try{ if(localStorage.getItem(KEY)==='1'){ form.hidden=true; formDone.hidden=false; } }catch(e){}
+  document.getElementById('form-again').addEventListener('click',function(e){
+    e.preventDefault(); form.reset(); upd(); fillPros(); toggleP(); try{ if(window.turnstile) turnstile.reset(); }catch(x){}
+    form.hidden=false; formDone.hidden=true;
+    try{localStorage.removeItem(KEY);}catch(e){}
+    form.scrollIntoView({behavior:'smooth'});
+  });
+  document.getElementById('done-back').addEventListener('click',function(e){e.preventDefault(); done.hidden=true; document.body.style.overflow=''; try{ if(location.hash==='#complete') history.replaceState(null,'',location.pathname+location.search); }catch(err){} formDone.scrollIntoView({block:'center'});});
+
+  // 送信時チェック
+  var err=document.getElementById('form-error');
+  form.addEventListener('submit',function(e){
+    var msgs=[];
+    form.querySelectorAll('.invalid').forEach(function(el){el.classList.remove('invalid');});
+    form.querySelectorAll('input[required],select[required]').forEach(function(el){
+      if(el.type==='radio'||el.type==='checkbox') return;
+      if(!el.checkValidity()){el.classList.add('invalid');}
+    });
+    if(form.querySelector('.invalid')) msgs.push('未入力または形式が正しくない項目があります。');
+    for(var i=1;i<=3;i++){
+      var d=form['date'+i].value, tm=form['time'+i].value;
+      if((d&&!tm)||(!d&&tm)){msgs.push('第'+i+'希望は、日付と時間の両方をお選びください。');}
+      if(d&&(d<min||d>'2027-01-31')){form['date'+i].classList.add('invalid');msgs.push('第'+i+'希望の日付は、受講期間内かつお申し込み日の2日後以降でお選びください。');}
+    }
+    if(!selectedStores().length) msgs.push('希望店舗を1つ以上お選びください。');
+    if(!form.querySelector('input[name=worry]:checked')) msgs.push('教わりたいことを1つ以上お選びください。');
+    if(other.checked && !otherText.value.trim()){otherText.classList.add('invalid');msgs.push('「その他」の内容をご記入ください。');}
+    if(!form.querySelector('input[name=pro_choice]:checked')) msgs.push('レッスンプロの選択方法をお選びください。');
+    if(!form.agree.checked) msgs.push('注意事項への同意にチェックしてください。');
+    if(!form.privacy.checked) msgs.push('プライバシーポリシーへの同意にチェックしてください。');
+    if(msgs.length){e.preventDefault(); err.innerHTML='<b><span class="nb">入力内容に不備があるため、</span><span class="nb">送信されませんでした。</span></b>'+msgs.join('<br>'); err.hidden=false; err.scrollIntoView({block:'center',behavior:'smooth'}); return;}
+    e.preventDefault();
+    err.hidden=true;
+    var tokenEl=form.querySelector('[name="cf-turnstile-response"]');
+    var token=tokenEl?tokenEl.value:'';
+    if(!token){showErr('<b>送信前の確認が完了していません。</b>「確認」の表示が終わるまで少しお待ちいただき、もう一度お試しください。'); return;}
+    function all(n){return Array.prototype.map.call(form.querySelectorAll('input[name='+n+']:checked'),function(b){return b.value;});}
+    var pc=form.querySelector('input[name=pro_choice]:checked');
+    var data={
+      name:form.elements['name'].value, tel:form.elements['tel'].value, email:form.elements['email'].value,
+      stores:all('store'),
+      date1:form.date1.value, time1:form.time1.value,
+      date2:form.date2.value, time2:form.time2.value,
+      date3:form.date3.value, time3:form.time3.value,
+      worries:all('worry'), worry_other:otherText.value,
+      detail:form.elements['detail'].value,
+      pro_choice:pc?pc.value:'', pro:pro.value,
+      agree:form.agree.checked, privacy:form.privacy.checked,
+      website:form.elements['website'].value,
+      turnstile_token:token
+    };
+    var btn=form.querySelector('button[type=submit]'), btnHtml=btn.innerHTML;
+    btn.disabled=true; btn.textContent='送信中…';
+    fetch(form.getAttribute('action'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+      .then(function(r){return r.json().catch(function(){return {ok:false};}).then(function(j){return {status:r.status,body:j};});})
+      .then(function(res){
+        if(res.body && res.body.ok){
+          try{ if(window.gtag) gtag('event','generate_lead',{campaign_id:'newyear-2027',form_id:'entry-form'}); }catch(x){}
+          try{ if(window.fbq) fbq('track','Lead',{content_name:'newyear-2027'}); }catch(x){}
+          showDone();
+          return;
+        }
+        var m=(res.body && res.body.errors && res.body.errors.length)?res.body.errors.join('<br>'):'';
+        if(res.status===429) m='短時間に送信が続いたため、受付を一時的に止めています。1分ほど待ってから、もう一度お試しください。';
+        showErr('<b><span class="nb">送信できませんでした。</span></b>'+(m||'時間をおいて、もう一度お試しください。解決しない場合は公式LINEからご連絡ください。'));
+      })
+      .catch(function(){
+        showErr('<b><span class="nb">送信できませんでした。</span></b>通信状態をご確認のうえ、もう一度お試しください。');
+      })
+      .then(function(){
+        btn.disabled=false; btn.innerHTML=btnHtml;
+        try{ if(window.turnstile) turnstile.reset(); }catch(x){}
+      });
+  });
+  function showErr(html){
+    err.innerHTML=html; err.hidden=false; err.scrollIntoView({block:'center',behavior:'smooth'});
+  }
+})();
+</script>
+</body>
+</html>
