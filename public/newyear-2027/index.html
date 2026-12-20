@@ -7,7 +7,7 @@
 <meta name="description" content="通常5,000円〜のマンツーマン インドアゴルフレッスン（50分）が、新春お年玉価格3,000円で受けられます。申込期間：2026年12月28日（月）〜2027年1月29日（金）">
 <!--
   ▼ 公開前に置き換える箇所
-  1. 講師カード：写真・名前・プロフィール・所在地を差し替え（カードは増減自由）
+  1. 講師カード：写真・資格（ある人だけ）・ひとことを入れる（入れ方は「6. 講師紹介」のメモ。カードは増減自由）
   ※ フォームの送信先は /api/entry/newyear-2027（同じサイト内の受付プログラム）です。
   ※ Turnstile のサイトキー（公開してよい値）は、フォーム内の data-sitekey に入れます。
 -->
@@ -502,6 +502,8 @@
     overflow:hidden;
   }
   .pro .photo img{width:100%;height:100%;object-fit:cover}
+  .pro .photo.no-photo{background:#efe5d2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23cdb98f'%3E%3Ccircle cx='12' cy='8' r='4.2'/%3E%3Cpath d='M3.5 21c.6-4.4 4.1-7.2 8.5-7.2s7.9 2.8 8.5 7.2z'/%3E%3C/svg%3E") center 60%/58% no-repeat;border-style:solid;border-color:var(--line)}
+  .pro-msg{margin-top:8px;font-size:13px;line-height:1.7;color:#4a413c;background:#fbf6ec;border-left:3px solid var(--gold);border-radius:0 4px 4px 0;padding:6px 10px}
   .pro .name{font-family:var(--serif);font-weight:700;font-size:17px}
   .pro .role{font-size:12px;color:var(--gold);letter-spacing:.08em}
   .pro .tags{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
@@ -776,7 +778,10 @@ fbq('track', 'PageView');
 
     <div class="areas">
       <!-- 構成：エリア（details.area）→ 都道府県（details.pref）→ 店舗（details.store）→ プロカード（div.pro）
-           写真は <div class="photo">写真</div> を <div class="photo"><img src="写真URL" alt="氏名"></div> に差し替え -->
+           写真があるとき：<div class="photo no-photo" aria-hidden="true"></div> を <div class="photo"><img src="写真URL" alt="氏名"></div> に差し替え
+           資格（ある人だけ）：名前の下に <dl class="pro-info"><dt>資格</dt><dd>資格名</dd></dl>
+           ひとこと（全員）：その下に <p class="pro-msg">ひとこと</p>
+           ない項目は書かない（空欄や「なし」は入れない） -->
       <details class="acc area">
         <summary>
           <span class="acc-name">関東</span>
@@ -796,13 +801,9 @@ fbq('track', 'PageView');
                 </summary>
                 <div class="pros">
                   <div class="pro">
-                    <div class="photo">写真</div>
+                    <div class="photo no-photo" aria-hidden="true"></div>
                     <div>
                       <div class="name">大沼 裕介</div>
-                      <dl class="pro-info">
-                        <dt>経歴</dt><dd>経歴を記載します</dd>
-                        <dt>資格</dt><dd>資格を記載します</dd>
-                      </dl>
                     </div>
                   </div>
                 </div>
@@ -814,23 +815,15 @@ fbq('track', 'PageView');
                 </summary>
                 <div class="pros">
                   <div class="pro">
-                    <div class="photo">写真</div>
+                    <div class="photo no-photo" aria-hidden="true"></div>
                     <div>
                       <div class="name">大沼 裕介</div>
-                      <dl class="pro-info">
-                        <dt>経歴</dt><dd>経歴を記載します</dd>
-                        <dt>資格</dt><dd>資格を記載します</dd>
-                      </dl>
                     </div>
                   </div>
                   <div class="pro">
-                    <div class="photo">写真</div>
+                    <div class="photo no-photo" aria-hidden="true"></div>
                     <div>
                       <div class="name">緒方 亮達</div>
-                      <dl class="pro-info">
-                        <dt>経歴</dt><dd>経歴を記載します</dd>
-                        <dt>資格</dt><dd>資格を記載します</dd>
-                      </dl>
                     </div>
                   </div>
                 </div>
@@ -842,13 +835,9 @@ fbq('track', 'PageView');
                 </summary>
                 <div class="pros">
                   <div class="pro">
-                    <div class="photo">写真</div>
+                    <div class="photo no-photo" aria-hidden="true"></div>
                     <div>
                       <div class="name">小澤 勇之</div>
-                      <dl class="pro-info">
-                        <dt>経歴</dt><dd>経歴を記載します</dd>
-                        <dt>資格</dt><dd>資格を記載します</dd>
-                      </dl>
                     </div>
                   </div>
                 </div>
@@ -860,13 +849,9 @@ fbq('track', 'PageView');
                 </summary>
                 <div class="pros">
                   <div class="pro">
-                    <div class="photo">写真</div>
+                    <div class="photo no-photo" aria-hidden="true"></div>
                     <div>
                       <div class="name">緒方 亮達</div>
-                      <dl class="pro-info">
-                        <dt>経歴</dt><dd>経歴を記載します</dd>
-                        <dt>資格</dt><dd>資格を記載します</dd>
-                      </dl>
                     </div>
                   </div>
                 </div>
@@ -878,13 +863,9 @@ fbq('track', 'PageView');
                 </summary>
                 <div class="pros">
                   <div class="pro">
-                    <div class="photo">写真</div>
+                    <div class="photo no-photo" aria-hidden="true"></div>
                     <div>
                       <div class="name">小澤 勇之</div>
-                      <dl class="pro-info">
-                        <dt>経歴</dt><dd>経歴を記載します</dd>
-                        <dt>資格</dt><dd>資格を記載します</dd>
-                      </dl>
                     </div>
                   </div>
                 </div>
@@ -896,13 +877,9 @@ fbq('track', 'PageView');
                 </summary>
                 <div class="pros">
                   <div class="pro">
-                    <div class="photo">写真</div>
+                    <div class="photo no-photo" aria-hidden="true"></div>
                     <div>
                       <div class="name">原 まさき</div>
-                      <dl class="pro-info">
-                        <dt>経歴</dt><dd>経歴を記載します</dd>
-                        <dt>資格</dt><dd>資格を記載します</dd>
-                      </dl>
                     </div>
                   </div>
                 </div>
@@ -914,13 +891,9 @@ fbq('track', 'PageView');
                 </summary>
                 <div class="pros">
                   <div class="pro">
-                    <div class="photo">写真</div>
+                    <div class="photo no-photo" aria-hidden="true"></div>
                     <div>
                       <div class="name">原 まさき</div>
-                      <dl class="pro-info">
-                        <dt>経歴</dt><dd>経歴を記載します</dd>
-                        <dt>資格</dt><dd>資格を記載します</dd>
-                      </dl>
                     </div>
                   </div>
                 </div>
@@ -932,13 +905,9 @@ fbq('track', 'PageView');
                 </summary>
                 <div class="pros">
                   <div class="pro">
-                    <div class="photo">写真</div>
+                    <div class="photo no-photo" aria-hidden="true"></div>
                     <div>
                       <div class="name">原 まさき</div>
-                      <dl class="pro-info">
-                        <dt>経歴</dt><dd>経歴を記載します</dd>
-                        <dt>資格</dt><dd>資格を記載します</dd>
-                      </dl>
                     </div>
                   </div>
                 </div>
@@ -950,13 +919,9 @@ fbq('track', 'PageView');
                 </summary>
                 <div class="pros">
                   <div class="pro">
-                    <div class="photo">写真</div>
+                    <div class="photo no-photo" aria-hidden="true"></div>
                     <div>
                       <div class="name">磯田 晃圭</div>
-                      <dl class="pro-info">
-                        <dt>経歴</dt><dd>経歴を記載します</dd>
-                        <dt>資格</dt><dd>資格を記載します</dd>
-                      </dl>
                     </div>
                   </div>
                 </div>
@@ -968,13 +933,9 @@ fbq('track', 'PageView');
                 </summary>
                 <div class="pros">
                   <div class="pro">
-                    <div class="photo">写真</div>
+                    <div class="photo no-photo" aria-hidden="true"></div>
                     <div>
                       <div class="name">磯田 晃圭</div>
-                      <dl class="pro-info">
-                        <dt>経歴</dt><dd>経歴を記載します</dd>
-                        <dt>資格</dt><dd>資格を記載します</dd>
-                      </dl>
                     </div>
                   </div>
                 </div>
@@ -986,13 +947,9 @@ fbq('track', 'PageView');
                 </summary>
                 <div class="pros">
                   <div class="pro">
-                    <div class="photo">写真</div>
+                    <div class="photo no-photo" aria-hidden="true"></div>
                     <div>
                       <div class="name">山口 琢馬</div>
-                      <dl class="pro-info">
-                        <dt>経歴</dt><dd>経歴を記載します</dd>
-                        <dt>資格</dt><dd>資格を記載します</dd>
-                      </dl>
                     </div>
                   </div>
                 </div>
@@ -1004,13 +961,9 @@ fbq('track', 'PageView');
                 </summary>
                 <div class="pros">
                   <div class="pro">
-                    <div class="photo">写真</div>
+                    <div class="photo no-photo" aria-hidden="true"></div>
                     <div>
                       <div class="name">山口 琢馬</div>
-                      <dl class="pro-info">
-                        <dt>経歴</dt><dd>経歴を記載します</dd>
-                        <dt>資格</dt><dd>資格を記載します</dd>
-                      </dl>
                     </div>
                   </div>
                 </div>
@@ -1022,13 +975,9 @@ fbq('track', 'PageView');
                 </summary>
                 <div class="pros">
                   <div class="pro">
-                    <div class="photo">写真</div>
+                    <div class="photo no-photo" aria-hidden="true"></div>
                     <div>
                       <div class="name">西村 和也</div>
-                      <dl class="pro-info">
-                        <dt>経歴</dt><dd>経歴を記載します</dd>
-                        <dt>資格</dt><dd>資格を記載します</dd>
-                      </dl>
                     </div>
                   </div>
                 </div>
@@ -1048,23 +997,15 @@ fbq('track', 'PageView');
                 </summary>
                 <div class="pros">
                   <div class="pro">
-                    <div class="photo">写真</div>
+                    <div class="photo no-photo" aria-hidden="true"></div>
                     <div>
                       <div class="name">井上 朋美</div>
-                      <dl class="pro-info">
-                        <dt>経歴</dt><dd>経歴を記載します</dd>
-                        <dt>資格</dt><dd>資格を記載します</dd>
-                      </dl>
                     </div>
                   </div>
                   <div class="pro">
-                    <div class="photo">写真</div>
+                    <div class="photo no-photo" aria-hidden="true"></div>
                     <div>
                       <div class="name">川瀬 裕之</div>
-                      <dl class="pro-info">
-                        <dt>経歴</dt><dd>経歴を記載します</dd>
-                        <dt>資格</dt><dd>資格を記載します</dd>
-                      </dl>
                     </div>
                   </div>
                 </div>
@@ -1076,33 +1017,21 @@ fbq('track', 'PageView');
                 </summary>
                 <div class="pros">
                   <div class="pro">
-                    <div class="photo">写真</div>
+                    <div class="photo no-photo" aria-hidden="true"></div>
                     <div>
                       <div class="name">井上 朋美</div>
-                      <dl class="pro-info">
-                        <dt>経歴</dt><dd>経歴を記載します</dd>
-                        <dt>資格</dt><dd>資格を記載します</dd>
-                      </dl>
                     </div>
                   </div>
                   <div class="pro">
-                    <div class="photo">写真</div>
+                    <div class="photo no-photo" aria-hidden="true"></div>
                     <div>
                       <div class="name">斉藤 響貴</div>
-                      <dl class="pro-info">
-                        <dt>経歴</dt><dd>経歴を記載します</dd>
-                        <dt>資格</dt><dd>資格を記載します</dd>
-                      </dl>
                     </div>
                   </div>
                   <div class="pro">
-                    <div class="photo">写真</div>
+                    <div class="photo no-photo" aria-hidden="true"></div>
                     <div>
                       <div class="name">川瀬 裕之</div>
-                      <dl class="pro-info">
-                        <dt>経歴</dt><dd>経歴を記載します</dd>
-                        <dt>資格</dt><dd>資格を記載します</dd>
-                      </dl>
                     </div>
                   </div>
                 </div>
@@ -1114,13 +1043,9 @@ fbq('track', 'PageView');
                 </summary>
                 <div class="pros">
                   <div class="pro">
-                    <div class="photo">写真</div>
+                    <div class="photo no-photo" aria-hidden="true"></div>
                     <div>
                       <div class="name">斉藤 響貴</div>
-                      <dl class="pro-info">
-                        <dt>経歴</dt><dd>経歴を記載します</dd>
-                        <dt>資格</dt><dd>資格を記載します</dd>
-                      </dl>
                     </div>
                   </div>
                 </div>
@@ -1132,13 +1057,9 @@ fbq('track', 'PageView');
                 </summary>
                 <div class="pros">
                   <div class="pro">
-                    <div class="photo">写真</div>
+                    <div class="photo no-photo" aria-hidden="true"></div>
                     <div>
                       <div class="name">井上 朋美</div>
-                      <dl class="pro-info">
-                        <dt>経歴</dt><dd>経歴を記載します</dd>
-                        <dt>資格</dt><dd>資格を記載します</dd>
-                      </dl>
                     </div>
                   </div>
                 </div>
@@ -1150,13 +1071,9 @@ fbq('track', 'PageView');
                 </summary>
                 <div class="pros">
                   <div class="pro">
-                    <div class="photo">写真</div>
+                    <div class="photo no-photo" aria-hidden="true"></div>
                     <div>
                       <div class="name">川瀬 裕之</div>
-                      <dl class="pro-info">
-                        <dt>経歴</dt><dd>経歴を記載します</dd>
-                        <dt>資格</dt><dd>資格を記載します</dd>
-                      </dl>
                     </div>
                   </div>
                 </div>
@@ -1168,13 +1085,9 @@ fbq('track', 'PageView');
                 </summary>
                 <div class="pros">
                   <div class="pro">
-                    <div class="photo">写真</div>
+                    <div class="photo no-photo" aria-hidden="true"></div>
                     <div>
                       <div class="name">西本 尚功</div>
-                      <dl class="pro-info">
-                        <dt>経歴</dt><dd>経歴を記載します</dd>
-                        <dt>資格</dt><dd>資格を記載します</dd>
-                      </dl>
                     </div>
                   </div>
                 </div>
@@ -1186,13 +1099,9 @@ fbq('track', 'PageView');
                 </summary>
                 <div class="pros">
                   <div class="pro">
-                    <div class="photo">写真</div>
+                    <div class="photo no-photo" aria-hidden="true"></div>
                     <div>
                       <div class="name">西本 尚功</div>
-                      <dl class="pro-info">
-                        <dt>経歴</dt><dd>経歴を記載します</dd>
-                        <dt>資格</dt><dd>資格を記載します</dd>
-                      </dl>
                     </div>
                   </div>
                 </div>
@@ -1204,13 +1113,9 @@ fbq('track', 'PageView');
                 </summary>
                 <div class="pros">
                   <div class="pro">
-                    <div class="photo">写真</div>
+                    <div class="photo no-photo" aria-hidden="true"></div>
                     <div>
                       <div class="name">斉藤 響貴</div>
-                      <dl class="pro-info">
-                        <dt>経歴</dt><dd>経歴を記載します</dd>
-                        <dt>資格</dt><dd>資格を記載します</dd>
-                      </dl>
                     </div>
                   </div>
                 </div>
@@ -1222,13 +1127,9 @@ fbq('track', 'PageView');
                 </summary>
                 <div class="pros">
                   <div class="pro">
-                    <div class="photo">写真</div>
+                    <div class="photo no-photo" aria-hidden="true"></div>
                     <div>
                       <div class="name">徳山 歩</div>
-                      <dl class="pro-info">
-                        <dt>経歴</dt><dd>経歴を記載します</dd>
-                        <dt>資格</dt><dd>資格を記載します</dd>
-                      </dl>
                     </div>
                   </div>
                 </div>
@@ -1248,13 +1149,9 @@ fbq('track', 'PageView');
                 </summary>
                 <div class="pros">
                   <div class="pro">
-                    <div class="photo">写真</div>
+                    <div class="photo no-photo" aria-hidden="true"></div>
                     <div>
                       <div class="name">緒方 亮達</div>
-                      <dl class="pro-info">
-                        <dt>経歴</dt><dd>経歴を記載します</dd>
-                        <dt>資格</dt><dd>資格を記載します</dd>
-                      </dl>
                     </div>
                   </div>
                 </div>
@@ -1266,13 +1163,9 @@ fbq('track', 'PageView');
                 </summary>
                 <div class="pros">
                   <div class="pro">
-                    <div class="photo">写真</div>
+                    <div class="photo no-photo" aria-hidden="true"></div>
                     <div>
                       <div class="name">古俣 佳吾</div>
-                      <dl class="pro-info">
-                        <dt>経歴</dt><dd>経歴を記載します</dd>
-                        <dt>資格</dt><dd>資格を記載します</dd>
-                      </dl>
                     </div>
                   </div>
                 </div>
@@ -1284,13 +1177,9 @@ fbq('track', 'PageView');
                 </summary>
                 <div class="pros">
                   <div class="pro">
-                    <div class="photo">写真</div>
+                    <div class="photo no-photo" aria-hidden="true"></div>
                     <div>
                       <div class="name">西村 和也</div>
-                      <dl class="pro-info">
-                        <dt>経歴</dt><dd>経歴を記載します</dd>
-                        <dt>資格</dt><dd>資格を記載します</dd>
-                      </dl>
                     </div>
                   </div>
                 </div>
@@ -1310,13 +1199,9 @@ fbq('track', 'PageView');
                 </summary>
                 <div class="pros">
                   <div class="pro">
-                    <div class="photo">写真</div>
+                    <div class="photo no-photo" aria-hidden="true"></div>
                     <div>
                       <div class="name">小林 豊司</div>
-                      <dl class="pro-info">
-                        <dt>経歴</dt><dd>経歴を記載します</dd>
-                        <dt>資格</dt><dd>資格を記載します</dd>
-                      </dl>
                     </div>
                   </div>
                 </div>
@@ -1336,13 +1221,9 @@ fbq('track', 'PageView');
                 </summary>
                 <div class="pros">
                   <div class="pro">
-                    <div class="photo">写真</div>
+                    <div class="photo no-photo" aria-hidden="true"></div>
                     <div>
                       <div class="name">小澤 勇之</div>
-                      <dl class="pro-info">
-                        <dt>経歴</dt><dd>経歴を記載します</dd>
-                        <dt>資格</dt><dd>資格を記載します</dd>
-                      </dl>
                     </div>
                   </div>
                 </div>
@@ -1370,13 +1251,9 @@ fbq('track', 'PageView');
                 </summary>
                 <div class="pros">
                   <div class="pro">
-                    <div class="photo">写真</div>
+                    <div class="photo no-photo" aria-hidden="true"></div>
                     <div>
                       <div class="name">西之辻 泰宏</div>
-                      <dl class="pro-info">
-                        <dt>経歴</dt><dd>経歴を記載します</dd>
-                        <dt>資格</dt><dd>資格を記載します</dd>
-                      </dl>
                     </div>
                   </div>
                 </div>
@@ -1388,13 +1265,9 @@ fbq('track', 'PageView');
                 </summary>
                 <div class="pros">
                   <div class="pro">
-                    <div class="photo">写真</div>
+                    <div class="photo no-photo" aria-hidden="true"></div>
                     <div>
                       <div class="name">山本 雅彦</div>
-                      <dl class="pro-info">
-                        <dt>経歴</dt><dd>経歴を記載します</dd>
-                        <dt>資格</dt><dd>資格を記載します</dd>
-                      </dl>
                     </div>
                   </div>
                 </div>
@@ -1406,13 +1279,9 @@ fbq('track', 'PageView');
                 </summary>
                 <div class="pros">
                   <div class="pro">
-                    <div class="photo">写真</div>
+                    <div class="photo no-photo" aria-hidden="true"></div>
                     <div>
                       <div class="name">安宅 秀平</div>
-                      <dl class="pro-info">
-                        <dt>経歴</dt><dd>経歴を記載します</dd>
-                        <dt>資格</dt><dd>資格を記載します</dd>
-                      </dl>
                     </div>
                   </div>
                 </div>
@@ -1432,13 +1301,9 @@ fbq('track', 'PageView');
                 </summary>
                 <div class="pros">
                   <div class="pro">
-                    <div class="photo">写真</div>
+                    <div class="photo no-photo" aria-hidden="true"></div>
                     <div>
                       <div class="name">山本 直樹</div>
-                      <dl class="pro-info">
-                        <dt>経歴</dt><dd>経歴を記載します</dd>
-                        <dt>資格</dt><dd>資格を記載します</dd>
-                      </dl>
                     </div>
                   </div>
                 </div>
@@ -1466,13 +1331,9 @@ fbq('track', 'PageView');
                 </summary>
                 <div class="pros">
                   <div class="pro">
-                    <div class="photo">写真</div>
+                    <div class="photo no-photo" aria-hidden="true"></div>
                     <div>
                       <div class="name">鷹見 修</div>
-                      <dl class="pro-info">
-                        <dt>経歴</dt><dd>経歴を記載します</dd>
-                        <dt>資格</dt><dd>資格を記載します</dd>
-                      </dl>
                     </div>
                   </div>
                 </div>
@@ -1484,33 +1345,21 @@ fbq('track', 'PageView');
                 </summary>
                 <div class="pros">
                   <div class="pro">
-                    <div class="photo">写真</div>
+                    <div class="photo no-photo" aria-hidden="true"></div>
                     <div>
                       <div class="name">鷹見 修</div>
-                      <dl class="pro-info">
-                        <dt>経歴</dt><dd>経歴を記載します</dd>
-                        <dt>資格</dt><dd>資格を記載します</dd>
-                      </dl>
                     </div>
                   </div>
                   <div class="pro">
-                    <div class="photo">写真</div>
+                    <div class="photo no-photo" aria-hidden="true"></div>
                     <div>
                       <div class="name">荻田 裕次</div>
-                      <dl class="pro-info">
-                        <dt>経歴</dt><dd>経歴を記載します</dd>
-                        <dt>資格</dt><dd>資格を記載します</dd>
-                      </dl>
                     </div>
                   </div>
                   <div class="pro">
-                    <div class="photo">写真</div>
+                    <div class="photo no-photo" aria-hidden="true"></div>
                     <div>
                       <div class="name">古賀 義邦</div>
-                      <dl class="pro-info">
-                        <dt>経歴</dt><dd>経歴を記載します</dd>
-                        <dt>資格</dt><dd>資格を記載します</dd>
-                      </dl>
                     </div>
                   </div>
                 </div>
@@ -1522,23 +1371,15 @@ fbq('track', 'PageView');
                 </summary>
                 <div class="pros">
                   <div class="pro">
-                    <div class="photo">写真</div>
+                    <div class="photo no-photo" aria-hidden="true"></div>
                     <div>
                       <div class="name">鷹見 修</div>
-                      <dl class="pro-info">
-                        <dt>経歴</dt><dd>経歴を記載します</dd>
-                        <dt>資格</dt><dd>資格を記載します</dd>
-                      </dl>
                     </div>
                   </div>
                   <div class="pro">
-                    <div class="photo">写真</div>
+                    <div class="photo no-photo" aria-hidden="true"></div>
                     <div>
                       <div class="name">古賀 義邦</div>
-                      <dl class="pro-info">
-                        <dt>経歴</dt><dd>経歴を記載します</dd>
-                        <dt>資格</dt><dd>資格を記載します</dd>
-                      </dl>
                     </div>
                   </div>
                 </div>
@@ -1550,23 +1391,15 @@ fbq('track', 'PageView');
                 </summary>
                 <div class="pros">
                   <div class="pro">
-                    <div class="photo">写真</div>
+                    <div class="photo no-photo" aria-hidden="true"></div>
                     <div>
                       <div class="name">古賀 義邦</div>
-                      <dl class="pro-info">
-                        <dt>経歴</dt><dd>経歴を記載します</dd>
-                        <dt>資格</dt><dd>資格を記載します</dd>
-                      </dl>
                     </div>
                   </div>
                   <div class="pro">
-                    <div class="photo">写真</div>
+                    <div class="photo no-photo" aria-hidden="true"></div>
                     <div>
                       <div class="name">永田 侑也</div>
-                      <dl class="pro-info">
-                        <dt>経歴</dt><dd>経歴を記載します</dd>
-                        <dt>資格</dt><dd>資格を記載します</dd>
-                      </dl>
                     </div>
                   </div>
                 </div>
@@ -1594,13 +1427,9 @@ fbq('track', 'PageView');
                 </summary>
                 <div class="pros">
                   <div class="pro">
-                    <div class="photo">写真</div>
+                    <div class="photo no-photo" aria-hidden="true"></div>
                     <div>
                       <div class="name">山本 英樹</div>
-                      <dl class="pro-info">
-                        <dt>経歴</dt><dd>経歴を記載します</dd>
-                        <dt>資格</dt><dd>資格を記載します</dd>
-                      </dl>
                     </div>
                   </div>
                 </div>
@@ -1612,23 +1441,15 @@ fbq('track', 'PageView');
                 </summary>
                 <div class="pros">
                   <div class="pro">
-                    <div class="photo">写真</div>
+                    <div class="photo no-photo" aria-hidden="true"></div>
                     <div>
                       <div class="name">山本 英樹</div>
-                      <dl class="pro-info">
-                        <dt>経歴</dt><dd>経歴を記載します</dd>
-                        <dt>資格</dt><dd>資格を記載します</dd>
-                      </dl>
                     </div>
                   </div>
                   <div class="pro">
-                    <div class="photo">写真</div>
+                    <div class="photo no-photo" aria-hidden="true"></div>
                     <div>
                       <div class="name">濱田 和也</div>
-                      <dl class="pro-info">
-                        <dt>経歴</dt><dd>経歴を記載します</dd>
-                        <dt>資格</dt><dd>資格を記載します</dd>
-                      </dl>
                     </div>
                   </div>
                 </div>
@@ -1640,13 +1461,9 @@ fbq('track', 'PageView');
                 </summary>
                 <div class="pros">
                   <div class="pro">
-                    <div class="photo">写真</div>
+                    <div class="photo no-photo" aria-hidden="true"></div>
                     <div>
                       <div class="name">山本 英樹</div>
-                      <dl class="pro-info">
-                        <dt>経歴</dt><dd>経歴を記載します</dd>
-                        <dt>資格</dt><dd>資格を記載します</dd>
-                      </dl>
                     </div>
                   </div>
                 </div>
