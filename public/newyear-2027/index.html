@@ -1747,7 +1747,7 @@ fbq('track', 'PageView');
         <p class="help">マイゴルの会員とは、月額プランにご登録いただいている方のことです。</p>
         <div class="radio-list">
           <label class="rad"><input type="radio" name="member" value="会員（月額プランに登録している）" required><span>会員（月額プランに登録している）</span></label>
-          <label class="rad"><input type="radio" name="member" value="会員ではない（はじめて・ビジター）"><span>会員ではない（はじめて・ビジター）</span></label>
+          <label class="rad"><input type="radio" name="member" value="会員ではない（アプリだけ登録、はじめて）"><span>会員ではない（アプリだけ登録、はじめて）</span></label>
         </div>
       </div>
       <div class="field" id="field-stores">
@@ -1999,7 +1999,7 @@ fbq('track', 'PageView');
   }
   storeBoxes.forEach(function(b){b.addEventListener('change',fillPros);});
   // 会員かどうか：会員ではない方は「会員の方のみ」の店舗を選べないようにする
-  var NONMEMBER='会員ではない（はじめて・ビジター）';
+  var NONMEMBER='会員ではない（アプリだけ登録、はじめて）';
   var storeList=document.getElementById('store-list'), memberNote=document.getElementById('store-member-note');
   function applyMember(){
     var m=form.querySelector('input[name=member]:checked');

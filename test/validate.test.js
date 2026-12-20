@@ -76,12 +76,12 @@ test("Meta 用の電話番号・メールの整え方", () => {
 test("会員かどうかは必須", () => {
   assert.equal(validateEntry({ ...base(), member: "" }, c, now).ok, false);
   assert.equal(validateEntry({ ...base(), member: "たぶん会員" }, c, now).ok, false);
-  const r = validateEntry({ ...base(), member: "会員ではない（はじめて・ビジター）" }, c, now);
+  const r = validateEntry({ ...base(), member: "会員ではない（アプリだけ登録、はじめて）" }, c, now);
   assert.equal(r.ok, true, JSON.stringify(r.errors));
-  assert.equal(r.data.member, "会員ではない（はじめて・ビジター）");
+  assert.equal(r.data.member, "会員ではない（アプリだけ登録、はじめて）");
 });
 test("会員ではない方は会員専用の店舗を選べない", () => {
-  const non = "会員ではない（はじめて・ビジター）";
+  const non = "会員ではない（アプリだけ登録、はじめて）";
   assert.equal(c.options.memberOnlyStores.length, 10);
   assert.equal(validateEntry({ ...base(), member: non, stores: ["マイゴルフレンジ恵比寿"], pro_choice: "マイゴルにお任せしたい" }, c, now).ok, false);
   assert.equal(validateEntry({ ...base(), stores: ["マイゴルフレンジ恵比寿"], pro_choice: "マイゴルにお任せしたい" }, c, now).ok, true);
