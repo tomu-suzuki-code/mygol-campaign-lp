@@ -242,15 +242,27 @@
   .pros-fee{font-size:12px;line-height:1.6;color:var(--muted);text-align:center;margin:-6px 0 14px}
   .store > summary .acc-count{background:#fff;color:var(--red-dark)}
   .store > summary::after{color:var(--gold)}
-  .store > .pros{
-    border:1px solid #f6eedd;border-top:none;border-radius:0 0 6px 6px;
-    padding:10px;background:var(--cream);gap:10px;
+  /* 対象店舗一覧：店舗を開くと担当プロの名前（タップで紹介へ） */
+  .store-pros{
+    list-style:none;margin:0;padding:10px;display:flex;flex-wrap:wrap;gap:8px;
+    border:1px solid #f6eedd;border-top:none;border-radius:0 0 6px 6px;background:var(--cream);
   }
-  .store .pro{grid-template-columns:80px 1fr !important;gap:6px 12px;padding:12px;align-items:center}
-  .store .pro .photo{width:80px !important;height:80px !important}
-  .store .pro .name{border-bottom:none;padding-bottom:0}
-  .store .pro .pro-info{margin-top:2px}
-  .store .pro .pro-msg{grid-column:1/-1;margin-top:4px}
+  .store-pros a{
+    display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;
+    background:#fff;border:1px solid var(--line);color:var(--red-dark);
+    font-weight:700;font-size:14px;text-decoration:none;
+  }
+  .store-pros a .arrow{color:var(--gold);font-weight:400}
+  /* レッスンプロ紹介（1人1枚・コンパクト） */
+  #pro-intro .pros{gap:12px}
+  #pro-intro .pro{grid-template-columns:80px 1fr !important;gap:6px 12px;padding:12px;align-items:center;scroll-margin-top:16px;transition:box-shadow .3s,border-color .3s}
+  #pro-intro .pro:target{border-color:var(--gold);box-shadow:0 0 0 3px rgba(195,155,70,.35)}
+  #pro-intro .pro .photo{width:80px !important;height:80px !important}
+  #pro-intro .pro .name{border-bottom:none;padding-bottom:0}
+  #pro-intro .pro .pro-info{margin-top:2px}
+  #pro-intro .pro .pro-msg{grid-column:1/-1;margin-top:4px}
+  .pro-stores{margin-top:6px;font-size:12px;line-height:1.6;color:var(--muted)}
+  .pro-stores span{display:table;font-size:11px;font-weight:700;color:var(--red-dark);background:#f6eedd;border-radius:3px;padding:0 6px;margin-bottom:2px}
   /* お申し込みフォーム */
   .entry-form{
     margin-top:24px;text-align:left;background:var(--paper);color:var(--ink);
@@ -597,7 +609,6 @@
   }
   .store-head h3{font-family:var(--serif);font-size:18px;line-height:1.4}
   .store-head p{font-size:12px;opacity:.9}
-  .store .pros{border:1px solid var(--line);border-top:none;border-radius:0 0 8px 8px;padding:12px;background:var(--cream);gap:12px}
 
   /* キャンセル料の表 */
   .cancel{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
@@ -696,7 +707,7 @@ fbq('track', 'PageView');
         <dd>レッスンプロごとに1回まで</dd>
       </dl>
     </div>
-    <p class="pros-link"><a class="btn-sm" href="#pros">対象のプロを確認する<span class="arrow">›</span></a></p>
+    <p class="pros-link"><a class="btn-sm" href="#pros">対象の店舗・プロを確認する<span class="arrow">›</span></a></p>
     <div class="highlight">
       ご利用は<b>プロごとに1回</b>なので、<b>気になるプロを何人か受け比べる</b>こともできます。自分に合うプロを見つけるチャンスです。
     </div>
@@ -775,16 +786,12 @@ fbq('track', 'PageView');
 
   <!-- 6. 講師紹介 -->
   <section id="pros">
-    <h2 class="sec-title"><span class="en">PROFESSIONAL</span>対象プロ一覧</h2>
-    <p class="pros-lead"><span class="nb">エリア → 都道府県 → 店舗の順に</span><span class="nb">タップすると、</span><span class="nb">対象のプロが表示されます。</span></p>
+    <h2 class="sec-title"><span class="en">STORES</span>対象店舗一覧</h2>
+    <p class="pros-lead"><span class="nb">エリア → 都道府県 → 店舗の順に</span><span class="nb">タップすると、</span><span class="nb">担当のプロが表示されます。</span><br><span class="nb">プロの名前をタップすると、</span><span class="nb">そのプロの紹介に移動します。</span></p>
     <p class="pros-fee"><span class="nb">非会員の方の施設利用料金は店舗ごとに異なります</span><span class="nb">（お申し込みフォームの店舗選択でご確認いただけます）。</span><br><span class="nb"><span class="badge-member">会員限定</span> の店舗は、会員の方のみご利用いただけます。</span></p>
 
     <div class="areas">
-      <!-- 構成：エリア（details.area）→ 都道府県（details.pref）→ 店舗（details.store）→ プロカード（div.pro）
-           写真があるとき：<div class="photo no-photo" aria-hidden="true"></div> を <div class="photo"><img src="写真URL" alt="氏名" loading="lazy"></div> に差し替え（写真は正方形 1:1）
-           資格（ある人だけ）：名前の下（<div class="name">…</div> のすぐ後）に <dl class="pro-info"><dt>資格</dt><dd>資格名</dd></dl>
-           ひとこと（全員・40〜50文字まで）：カードの下に横幅いっぱいで出すため、名前を囲む <div> の外（div.pro の最後）に <p class="pro-msg">ひとこと</p>
-           ない項目は書かない（空欄や「なし」は入れない） -->
+      <!-- 構成：エリア（details.area）→ 都道府県（details.pref）→ 店舗（details.store）→ 担当プロの名前（ul.store-pros、紹介カードへのリンク） -->
       <details class="acc area">
         <summary>
           <span class="acc-name">関東</span>
@@ -802,195 +809,91 @@ fbq('track', 'PageView');
                   <span class="acc-name">マイゴルフレンジ高輪台店</span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
-                <div class="pros">
-                  <div class="pro">
-                    <div class="photo no-photo" aria-hidden="true"></div>
-                    <div>
-                      <div class="name">大沼 裕介</div><dl class="pro-info"><dt>資格</dt><dd>USGTFティーチングプロ（Level III）</dd></dl>
-                    </div>
-                    <p class="pro-msg">一人ひとりに合ったスウィングを共に設計する伴走型指導</p>
-                  </div>
-                </div>
+                <ul class="store-pros"><li><a href="#pro-1">大沼 裕介<span class="arrow">›</span></a></li></ul>
               </details>
               <details class="acc store">
                 <summary>
                   <span class="acc-name">マイゴルフレンジ ランドル高輪ゲートウェイ店</span>
                   <span class="acc-count">プロ 2名</span>
                 </summary>
-                <div class="pros">
-                  <div class="pro">
-                    <div class="photo no-photo" aria-hidden="true"></div>
-                    <div>
-                      <div class="name">大沼 裕介</div><dl class="pro-info"><dt>資格</dt><dd>USGTFティーチングプロ（Level III）</dd></dl>
-                    </div>
-                    <p class="pro-msg">一人ひとりに合ったスウィングを共に設計する伴走型指導</p>
-                  </div>
-                  <div class="pro">
-                    <div class="photo no-photo" aria-hidden="true"></div>
-                    <div>
-                      <div class="name">緒方 亮達</div>
-                    </div>
-                  </div>
-                </div>
+                <ul class="store-pros"><li><a href="#pro-1">大沼 裕介<span class="arrow">›</span></a></li><li><a href="#pro-2">緒方 亮達<span class="arrow">›</span></a></li></ul>
               </details>
               <details class="acc store">
                 <summary>
                   <span class="acc-name">マイゴルフレンジ恵比寿<span class="badge-member">会員限定</span></span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
-                <div class="pros">
-                  <div class="pro">
-                    <div class="photo no-photo" aria-hidden="true"></div>
-                    <div>
-                      <div class="name">小澤 勇之</div><dl class="pro-info"><dt>資格</dt><dd>PGA ティーチングプロB級</dd></dl>
-                    </div>
-                    <p class="pro-msg">スイングとカラダの使い方、両面からレッスンします！</p>
-                  </div>
-                </div>
+                <ul class="store-pros"><li><a href="#pro-3">小澤 勇之<span class="arrow">›</span></a></li></ul>
               </details>
               <details class="acc store">
                 <summary>
                   <span class="acc-name">マイゴルフレンジ恵比寿西店</span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
-                <div class="pros">
-                  <div class="pro">
-                    <div class="photo no-photo" aria-hidden="true"></div>
-                    <div>
-                      <div class="name">緒方 亮達</div>
-                    </div>
-                  </div>
-                </div>
+                <ul class="store-pros"><li><a href="#pro-2">緒方 亮達<span class="arrow">›</span></a></li></ul>
               </details>
               <details class="acc store">
                 <summary>
                   <span class="acc-name">マイゴルフレンジ六本木<span class="badge-member">会員限定</span></span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
-                <div class="pros">
-                  <div class="pro">
-                    <div class="photo no-photo" aria-hidden="true"></div>
-                    <div>
-                      <div class="name">小澤 勇之</div><dl class="pro-info"><dt>資格</dt><dd>PGA ティーチングプロB級</dd></dl>
-                    </div>
-                    <p class="pro-msg">スイングとカラダの使い方、両面からレッスンします！</p>
-                  </div>
-                </div>
+                <ul class="store-pros"><li><a href="#pro-3">小澤 勇之<span class="arrow">›</span></a></li></ul>
               </details>
               <details class="acc store">
                 <summary>
                   <span class="acc-name">マイゴルフレンジ赤坂1st店</span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
-                <div class="pros">
-                  <div class="pro">
-                    <div class="photo no-photo" aria-hidden="true"></div>
-                    <div>
-                      <div class="name">まさGOLF</div>
-                    </div>
-                    <p class="pro-msg">効率良く上達を目指しましょう🏌️‍♂️</p>
-                  </div>
-                </div>
+                <ul class="store-pros"><li><a href="#pro-4">まさGOLF<span class="arrow">›</span></a></li></ul>
               </details>
               <details class="acc store">
                 <summary>
                   <span class="acc-name">マイゴルフレンジ赤坂2nd店<span class="badge-member">会員限定</span></span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
-                <div class="pros">
-                  <div class="pro">
-                    <div class="photo no-photo" aria-hidden="true"></div>
-                    <div>
-                      <div class="name">まさGOLF</div>
-                    </div>
-                    <p class="pro-msg">効率良く上達を目指しましょう🏌️‍♂️</p>
-                  </div>
-                </div>
+                <ul class="store-pros"><li><a href="#pro-4">まさGOLF<span class="arrow">›</span></a></li></ul>
               </details>
               <details class="acc store">
                 <summary>
                   <span class="acc-name">マイゴルフレンジ代官山店</span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
-                <div class="pros">
-                  <div class="pro">
-                    <div class="photo no-photo" aria-hidden="true"></div>
-                    <div>
-                      <div class="name">まさGOLF</div>
-                    </div>
-                    <p class="pro-msg">効率良く上達を目指しましょう🏌️‍♂️</p>
-                  </div>
-                </div>
+                <ul class="store-pros"><li><a href="#pro-4">まさGOLF<span class="arrow">›</span></a></li></ul>
               </details>
               <details class="acc store">
                 <summary>
                   <span class="acc-name">マイゴルフレンジ白金高輪</span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
-                <div class="pros">
-                  <div class="pro">
-                    <div class="photo no-photo" aria-hidden="true"></div>
-                    <div>
-                      <div class="name">磯田 晃圭</div>
-                    </div>
-                  </div>
-                </div>
+                <ul class="store-pros"><li><a href="#pro-5">磯田 晃圭<span class="arrow">›</span></a></li></ul>
               </details>
               <details class="acc store">
                 <summary>
                   <span class="acc-name">マイゴルフレンジエグゼクティブ渋谷店</span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
-                <div class="pros">
-                  <div class="pro">
-                    <div class="photo no-photo" aria-hidden="true"></div>
-                    <div>
-                      <div class="name">磯田 晃圭</div>
-                    </div>
-                  </div>
-                </div>
+                <ul class="store-pros"><li><a href="#pro-5">磯田 晃圭<span class="arrow">›</span></a></li></ul>
               </details>
               <details class="acc store">
                 <summary>
                   <span class="acc-name">マイゴル浅草店</span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
-                <div class="pros">
-                  <div class="pro">
-                    <div class="photo no-photo" aria-hidden="true"></div>
-                    <div>
-                      <div class="name">山口 琢馬</div>
-                    </div>
-                  </div>
-                </div>
+                <ul class="store-pros"><li><a href="#pro-6">山口 琢馬<span class="arrow">›</span></a></li></ul>
               </details>
               <details class="acc store">
                 <summary>
                   <span class="acc-name">マイゴルフレーン三河島駅前店</span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
-                <div class="pros">
-                  <div class="pro">
-                    <div class="photo no-photo" aria-hidden="true"></div>
-                    <div>
-                      <div class="name">山口 琢馬</div>
-                    </div>
-                  </div>
-                </div>
+                <ul class="store-pros"><li><a href="#pro-6">山口 琢馬<span class="arrow">›</span></a></li></ul>
               </details>
               <details class="acc store">
                 <summary>
                   <span class="acc-name">マイゴル東村山駅前店</span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
-                <div class="pros">
-                  <div class="pro">
-                    <div class="photo no-photo" aria-hidden="true"></div>
-                    <div>
-                      <div class="name">西村 和也</div>
-                    </div>
-                  </div>
-                </div>
+                <ul class="store-pros"><li><a href="#pro-7">西村 和也<span class="arrow">›</span></a></li></ul>
               </details>
             </div>
           </details>
@@ -1005,147 +908,63 @@ fbq('track', 'PageView');
                   <span class="acc-name">マイゴルららぽーと横浜店<span class="badge-member">会員限定</span></span>
                   <span class="acc-count">プロ 2名</span>
                 </summary>
-                <div class="pros">
-                  <div class="pro">
-                    <div class="photo no-photo" aria-hidden="true"></div>
-                    <div>
-                      <div class="name">井上 トモ</div>
-                    </div>
-                    <p class="pro-msg">楽しくやるから上手くなる！</p>
-                  </div>
-                  <div class="pro">
-                    <div class="photo no-photo" aria-hidden="true"></div>
-                    <div>
-                      <div class="name">川瀬 裕之</div>
-                    </div>
-                  </div>
-                </div>
+                <ul class="store-pros"><li><a href="#pro-8">井上 トモ<span class="arrow">›</span></a></li><li><a href="#pro-9">川瀬 裕之<span class="arrow">›</span></a></li></ul>
               </details>
               <details class="acc store">
                 <summary>
                   <span class="acc-name">マイゴル西横浜店<span class="badge-member">会員限定</span></span>
                   <span class="acc-count">プロ 3名</span>
                 </summary>
-                <div class="pros">
-                  <div class="pro">
-                    <div class="photo no-photo" aria-hidden="true"></div>
-                    <div>
-                      <div class="name">井上 トモ</div>
-                    </div>
-                    <p class="pro-msg">楽しくやるから上手くなる！</p>
-                  </div>
-                  <div class="pro">
-                    <div class="photo no-photo" aria-hidden="true"></div>
-                    <div>
-                      <div class="name">斉藤 響貴</div>
-                    </div>
-                  </div>
-                  <div class="pro">
-                    <div class="photo no-photo" aria-hidden="true"></div>
-                    <div>
-                      <div class="name">川瀬 裕之</div>
-                    </div>
-                  </div>
-                </div>
+                <ul class="store-pros"><li><a href="#pro-8">井上 トモ<span class="arrow">›</span></a></li><li><a href="#pro-10">斉藤 響貴<span class="arrow">›</span></a></li><li><a href="#pro-9">川瀬 裕之<span class="arrow">›</span></a></li></ul>
               </details>
               <details class="acc store">
                 <summary>
                   <span class="acc-name">マイゴル横浜藤が丘店</span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
-                <div class="pros">
-                  <div class="pro">
-                    <div class="photo no-photo" aria-hidden="true"></div>
-                    <div>
-                      <div class="name">斉藤 響貴</div>
-                    </div>
-                  </div>
-                </div>
+                <ul class="store-pros"><li><a href="#pro-10">斉藤 響貴<span class="arrow">›</span></a></li></ul>
               </details>
               <details class="acc store">
                 <summary>
                   <span class="acc-name">マイゴルフレーン白楽駅前店<span class="badge-member">会員限定</span></span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
-                <div class="pros">
-                  <div class="pro">
-                    <div class="photo no-photo" aria-hidden="true"></div>
-                    <div>
-                      <div class="name">井上 トモ</div>
-                    </div>
-                    <p class="pro-msg">楽しくやるから上手くなる！</p>
-                  </div>
-                </div>
+                <ul class="store-pros"><li><a href="#pro-8">井上 トモ<span class="arrow">›</span></a></li></ul>
               </details>
               <details class="acc store">
                 <summary>
                   <span class="acc-name">マイゴルフレーンイオン本牧店<span class="badge-member">会員限定</span></span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
-                <div class="pros">
-                  <div class="pro">
-                    <div class="photo no-photo" aria-hidden="true"></div>
-                    <div>
-                      <div class="name">川瀬 裕之</div>
-                    </div>
-                  </div>
-                </div>
+                <ul class="store-pros"><li><a href="#pro-9">川瀬 裕之<span class="arrow">›</span></a></li></ul>
               </details>
               <details class="acc store">
                 <summary>
                   <span class="acc-name">マイゴル武蔵中原駅前店<span class="badge-member">会員限定</span></span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
-                <div class="pros">
-                  <div class="pro">
-                    <div class="photo no-photo" aria-hidden="true"></div>
-                    <div>
-                      <div class="name">西本 尚功</div>
-                    </div>
-                  </div>
-                </div>
+                <ul class="store-pros"><li><a href="#pro-11">西本 尚功<span class="arrow">›</span></a></li></ul>
               </details>
               <details class="acc store">
                 <summary>
                   <span class="acc-name">マイゴル川崎野川店</span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
-                <div class="pros">
-                  <div class="pro">
-                    <div class="photo no-photo" aria-hidden="true"></div>
-                    <div>
-                      <div class="name">西本 尚功</div>
-                    </div>
-                  </div>
-                </div>
+                <ul class="store-pros"><li><a href="#pro-11">西本 尚功<span class="arrow">›</span></a></li></ul>
               </details>
               <details class="acc store">
                 <summary>
                   <span class="acc-name">マイゴルブランチ茅ヶ崎店</span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
-                <div class="pros">
-                  <div class="pro">
-                    <div class="photo no-photo" aria-hidden="true"></div>
-                    <div>
-                      <div class="name">斉藤 響貴</div>
-                    </div>
-                  </div>
-                </div>
+                <ul class="store-pros"><li><a href="#pro-10">斉藤 響貴<span class="arrow">›</span></a></li></ul>
               </details>
               <details class="acc store">
                 <summary>
                   <span class="acc-name">マイゴル厚木林店</span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
-                <div class="pros">
-                  <div class="pro">
-                    <div class="photo no-photo" aria-hidden="true"></div>
-                    <div>
-                      <div class="name">徳山 歩</div>
-                    </div>
-                  </div>
-                </div>
+                <ul class="store-pros"><li><a href="#pro-12">徳山 歩<span class="arrow">›</span></a></li></ul>
               </details>
             </div>
           </details>
@@ -1160,42 +979,21 @@ fbq('track', 'PageView');
                   <span class="acc-name">マイゴル川口店</span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
-                <div class="pros">
-                  <div class="pro">
-                    <div class="photo no-photo" aria-hidden="true"></div>
-                    <div>
-                      <div class="name">緒方 亮達</div>
-                    </div>
-                  </div>
-                </div>
+                <ul class="store-pros"><li><a href="#pro-2">緒方 亮達<span class="arrow">›</span></a></li></ul>
               </details>
               <details class="acc store">
                 <summary>
                   <span class="acc-name">マイゴル草加（獨協大学前駅）店</span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
-                <div class="pros">
-                  <div class="pro">
-                    <div class="photo no-photo" aria-hidden="true"></div>
-                    <div>
-                      <div class="name">古俣 佳吾</div>
-                    </div>
-                  </div>
-                </div>
+                <ul class="store-pros"><li><a href="#pro-13">古俣 佳吾<span class="arrow">›</span></a></li></ul>
               </details>
               <details class="acc store">
                 <summary>
                   <span class="acc-name">マイゴルフレーン小手指店</span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
-                <div class="pros">
-                  <div class="pro">
-                    <div class="photo no-photo" aria-hidden="true"></div>
-                    <div>
-                      <div class="name">西村 和也</div>
-                    </div>
-                  </div>
-                </div>
+                <ul class="store-pros"><li><a href="#pro-7">西村 和也<span class="arrow">›</span></a></li></ul>
               </details>
             </div>
           </details>
@@ -1210,14 +1008,7 @@ fbq('track', 'PageView');
                   <span class="acc-name">マイゴルフレーンイオンタウン守谷店</span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
-                <div class="pros">
-                  <div class="pro">
-                    <div class="photo no-photo" aria-hidden="true"></div>
-                    <div>
-                      <div class="name">小林 豊司</div>
-                    </div>
-                  </div>
-                </div>
+                <ul class="store-pros"><li><a href="#pro-14">小林 豊司<span class="arrow">›</span></a></li></ul>
               </details>
             </div>
           </details>
@@ -1232,15 +1023,7 @@ fbq('track', 'PageView');
                   <span class="acc-name">マイゴル佐久平店</span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
-                <div class="pros">
-                  <div class="pro">
-                    <div class="photo no-photo" aria-hidden="true"></div>
-                    <div>
-                      <div class="name">小澤 勇之</div><dl class="pro-info"><dt>資格</dt><dd>PGA ティーチングプロB級</dd></dl>
-                    </div>
-                    <p class="pro-msg">スイングとカラダの使い方、両面からレッスンします！</p>
-                  </div>
-                </div>
+                <ul class="store-pros"><li><a href="#pro-3">小澤 勇之<span class="arrow">›</span></a></li></ul>
               </details>
             </div>
           </details>
@@ -1263,43 +1046,21 @@ fbq('track', 'PageView');
                   <span class="acc-name">マイゴルフレーン茨木市駅前店</span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
-                <div class="pros">
-                  <div class="pro">
-                    <div class="photo no-photo" aria-hidden="true"></div>
-                    <div>
-                      <div class="name">西之辻 泰宏</div><dl class="pro-info"><dt>資格</dt><dd>PGAティーチングプロA級</dd></dl>
-                    </div>
-                    <p class="pro-msg">丁寧に優しく</p>
-                  </div>
-                </div>
+                <ul class="store-pros"><li><a href="#pro-15">西之辻 泰宏<span class="arrow">›</span></a></li></ul>
               </details>
               <details class="acc store">
                 <summary>
                   <span class="acc-name">マイゴルフレーン天王寺店</span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
-                <div class="pros">
-                  <div class="pro">
-                    <div class="photo no-photo" aria-hidden="true"></div>
-                    <div>
-                      <div class="name">山本 雅彦</div>
-                    </div>
-                  </div>
-                </div>
+                <ul class="store-pros"><li><a href="#pro-16">山本 雅彦<span class="arrow">›</span></a></li></ul>
               </details>
               <details class="acc store">
                 <summary>
                   <span class="acc-name">マイゴル平野瓜破店<span class="badge-member">会員限定</span></span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
-                <div class="pros">
-                  <div class="pro">
-                    <div class="photo no-photo" aria-hidden="true"></div>
-                    <div>
-                      <div class="name">安宅 秀平</div>
-                    </div>
-                  </div>
-                </div>
+                <ul class="store-pros"><li><a href="#pro-17">安宅 秀平<span class="arrow">›</span></a></li></ul>
               </details>
             </div>
           </details>
@@ -1314,14 +1075,7 @@ fbq('track', 'PageView');
                   <span class="acc-name">マイゴルイオンタウン川西店<span class="badge-member">会員限定</span></span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
-                <div class="pros">
-                  <div class="pro">
-                    <div class="photo no-photo" aria-hidden="true"></div>
-                    <div>
-                      <div class="name">山本 直樹</div>
-                    </div>
-                  </div>
-                </div>
+                <ul class="store-pros"><li><a href="#pro-18">山本 直樹<span class="arrow">›</span></a></li></ul>
               </details>
             </div>
           </details>
@@ -1344,84 +1098,28 @@ fbq('track', 'PageView');
                   <span class="acc-name">マイゴル藤が丘店</span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
-                <div class="pros">
-                  <div class="pro">
-                    <div class="photo no-photo" aria-hidden="true"></div>
-                    <div>
-                      <div class="name">鷹見 修</div><dl class="pro-info"><dt>資格</dt><dd>全日本ゴルフレッスンプロ、USPGA公認</dd></dl>
-                    </div>
-                    <p class="pro-msg">P10eliteは私のみがお伝えできるメソッド</p>
-                  </div>
-                </div>
+                <ul class="store-pros"><li><a href="#pro-19">鷹見 修<span class="arrow">›</span></a></li></ul>
               </details>
               <details class="acc store">
                 <summary>
                   <span class="acc-name">マイゴル熱田店</span>
                   <span class="acc-count">プロ 3名</span>
                 </summary>
-                <div class="pros">
-                  <div class="pro">
-                    <div class="photo no-photo" aria-hidden="true"></div>
-                    <div>
-                      <div class="name">鷹見 修</div><dl class="pro-info"><dt>資格</dt><dd>全日本ゴルフレッスンプロ、USPGA公認</dd></dl>
-                    </div>
-                    <p class="pro-msg">P10eliteは私のみがお伝えできるメソッド</p>
-                  </div>
-                  <div class="pro">
-                    <div class="photo no-photo" aria-hidden="true"></div>
-                    <div>
-                      <div class="name">荻田 裕次</div><dl class="pro-info"><dt>資格</dt><dd>JGRA CGRA PING公認フィッター</dd></dl>
-                    </div>
-                    <p class="pro-msg">もう悩まないシンプルレッスンならゆうじゴルフ</p>
-                  </div>
-                  <div class="pro">
-                    <div class="photo no-photo" aria-hidden="true"></div>
-                    <div>
-                      <div class="name">古賀 義邦</div>
-                    </div>
-                  </div>
-                </div>
+                <ul class="store-pros"><li><a href="#pro-19">鷹見 修<span class="arrow">›</span></a></li><li><a href="#pro-20">荻田 裕次<span class="arrow">›</span></a></li><li><a href="#pro-21">古賀 義邦<span class="arrow">›</span></a></li></ul>
               </details>
               <details class="acc store">
                 <summary>
                   <span class="acc-name">マイゴルみよし店</span>
                   <span class="acc-count">プロ 2名</span>
                 </summary>
-                <div class="pros">
-                  <div class="pro">
-                    <div class="photo no-photo" aria-hidden="true"></div>
-                    <div>
-                      <div class="name">鷹見 修</div><dl class="pro-info"><dt>資格</dt><dd>全日本ゴルフレッスンプロ、USPGA公認</dd></dl>
-                    </div>
-                    <p class="pro-msg">P10eliteは私のみがお伝えできるメソッド</p>
-                  </div>
-                  <div class="pro">
-                    <div class="photo no-photo" aria-hidden="true"></div>
-                    <div>
-                      <div class="name">古賀 義邦</div>
-                    </div>
-                  </div>
-                </div>
+                <ul class="store-pros"><li><a href="#pro-19">鷹見 修<span class="arrow">›</span></a></li><li><a href="#pro-21">古賀 義邦<span class="arrow">›</span></a></li></ul>
               </details>
               <details class="acc store">
                 <summary>
                   <span class="acc-name">マイゴル刈谷店</span>
                   <span class="acc-count">プロ 2名</span>
                 </summary>
-                <div class="pros">
-                  <div class="pro">
-                    <div class="photo no-photo" aria-hidden="true"></div>
-                    <div>
-                      <div class="name">古賀 義邦</div>
-                    </div>
-                  </div>
-                  <div class="pro">
-                    <div class="photo no-photo" aria-hidden="true"></div>
-                    <div>
-                      <div class="name">永田 侑也</div>
-                    </div>
-                  </div>
-                </div>
+                <ul class="store-pros"><li><a href="#pro-21">古賀 義邦<span class="arrow">›</span></a></li><li><a href="#pro-22">永田 侑也<span class="arrow">›</span></a></li></ul>
               </details>
             </div>
           </details>
@@ -1444,56 +1142,229 @@ fbq('track', 'PageView');
                   <span class="acc-name">マイゴル福岡昭代店</span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
-                <div class="pros">
-                  <div class="pro">
-                    <div class="photo no-photo" aria-hidden="true"></div>
-                    <div>
-                      <div class="name">山本 英樹</div><dl class="pro-info"><dt>資格</dt><dd>USGTFティーチングプロ、Judo therapist</dd></dl>
-                    </div>
-                    <p class="pro-msg">運動学・解剖学的視点から様々なお身体の状態に合ったレッスンを行います♪</p>
-                  </div>
-                </div>
+                <ul class="store-pros"><li><a href="#pro-23">山本 英樹<span class="arrow">›</span></a></li></ul>
               </details>
               <details class="acc store">
                 <summary>
                   <span class="acc-name">マイゴル天神南店</span>
                   <span class="acc-count">プロ 2名</span>
                 </summary>
-                <div class="pros">
-                  <div class="pro">
-                    <div class="photo no-photo" aria-hidden="true"></div>
-                    <div>
-                      <div class="name">山本 英樹</div><dl class="pro-info"><dt>資格</dt><dd>USGTFティーチングプロ、Judo therapist</dd></dl>
-                    </div>
-                    <p class="pro-msg">運動学・解剖学的視点から様々なお身体の状態に合ったレッスンを行います♪</p>
-                  </div>
-                  <div class="pro">
-                    <div class="photo no-photo" aria-hidden="true"></div>
-                    <div>
-                      <div class="name">濱田 和也</div>
-                    </div>
-                  </div>
-                </div>
+                <ul class="store-pros"><li><a href="#pro-23">山本 英樹<span class="arrow">›</span></a></li><li><a href="#pro-24">濱田 和也<span class="arrow">›</span></a></li></ul>
               </details>
               <details class="acc store">
                 <summary>
                   <span class="acc-name">マイゴルブランチ博多パピヨンガーデン店</span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
-                <div class="pros">
-                  <div class="pro">
-                    <div class="photo no-photo" aria-hidden="true"></div>
-                    <div>
-                      <div class="name">山本 英樹</div><dl class="pro-info"><dt>資格</dt><dd>USGTFティーチングプロ、Judo therapist</dd></dl>
-                    </div>
-                    <p class="pro-msg">運動学・解剖学的視点から様々なお身体の状態に合ったレッスンを行います♪</p>
-                  </div>
-                </div>
+                <ul class="store-pros"><li><a href="#pro-23">山本 英樹<span class="arrow">›</span></a></li></ul>
               </details>
             </div>
           </details>
         </div>
       </details>
+    </div>
+  </section>
+
+  <!-- 6-2. レッスンプロ紹介 -->
+  <section id="pro-intro">
+    <h2 class="sec-title"><span class="en">PROFESSIONAL</span>レッスンプロ紹介</h2>
+    <div class="pros">
+      <!-- 1人1枚。写真があるとき：<div class="photo no-photo" aria-hidden="true"></div> を <div class="photo"><img src="写真URL" alt="氏名" loading="lazy"></div> に差し替え（写真は正方形 1:1）
+           資格（ある人だけ）：<div class="name">…</div> のすぐ後に <dl class="pro-info"><dt>資格</dt><dd>資格名</dd></dl>
+           ひとこと（全員・40〜50文字まで）：div.pro の最後に <p class="pro-msg">ひとこと</p>
+           担当店舗が増えたら：p.pro-stores（店舗ごとに <br> で改行）と、上の対象店舗一覧の ul.store-pros の両方に追加
+           ない項目は書かない（空欄や「なし」は入れない） -->
+      <div class="pro" id="pro-1">
+        <div class="photo no-photo" aria-hidden="true"></div>
+        <div>
+          <div class="name">大沼 裕介</div><dl class="pro-info"><dt>資格</dt><dd>USGTFティーチングプロ（Level III）</dd></dl>
+          <p class="pro-stores"><span>担当店舗</span>マイゴルフレンジ高輪台店<br>マイゴルフレンジ ランドル高輪ゲートウェイ店</p>
+        </div>
+        <p class="pro-msg">一人ひとりに合ったスウィングを共に設計する伴走型指導</p>
+      </div>
+      <div class="pro" id="pro-2">
+        <div class="photo no-photo" aria-hidden="true"></div>
+        <div>
+          <div class="name">緒方 亮達</div>
+          <p class="pro-stores"><span>担当店舗</span>マイゴルフレンジ ランドル高輪ゲートウェイ店<br>マイゴルフレンジ恵比寿西店<br>マイゴル川口店</p>
+        </div>
+        <p class="pro-msg">初心者から競技ゴルファーまでカラダに無理ないシンプルスイング！</p>
+      </div>
+      <div class="pro" id="pro-3">
+        <div class="photo no-photo" aria-hidden="true"></div>
+        <div>
+          <div class="name">小澤 勇之</div><dl class="pro-info"><dt>資格</dt><dd>PGA ティーチングプロB級</dd></dl>
+          <p class="pro-stores"><span>担当店舗</span>マイゴルフレンジ恵比寿<br>マイゴルフレンジ六本木<br>マイゴル佐久平店</p>
+        </div>
+        <p class="pro-msg">スイングとカラダの使い方、両面からレッスンします！</p>
+      </div>
+      <div class="pro" id="pro-4">
+        <div class="photo no-photo" aria-hidden="true"></div>
+        <div>
+          <div class="name">まさGOLF</div>
+          <p class="pro-stores"><span>担当店舗</span>マイゴルフレンジ赤坂1st店<br>マイゴルフレンジ赤坂2nd店<br>マイゴルフレンジ代官山店</p>
+        </div>
+        <p class="pro-msg">効率良く上達を目指しましょう🏌️‍♂️</p>
+      </div>
+      <div class="pro" id="pro-5">
+        <div class="photo no-photo" aria-hidden="true"></div>
+        <div>
+          <div class="name">磯田 晃圭</div><dl class="pro-info"><dt>資格</dt><dd>USGTFレベルIII</dd></dl>
+          <p class="pro-stores"><span>担当店舗</span>マイゴルフレンジ白金高輪<br>マイゴルフレンジエグゼクティブ渋谷店</p>
+        </div>
+        <p class="pro-msg">2,000名の指導経験と本場の理論で、基本と『究極の1つの動き』から上達へ導きます！</p>
+      </div>
+      <div class="pro" id="pro-6">
+        <div class="photo no-photo" aria-hidden="true"></div>
+        <div>
+          <div class="name">山口 琢馬</div><dl class="pro-info"><dt>資格</dt><dd>JPDAドラコンプロ</dd></dl>
+          <p class="pro-stores"><span>担当店舗</span>マイゴル浅草店<br>マイゴルフレーン三河島駅前店</p>
+        </div>
+        <p class="pro-msg">お悩みに合わせたスイング撮影・チェックと、自分で直せる明確なポイントの指導で、一緒に綺麗なスイングを目指します！</p>
+      </div>
+      <div class="pro" id="pro-7">
+        <div class="photo no-photo" aria-hidden="true"></div>
+        <div>
+          <div class="name">西村 和也</div><dl class="pro-info"><dt>資格</dt><dd>日本プロゴルフ協会トーナメントプロ・ティーチングプロB級</dd></dl>
+          <p class="pro-stores"><span>担当店舗</span>マイゴル東村山駅前店<br>マイゴルフレーン小手指店</p>
+        </div>
+        <p class="pro-msg">PGAプロが『シンプルイズベスト』を掲げ、やさしく簡単なスイングを指導します！</p>
+      </div>
+      <div class="pro" id="pro-8">
+        <div class="photo no-photo" aria-hidden="true"></div>
+        <div>
+          <div class="name">井上 トモ</div>
+          <p class="pro-stores"><span>担当店舗</span>マイゴルららぽーと横浜店<br>マイゴル西横浜店<br>マイゴルフレーン白楽駅前店</p>
+        </div>
+        <p class="pro-msg">楽しくやるから上手くなる！</p>
+      </div>
+      <div class="pro" id="pro-9">
+        <div class="photo no-photo" aria-hidden="true"></div>
+        <div>
+          <div class="name">川瀬 裕之</div><dl class="pro-info"><dt>資格</dt><dd>NGF</dd></dl>
+          <p class="pro-stores"><span>担当店舗</span>マイゴルららぽーと横浜店<br>マイゴル西横浜店<br>マイゴルフレーンイオン本牧店</p>
+        </div>
+        <p class="pro-msg">アドレスを整え、クラブの正しい使い方を学ぶことで綺麗なスイングを作ります。</p>
+      </div>
+      <div class="pro" id="pro-10">
+        <div class="photo no-photo" aria-hidden="true"></div>
+        <div>
+          <div class="name">斉藤 響貴</div><dl class="pro-info"><dt>資格</dt><dd>NGFゴルフライセンス</dd></dl>
+          <p class="pro-stores"><span>担当店舗</span>マイゴル西横浜店<br>マイゴル横浜藤が丘店<br>マイゴルブランチ茅ヶ崎店</p>
+        </div>
+        <p class="pro-msg">野球経験を活かしたベスト67のNGFライセンス保持者が、ドライバーと7Iを武器に分かりやすくシンプルなレッスンをお届けします！</p>
+      </div>
+      <div class="pro" id="pro-11">
+        <div class="photo no-photo" aria-hidden="true"></div>
+        <div>
+          <div class="name">西本 尚功</div><dl class="pro-info"><dt>資格</dt><dd>NGF日本ゴルフ財団インストラクター</dd></dl>
+          <p class="pro-stores"><span>担当店舗</span>マイゴル武蔵中原駅前店<br>マイゴル川崎野川店</p>
+        </div>
+        <p class="pro-msg">レッスン歴39年の豊富なキャリアを活かし、初心者から100切りまで、生涯スポーツとして楽しく続けられるゴルフをお届けします！</p>
+      </div>
+      <div class="pro" id="pro-12">
+        <div class="photo no-photo" aria-hidden="true"></div>
+        <div>
+          <div class="name">徳山 歩</div><dl class="pro-info"><dt>資格</dt><dd>日本プロゴルフ協会ティーチングプロ A級</dd></dl>
+          <p class="pro-stores"><span>担当店舗</span>マイゴル厚木林店</p>
+        </div>
+        <p class="pro-msg">これからゴルフを始めたい方、上手くなりたい方、大歓迎です！</p>
+      </div>
+      <div class="pro" id="pro-13">
+        <div class="photo no-photo" aria-hidden="true"></div>
+        <div>
+          <div class="name">古俣 佳吾</div>
+          <p class="pro-stores"><span>担当店舗</span>マイゴル草加（獨協大学前駅）店</p>
+        </div>
+        <p class="pro-msg">スイングを直すだけではスコアは作れません。コースで大崩れしないスコアマネジメントを伝授</p>
+      </div>
+      <div class="pro" id="pro-14">
+        <div class="photo no-photo" aria-hidden="true"></div>
+        <div>
+          <div class="name">小林 豊司</div><dl class="pro-info"><dt>資格</dt><dd>PGAティーチングプロA級・Jr指導員</dd></dl>
+          <p class="pro-stores"><span>担当店舗</span>マイゴルフレーンイオンタウン守谷店</p>
+        </div>
+        <p class="pro-msg">再現性のあるスイングを指導します！</p>
+      </div>
+      <div class="pro" id="pro-15">
+        <div class="photo no-photo" aria-hidden="true"></div>
+        <div>
+          <div class="name">西之辻 泰宏</div><dl class="pro-info"><dt>資格</dt><dd>PGAティーチングプロA級</dd></dl>
+          <p class="pro-stores"><span>担当店舗</span>マイゴルフレーン茨木市駅前店</p>
+        </div>
+        <p class="pro-msg">丁寧に優しく</p>
+      </div>
+      <div class="pro" id="pro-16">
+        <div class="photo no-photo" aria-hidden="true"></div>
+        <div>
+          <div class="name">山本 雅彦</div>
+          <p class="pro-stores"><span>担当店舗</span>マイゴルフレーン天王寺店</p>
+        </div>
+      </div>
+      <div class="pro" id="pro-17">
+        <div class="photo no-photo" aria-hidden="true"></div>
+        <div>
+          <div class="name">安宅 秀平</div><dl class="pro-info"><dt>資格</dt><dd>NGFティーチングプロ スーパーバイザー</dd></dl>
+          <p class="pro-stores"><span>担当店舗</span>マイゴル平野瓜破店</p>
+        </div>
+        <p class="pro-msg">しっかりスイング作りします✊</p>
+      </div>
+      <div class="pro" id="pro-18">
+        <div class="photo no-photo" aria-hidden="true"></div>
+        <div>
+          <div class="name">山本 直樹</div><dl class="pro-info"><dt>資格</dt><dd>NGFアマチュア指導員</dd></dl>
+          <p class="pro-stores"><span>担当店舗</span>マイゴルイオンタウン川西店</p>
+        </div>
+        <p class="pro-msg">あなたの悩みを科学と裏付けで納得する、劇的スイング改革</p>
+      </div>
+      <div class="pro" id="pro-19">
+        <div class="photo no-photo" aria-hidden="true"></div>
+        <div>
+          <div class="name">鷹見 修</div><dl class="pro-info"><dt>資格</dt><dd>全日本ゴルフレッスンプロ、USPGA公認</dd></dl>
+          <p class="pro-stores"><span>担当店舗</span>マイゴル藤が丘店<br>マイゴル熱田店<br>マイゴルみよし店</p>
+        </div>
+        <p class="pro-msg">P10eliteは私のみがお伝えできるメソッド</p>
+      </div>
+      <div class="pro" id="pro-20">
+        <div class="photo no-photo" aria-hidden="true"></div>
+        <div>
+          <div class="name">荻田 裕次</div><dl class="pro-info"><dt>資格</dt><dd>JGRA CGRA PING公認フィッター</dd></dl>
+          <p class="pro-stores"><span>担当店舗</span>マイゴル熱田店</p>
+        </div>
+        <p class="pro-msg">もう悩まないシンプルレッスンならゆうじゴルフ</p>
+      </div>
+      <div class="pro" id="pro-21">
+        <div class="photo no-photo" aria-hidden="true"></div>
+        <div>
+          <div class="name">古賀 義邦</div>
+          <p class="pro-stores"><span>担当店舗</span>マイゴル熱田店<br>マイゴルみよし店<br>マイゴル刈谷店</p>
+        </div>
+        <p class="pro-msg">型にとらわれず、身体に合った自然体のスイングを独自理論で引き出し、球を打つ本来の楽しさとスコアアップを叶えます</p>
+      </div>
+      <div class="pro" id="pro-22">
+        <div class="photo no-photo" aria-hidden="true"></div>
+        <div>
+          <div class="name">永田 侑也</div><dl class="pro-info"><dt>資格</dt><dd>JIPGA</dd></dl>
+          <p class="pro-stores"><span>担当店舗</span>マイゴル刈谷店</p>
+        </div>
+        <p class="pro-msg">スイングの悩みを根本から解決！結果にこだわる熱血指導</p>
+      </div>
+      <div class="pro" id="pro-23">
+        <div class="photo no-photo" aria-hidden="true"></div>
+        <div>
+          <div class="name">山本 英樹</div><dl class="pro-info"><dt>資格</dt><dd>USGTFティーチングプロ、Judo therapist</dd></dl>
+          <p class="pro-stores"><span>担当店舗</span>マイゴル福岡昭代店<br>マイゴル天神南店<br>マイゴルブランチ博多パピヨンガーデン店</p>
+        </div>
+        <p class="pro-msg">運動学・解剖学的視点から様々なお身体の状態に合ったレッスンを行います♪</p>
+      </div>
+      <div class="pro" id="pro-24">
+        <div class="photo no-photo" aria-hidden="true"></div>
+        <div>
+          <div class="name">濱田 和也</div><dl class="pro-info"><dt>資格</dt><dd>JGRAプロフェッショナル、JGTOツアープロ</dd></dl>
+          <p class="pro-stores"><span>担当店舗</span>マイゴル天神南店</p>
+        </div>
+        <p class="pro-msg">指導実績2,000名の25歳現役バリバリ！『楽しく』をモットーに、上達への知識を余すことなくお伝えします。</p>
+      </div>
     </div>
     <div class="cta-mid">
       <a class="btn red" href="#entry">お年玉価格で申し込む<span class="arrow">›</span></a>
