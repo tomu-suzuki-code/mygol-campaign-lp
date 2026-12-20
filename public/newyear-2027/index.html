@@ -326,6 +326,10 @@
   .count{font-size:12px;color:var(--muted);text-align:right;margin-top:6px}
   .pro-select{padding:0 0 4px 28px}
   .agree{padding:18px 0 4px}
+  .field-err{margin-top:8px;font-size:13px;font-weight:700;line-height:1.6;color:var(--red);white-space:pre-line;padding-left:20px;position:relative}
+  .field-err::before{content:"!";position:absolute;left:0;top:3px;width:15px;height:15px;border-radius:50%;background:var(--red);color:#fff;font-size:11px;line-height:15px;text-align:center}
+  .has-err > .label,.has-err > label{color:var(--red)}
+  .form-error ul{margin:6px 0 0 1.2em;padding:0;font-weight:400}
   .agree a{color:var(--red-dark)}
   .form-error{margin-top:12px;font-size:13px;font-weight:700;color:var(--red);background:#fff6f5;border:1px solid #f0c9c5;border-radius:6px;padding:10px 12px}
   .entry-form .btn{border:none;cursor:pointer;font-family:inherit;margin-top:18px}
@@ -1894,29 +1898,116 @@ fbq('track', 'PageView');
   });
   document.getElementById('done-back').addEventListener('click',function(e){e.preventDefault(); done.hidden=true; document.body.style.overflow=''; try{ if(location.hash==='#complete') history.replaceState(null,'',location.pathname+location.search); }catch(err){} formDone.scrollIntoView({block:'center'});});
 
+  // 入力チェック：項目ごとに「なぜ送れないか」を、その項目のすぐ下に表示する
+  function z2h(s){return s.replace(/[！-～]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0);}).replace(/[‐－―ー−]/g,'-').replace(/　/g,' ');}
+  function md(s){var p=s.split('-');return (+p[1])+'月'+(+p[2])+'日';}
+  var fName=document.getElementById('f-name'), fTel=document.getElementById('f-tel'), fMail=document.getElementById('f-mail'), fDetail=document.getElementById('f-detail');
+  function checked(n){return form.querySelector('input[name='+n+']:checked');}
+  var CHECKS=[
+    {box:fName.closest('.field'), els:[fName], run:function(){
+      var v=fName.value.trim();
+      if(!v) return '氏名をご入力ください。';
+      if(v.length>50) return '氏名は50文字以内でご入力ください（いま'+v.length+'文字）。';
+    }},
+    {box:fTel.closest('.field'), els:[fTel], run:function(){
+      var v=fTel.value.trim();
+      if(!v) return '電話番号をご入力ください。';
+      if(/[^0-9+()\- ]/.test(v)) return '電話番号に使えない文字が入っています。数字とハイフン（-）だけでご入力ください。';
+      var n=v.replace(/\D/g,'').length;
+      if(n<10) return '電話番号の桁数が足りません（いま'+n+'桁）。市外局番から、10〜11桁でご入力ください。';
+      if(n>15||v.length>20) return '電話番号の桁数が多すぎます（いま'+n+'桁）。';
+    }},
+    {box:fMail.closest('.field'), els:[fMail], run:function(){
+      var v=fMail.value.trim();
+      if(!v) return 'メールアドレスをご入力ください。';
+      if(/[^\x21-\x7e]/.test(v)) return 'メールアドレスに全角文字やスペースが入っています。半角英数字でご入力ください。';
+      var at=(v.match(/@/g)||[]).length;
+      if(!at) return 'メールアドレスに「@」が入っていません（例：mygolf@example.com）。';
+      if(at>1) return 'メールアドレスに「@」が2つ以上入っています。';
+      if(!/^[^@]+@[^@]+\.[^@.]+$/.test(v)||/\.\.|@\.|\.$/.test(v)) return 'メールアドレスの「@」より後ろが正しくありません（例：mygolf@example.com）。';
+      if(v.length>254) return 'メールアドレスが長すぎます。';
+    }},
+    {box:document.getElementById('field-member'), run:function(){
+      if(!checked('member')) return 'マイゴルの会員かどうかをお選びください。';
+    }},
+    {box:document.getElementById('field-stores'), run:function(){
+      if(!selectedStores().length) return '希望店舗を1つ以上お選びください。';
+    }},
+    {box:document.getElementById('field-dates'), run:function(){
+      var out=[];
+      for(var i=1;i<=3;i++){
+        var de=form['date'+i], d=de.value, tm=form['time'+i].value, bad=false, k='第'+i+'希望';
+        if(de.validity&&de.validity.badInput){out.push(k+'の日付が正しくありません。カレンダーからお選びください。');bad=true;}
+        else if(i===1&&!d&&!tm){out.push('第1希望の日付と時間帯をお選びください。');bad=true;}
+        else if(d&&!tm){out.push(k+'の時間帯をお選びください。');}
+        else if(!d&&tm){out.push(k+'の日付をお選びください。');bad=true;}
+        if(d&&d<min){out.push(k+'の日付（'+md(d)+'）は選べません。'+md(min)+'以降の日付をお選びください'+(min>'2027-01-03'?'（お申し込み日の2日後から選べます）':'（受講期間は1月3日からです）')+'。');bad=true;}
+        else if(d&&d>'2027-01-31'){out.push(k+'の日付（'+md(d)+'）は受講期間外です。1月31日までの日付をお選びください。');bad=true;}
+        de.classList.toggle('invalid',bad);
+        form['time'+i].classList.toggle('invalid',!!d&&!tm);
+      }
+      return out.join('\n');
+    }},
+    {box:document.getElementById('field-worries'), els:[otherText], run:function(){
+      var n=form.querySelectorAll('input[name=worry]:checked').length;
+      if(!n) return '教わりたいことを1つ以上お選びください。';
+      if(n>3) return '教わりたいことは3つまでお選びください。';
+      if(other.checked&&!otherText.value.trim()) return '「その他」を選んだ場合は、その内容をご記入ください。';
+      if(otherText.value.trim().length>200) return '「その他」の内容は200文字以内でご記入ください（いま'+otherText.value.trim().length+'文字）。';
+    }},
+    {box:document.getElementById('field-detail'), els:[fDetail], run:function(){
+      var n=fDetail.value.trim().length;
+      if(n>1000) return 'ご希望・お悩みは1000文字以内でご記入ください（いま'+n+'文字）。';
+    }},
+    {box:document.getElementById('field-pro'), els:[pro], run:function(){
+      var c=checked('pro_choice');
+      if(!c) return 'レッスンプロの選択方法をお選びください。';
+      if(c.value==='自分でレッスンプロを選びたい'&&!pro.value) return selectedStores().length?'レッスンプロをお選びください。':'先に希望店舗を選ぶと、その店舗のレッスンプロを選べます。';
+    }},
+    {box:form.agree.closest('.agree'), run:function(){
+      if(!form.agree.checked) return '注意事項をご確認のうえ、チェックを入れてください。';
+    }},
+    {box:form.privacy.closest('.agree'), run:function(){
+      if(!form.privacy.checked) return 'プライバシーポリシーをご確認のうえ、チェックを入れてください。';
+    }}
+  ];
+  function show(c,msg){
+    var p=c.box.querySelector('.field-err');
+    if(!p){p=document.createElement('p');p.className='field-err';c.box.appendChild(p);}
+    p.textContent=msg||''; p.hidden=!msg; c.box.classList.toggle('has-err',!!msg);
+    (c.els||[]).forEach(function(el){if(el) el.classList.toggle('invalid',!!msg&&(el!==otherText||other.checked));});
+    return msg;
+  }
+  function run(c){var m=show(c,c.run()||'');refresh();return m;}
+  // 下のまとめ表示も、直した項目は消していく（全部直ったら閉じる）
+  function refresh(){
+    var box=document.getElementById('form-error');
+    if(!box||box.hidden||!box.querySelector('ul')) return;
+    var left=CHECKS.map(function(c){var p=c.box.querySelector('.field-err');return p&&!p.hidden?p.textContent:'';}).filter(Boolean);
+    if(!left.length){box.hidden=true;return;}
+    box.querySelector('ul').innerHTML=left.map(function(t){var li=document.createElement('li');li.textContent=t;return li.innerHTML.replace(/\n/g,'<br>');}).map(function(x){return '<li>'+x+'</li>';}).join('');
+  }
+  function checkAll(){var bad=[];CHECKS.forEach(function(c){var m=show(c,c.run()||'');if(m)bad.push({box:c.box,msg:m});});return bad;}
+  // 打ち終わったら（欄から離れたら）チェック。全角の数字・英字は半角に直す
+  [fTel,fMail].forEach(function(el){el.addEventListener('blur',function(){var v=z2h(el.value).trim();if(el===fMail)v=v.replace(/\s+/g,'');if(v!==el.value)el.value=v;});});
+  CHECKS.forEach(function(c){
+    (c.els||[]).forEach(function(el){if(el) el.addEventListener('blur',function(){if(el.value.trim()||c.box.classList.contains('has-err')) run(c);});});
+    // 赤くなっている項目は、直したらすぐ消す
+    c.box.addEventListener('input',function(){if(c.box.classList.contains('has-err')) run(c);});
+    c.box.addEventListener('change',function(){if(c.box.classList.contains('has-err')) run(c);});
+  });
+
   // 送信時チェック
   var err=document.getElementById('form-error');
   form.addEventListener('submit',function(e){
-    var msgs=[];
-    form.querySelectorAll('.invalid').forEach(function(el){el.classList.remove('invalid');});
-    form.querySelectorAll('input[required],select[required]').forEach(function(el){
-      if(el.type==='radio'||el.type==='checkbox') return;
-      if(!el.checkValidity()){el.classList.add('invalid');}
-    });
-    if(form.querySelector('.invalid')) msgs.push('未入力または形式が正しくない項目があります。');
-    for(var i=1;i<=3;i++){
-      var d=form['date'+i].value, tm=form['time'+i].value;
-      if((d&&!tm)||(!d&&tm)){msgs.push('第'+i+'希望は、日付と時間の両方をお選びください。');}
-      if(d&&(d<min||d>'2027-01-31')){form['date'+i].classList.add('invalid');msgs.push('第'+i+'希望の日付は、受講期間内かつお申し込み日の2日後以降でお選びください。');}
+    var bad=checkAll();
+    if(bad.length){
+      e.preventDefault();
+      err.innerHTML='<b><span class="nb">入力内容に不備があるため、</span><span class="nb">送信されませんでした。</span></b>赤く表示した項目をご確認ください。<ul>'+bad.map(function(b){return '<li>'+b.msg.replace(/\n/g,'<br>')+'</li>';}).join('')+'</ul>';
+      err.hidden=false;
+      bad[0].box.scrollIntoView({block:'center',behavior:'smooth'});
+      return;
     }
-    if(!form.querySelector('input[name=member]:checked')) msgs.push('マイゴルの会員かどうかをお選びください。');
-    if(!selectedStores().length) msgs.push('希望店舗を1つ以上お選びください。');
-    if(!form.querySelector('input[name=worry]:checked')) msgs.push('教わりたいことを1つ以上お選びください。');
-    if(other.checked && !otherText.value.trim()){otherText.classList.add('invalid');msgs.push('「その他」の内容をご記入ください。');}
-    if(!form.querySelector('input[name=pro_choice]:checked')) msgs.push('レッスンプロの選択方法をお選びください。');
-    if(!form.agree.checked) msgs.push('注意事項への同意にチェックしてください。');
-    if(!form.privacy.checked) msgs.push('プライバシーポリシーへの同意にチェックしてください。');
-    if(msgs.length){e.preventDefault(); err.innerHTML='<b><span class="nb">入力内容に不備があるため、</span><span class="nb">送信されませんでした。</span></b>'+msgs.join('<br>'); err.hidden=false; err.scrollIntoView({block:'center',behavior:'smooth'}); return;}
     e.preventDefault();
     err.hidden=true;
     var tokenEl=form.querySelector('[name="cf-turnstile-response"]');

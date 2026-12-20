@@ -64,7 +64,7 @@ export function validateEntry(input, campaign, now = new Date()) {
   if (!name) errors.push("氏名をご入力ください。");
   else if (name.length > LIMITS.name) errors.push(`氏名は${LIMITS.name}文字以内でご入力ください。`);
 
-  const telDigits = tel.replace(/\D/g, "");
+  const telDigits = tel.replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0)).replace(/\D/g, "");
   if (!tel) errors.push("電話番号をご入力ください。");
   else if (tel.length > LIMITS.tel || !/^[0-9０-９+()\-‐－ー\s]+$/.test(tel) || telDigits.length < 10 || telDigits.length > 15)
     errors.push("電話番号の形式が正しくありません。");

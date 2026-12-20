@@ -94,3 +94,7 @@ test("Slack のメンションの形", () => {
   assert.equal(slackMentions("here"), "<!here>");
   assert.equal(slackMentions("<!channel>, 山田"), "");
 });
+test("全角数字の電話番号も通る", () => {
+  const r = validateEntry({ ...base(), tel: "０９０ー１２３４ー５６７８" }, c, now);
+  assert.equal(r.ok, true, JSON.stringify(r.errors));
+});
