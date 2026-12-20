@@ -75,6 +75,9 @@ npx wrangler secret list --env test
 
 本番（`mygol-campaign-lp`）はまだ GitHub とつないでいません。公開のときにつなぎます。
 
+プッシュしても反映されないときは、Cloudflare の Worker の Settings → Builds に「disconnected from your Git account」と出ていないか見てください。
+出ていたら、GitHub の「Cloudflare Workers and Pages」アプリに、このリポジトリへのアクセスを許可します。
+
 ## テスト
 
 ```bash
