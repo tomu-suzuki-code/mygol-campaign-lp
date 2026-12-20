@@ -240,9 +240,8 @@
   .store[open] > summary{border-radius:6px 6px 0 0}
   .store > summary .acc-name{font-family:var(--sans);font-weight:700;font-size:14px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
   .store > summary .acc-sub{font-size:11px;color:var(--muted)}
-  .store > summary .fee{font-size:12px;color:var(--ink);margin-top:2px}
-  .store > summary .fee b{color:var(--red);font-size:13px}
-  .store > summary .fee.ng{color:var(--muted)}
+  .badge-member{display:inline-block;margin-left:6px;font-size:10px;font-weight:700;line-height:1;color:#fff;background:var(--muted);border-radius:3px;padding:3px 5px;vertical-align:2px;white-space:nowrap}
+  .pros-fee{font-size:12px;line-height:1.6;color:var(--muted);text-align:center;margin:-6px 0 14px}
   .store > summary .acc-count{background:#fff;color:var(--red-dark)}
   .store > summary::after{color:var(--gold)}
   .store > .pros{
@@ -780,6 +779,7 @@ fbq('track', 'PageView');
   <section id="pros">
     <h2 class="sec-title"><span class="en">PROFESSIONAL</span>対象プロ一覧</h2>
     <p class="pros-lead"><span class="nb">エリア → 都道府県 → 店舗の順に</span><span class="nb">タップすると、</span><span class="nb">対象のプロが表示されます。</span></p>
+    <p class="pros-fee"><span class="nb">非会員の方の施設利用料金は店舗ごとに異なります</span><span class="nb">（お申し込みフォームの店舗選択でご確認いただけます）。</span><br><span class="nb"><span class="badge-member">会員限定</span> の店舗は、会員の方のみご利用いただけます。</span></p>
 
     <div class="areas">
       <!-- 構成：エリア（details.area）→ 都道府県（details.pref）→ 店舗（details.store）→ プロカード（div.pro）
@@ -798,7 +798,7 @@ fbq('track', 'PageView');
             <div class="acc-body">
               <details class="acc store">
                 <summary>
-                  <span class="acc-text"><span class="acc-name">マイゴルフレンジ高輪台店</span><span class="acc-sub fee">非会員の施設利用料：<span class="nb"><b>3,300円</b>（税込）</span></span></span>
+                  <span class="acc-name">マイゴルフレンジ高輪台店</span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
                 <div class="pros">
@@ -816,7 +816,7 @@ fbq('track', 'PageView');
               </details>
               <details class="acc store">
                 <summary>
-                  <span class="acc-text"><span class="acc-name">マイゴルフレンジ ランドル高輪ゲートウェイ店</span><span class="acc-sub fee">非会員の施設利用料：<span class="nb"><b>1,100円</b>（税込）</span></span></span>
+                  <span class="acc-name">マイゴルフレンジ ランドル高輪ゲートウェイ店</span>
                   <span class="acc-count">プロ 2名</span>
                 </summary>
                 <div class="pros">
@@ -844,7 +844,7 @@ fbq('track', 'PageView');
               </details>
               <details class="acc store">
                 <summary>
-                  <span class="acc-text"><span class="acc-name">マイゴルフレンジ恵比寿</span><span class="acc-sub fee ng">会員の方のみ（非会員の方は利用不可）</span></span>
+                  <span class="acc-name">マイゴルフレンジ恵比寿<span class="badge-member">会員限定</span></span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
                 <div class="pros">
@@ -862,7 +862,7 @@ fbq('track', 'PageView');
               </details>
               <details class="acc store">
                 <summary>
-                  <span class="acc-text"><span class="acc-name">マイゴルフレンジ恵比寿西店</span><span class="acc-sub fee">非会員の施設利用料：<span class="nb"><b>3,300円</b>（税込）</span></span></span>
+                  <span class="acc-name">マイゴルフレンジ恵比寿西店</span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
                 <div class="pros">
@@ -880,7 +880,7 @@ fbq('track', 'PageView');
               </details>
               <details class="acc store">
                 <summary>
-                  <span class="acc-text"><span class="acc-name">マイゴルフレンジ六本木</span><span class="acc-sub fee ng">会員の方のみ（非会員の方は利用不可）</span></span>
+                  <span class="acc-name">マイゴルフレンジ六本木<span class="badge-member">会員限定</span></span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
                 <div class="pros">
@@ -898,7 +898,7 @@ fbq('track', 'PageView');
               </details>
               <details class="acc store">
                 <summary>
-                  <span class="acc-text"><span class="acc-name">マイゴルフレンジ赤坂1st店</span><span class="acc-sub fee">非会員の施設利用料：<span class="nb"><b>3,300円</b>（税込）</span></span></span>
+                  <span class="acc-name">マイゴルフレンジ赤坂1st店</span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
                 <div class="pros">
@@ -916,7 +916,7 @@ fbq('track', 'PageView');
               </details>
               <details class="acc store">
                 <summary>
-                  <span class="acc-text"><span class="acc-name">マイゴルフレンジ赤坂2nd店</span><span class="acc-sub fee ng">会員の方のみ（非会員の方は利用不可）</span></span>
+                  <span class="acc-name">マイゴルフレンジ赤坂2nd店<span class="badge-member">会員限定</span></span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
                 <div class="pros">
@@ -934,7 +934,7 @@ fbq('track', 'PageView');
               </details>
               <details class="acc store">
                 <summary>
-                  <span class="acc-text"><span class="acc-name">マイゴルフレンジ代官山店</span><span class="acc-sub fee">非会員の施設利用料：<span class="nb"><b>3,300円</b>（税込）</span></span></span>
+                  <span class="acc-name">マイゴルフレンジ代官山店</span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
                 <div class="pros">
@@ -952,7 +952,7 @@ fbq('track', 'PageView');
               </details>
               <details class="acc store">
                 <summary>
-                  <span class="acc-text"><span class="acc-name">マイゴルフレンジ白金高輪</span><span class="acc-sub fee">非会員の施設利用料：<span class="nb"><b>3,300円</b>（税込）</span></span></span>
+                  <span class="acc-name">マイゴルフレンジ白金高輪</span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
                 <div class="pros">
@@ -970,7 +970,7 @@ fbq('track', 'PageView');
               </details>
               <details class="acc store">
                 <summary>
-                  <span class="acc-text"><span class="acc-name">マイゴルフレンジエグゼクティブ渋谷店</span><span class="acc-sub fee">非会員の施設利用料：<span class="nb"><b>4,400円</b>（税込）</span></span></span>
+                  <span class="acc-name">マイゴルフレンジエグゼクティブ渋谷店</span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
                 <div class="pros">
@@ -988,7 +988,7 @@ fbq('track', 'PageView');
               </details>
               <details class="acc store">
                 <summary>
-                  <span class="acc-text"><span class="acc-name">マイゴル浅草店</span><span class="acc-sub fee">非会員の施設利用料：<span class="nb"><b>2,200円</b>（税込）</span></span></span>
+                  <span class="acc-name">マイゴル浅草店</span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
                 <div class="pros">
@@ -1006,7 +1006,7 @@ fbq('track', 'PageView');
               </details>
               <details class="acc store">
                 <summary>
-                  <span class="acc-text"><span class="acc-name">マイゴルフレーン三河島駅前店</span><span class="acc-sub fee">非会員の施設利用料：<span class="nb"><b>2,200円</b>（税込）</span></span></span>
+                  <span class="acc-name">マイゴルフレーン三河島駅前店</span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
                 <div class="pros">
@@ -1024,7 +1024,7 @@ fbq('track', 'PageView');
               </details>
               <details class="acc store">
                 <summary>
-                  <span class="acc-text"><span class="acc-name">マイゴル東村山駅前店</span><span class="acc-sub fee">非会員の施設利用料：<span class="nb"><b>2,200円</b>（税込）</span></span></span>
+                  <span class="acc-name">マイゴル東村山駅前店</span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
                 <div class="pros">
@@ -1050,7 +1050,7 @@ fbq('track', 'PageView');
             <div class="acc-body">
               <details class="acc store">
                 <summary>
-                  <span class="acc-text"><span class="acc-name">マイゴルららぽーと横浜店</span><span class="acc-sub fee ng">会員の方のみ（非会員の方は利用不可）</span></span>
+                  <span class="acc-name">マイゴルららぽーと横浜店<span class="badge-member">会員限定</span></span>
                   <span class="acc-count">プロ 2名</span>
                 </summary>
                 <div class="pros">
@@ -1078,7 +1078,7 @@ fbq('track', 'PageView');
               </details>
               <details class="acc store">
                 <summary>
-                  <span class="acc-text"><span class="acc-name">マイゴル西横浜店</span><span class="acc-sub fee ng">会員の方のみ（非会員の方は利用不可）</span></span>
+                  <span class="acc-name">マイゴル西横浜店<span class="badge-member">会員限定</span></span>
                   <span class="acc-count">プロ 3名</span>
                 </summary>
                 <div class="pros">
@@ -1116,7 +1116,7 @@ fbq('track', 'PageView');
               </details>
               <details class="acc store">
                 <summary>
-                  <span class="acc-text"><span class="acc-name">マイゴル横浜藤が丘店</span><span class="acc-sub fee">非会員の施設利用料：<span class="nb"><b>4,400円</b>（税込）</span></span></span>
+                  <span class="acc-name">マイゴル横浜藤が丘店</span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
                 <div class="pros">
@@ -1134,7 +1134,7 @@ fbq('track', 'PageView');
               </details>
               <details class="acc store">
                 <summary>
-                  <span class="acc-text"><span class="acc-name">マイゴルフレーン白楽駅前店</span><span class="acc-sub fee ng">会員の方のみ（非会員の方は利用不可）</span></span>
+                  <span class="acc-name">マイゴルフレーン白楽駅前店<span class="badge-member">会員限定</span></span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
                 <div class="pros">
@@ -1152,7 +1152,7 @@ fbq('track', 'PageView');
               </details>
               <details class="acc store">
                 <summary>
-                  <span class="acc-text"><span class="acc-name">マイゴルフレーンイオン本牧店</span><span class="acc-sub fee ng">会員の方のみ（非会員の方は利用不可）</span></span>
+                  <span class="acc-name">マイゴルフレーンイオン本牧店<span class="badge-member">会員限定</span></span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
                 <div class="pros">
@@ -1170,7 +1170,7 @@ fbq('track', 'PageView');
               </details>
               <details class="acc store">
                 <summary>
-                  <span class="acc-text"><span class="acc-name">マイゴル武蔵中原駅前店</span><span class="acc-sub fee ng">会員の方のみ（非会員の方は利用不可）</span></span>
+                  <span class="acc-name">マイゴル武蔵中原駅前店<span class="badge-member">会員限定</span></span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
                 <div class="pros">
@@ -1188,7 +1188,7 @@ fbq('track', 'PageView');
               </details>
               <details class="acc store">
                 <summary>
-                  <span class="acc-text"><span class="acc-name">マイゴル川崎野川店</span><span class="acc-sub fee">非会員の施設利用料：<span class="nb"><b>3,300円</b>（税込）</span></span></span>
+                  <span class="acc-name">マイゴル川崎野川店</span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
                 <div class="pros">
@@ -1206,7 +1206,7 @@ fbq('track', 'PageView');
               </details>
               <details class="acc store">
                 <summary>
-                  <span class="acc-text"><span class="acc-name">マイゴルブランチ茅ヶ崎店</span><span class="acc-sub fee">非会員の施設利用料：<span class="nb"><b>2,200円</b>（税込）</span></span></span>
+                  <span class="acc-name">マイゴルブランチ茅ヶ崎店</span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
                 <div class="pros">
@@ -1224,7 +1224,7 @@ fbq('track', 'PageView');
               </details>
               <details class="acc store">
                 <summary>
-                  <span class="acc-text"><span class="acc-name">マイゴル厚木林店</span><span class="acc-sub fee">非会員の施設利用料：<span class="nb"><b>2,200円</b>（税込）</span></span></span>
+                  <span class="acc-name">マイゴル厚木林店</span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
                 <div class="pros">
@@ -1250,7 +1250,7 @@ fbq('track', 'PageView');
             <div class="acc-body">
               <details class="acc store">
                 <summary>
-                  <span class="acc-text"><span class="acc-name">マイゴル川口店</span><span class="acc-sub fee">非会員の施設利用料：<span class="nb"><b>2,200円</b>（税込）</span></span></span>
+                  <span class="acc-name">マイゴル川口店</span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
                 <div class="pros">
@@ -1268,7 +1268,7 @@ fbq('track', 'PageView');
               </details>
               <details class="acc store">
                 <summary>
-                  <span class="acc-text"><span class="acc-name">マイゴル草加（獨協大学前駅）店</span><span class="acc-sub fee">非会員の施設利用料：<span class="nb"><b>2,200円</b>（税込）</span></span></span>
+                  <span class="acc-name">マイゴル草加（獨協大学前駅）店</span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
                 <div class="pros">
@@ -1286,7 +1286,7 @@ fbq('track', 'PageView');
               </details>
               <details class="acc store">
                 <summary>
-                  <span class="acc-text"><span class="acc-name">マイゴルフレーン小手指店</span><span class="acc-sub fee">非会員の施設利用料：<span class="nb"><b>2,200円</b>（税込）</span></span></span>
+                  <span class="acc-name">マイゴルフレーン小手指店</span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
                 <div class="pros">
@@ -1312,7 +1312,7 @@ fbq('track', 'PageView');
             <div class="acc-body">
               <details class="acc store">
                 <summary>
-                  <span class="acc-text"><span class="acc-name">マイゴルフレーンイオンタウン守谷店</span><span class="acc-sub fee">非会員の施設利用料：<span class="nb"><b>3,300円</b>（税込）</span></span></span>
+                  <span class="acc-name">マイゴルフレーンイオンタウン守谷店</span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
                 <div class="pros">
@@ -1338,7 +1338,7 @@ fbq('track', 'PageView');
             <div class="acc-body">
               <details class="acc store">
                 <summary>
-                  <span class="acc-text"><span class="acc-name">マイゴル佐久平店</span><span class="acc-sub fee">非会員の施設利用料：<span class="nb"><b>2,200円</b>（税込）</span></span></span>
+                  <span class="acc-name">マイゴル佐久平店</span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
                 <div class="pros">
@@ -1372,7 +1372,7 @@ fbq('track', 'PageView');
             <div class="acc-body">
               <details class="acc store">
                 <summary>
-                  <span class="acc-text"><span class="acc-name">マイゴルフレーン茨木市駅前店</span><span class="acc-sub fee">非会員の施設利用料：<span class="nb"><b>2,200円</b>（税込）</span></span></span>
+                  <span class="acc-name">マイゴルフレーン茨木市駅前店</span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
                 <div class="pros">
@@ -1390,7 +1390,7 @@ fbq('track', 'PageView');
               </details>
               <details class="acc store">
                 <summary>
-                  <span class="acc-text"><span class="acc-name">マイゴルフレーン天王寺店</span><span class="acc-sub fee">非会員の施設利用料：<span class="nb"><b>2,200円</b>（税込）</span></span></span>
+                  <span class="acc-name">マイゴルフレーン天王寺店</span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
                 <div class="pros">
@@ -1408,7 +1408,7 @@ fbq('track', 'PageView');
               </details>
               <details class="acc store">
                 <summary>
-                  <span class="acc-text"><span class="acc-name">マイゴル平野瓜破店</span><span class="acc-sub fee ng">会員の方のみ（非会員の方は利用不可）</span></span>
+                  <span class="acc-name">マイゴル平野瓜破店<span class="badge-member">会員限定</span></span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
                 <div class="pros">
@@ -1434,7 +1434,7 @@ fbq('track', 'PageView');
             <div class="acc-body">
               <details class="acc store">
                 <summary>
-                  <span class="acc-text"><span class="acc-name">マイゴルイオンタウン川西店</span><span class="acc-sub fee ng">会員の方のみ（非会員の方は利用不可）</span></span>
+                  <span class="acc-name">マイゴルイオンタウン川西店<span class="badge-member">会員限定</span></span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
                 <div class="pros">
@@ -1468,7 +1468,7 @@ fbq('track', 'PageView');
             <div class="acc-body">
               <details class="acc store">
                 <summary>
-                  <span class="acc-text"><span class="acc-name">マイゴル藤が丘店</span><span class="acc-sub fee">非会員の施設利用料：<span class="nb"><b>2,200円</b>（税込）</span></span></span>
+                  <span class="acc-name">マイゴル藤が丘店</span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
                 <div class="pros">
@@ -1486,7 +1486,7 @@ fbq('track', 'PageView');
               </details>
               <details class="acc store">
                 <summary>
-                  <span class="acc-text"><span class="acc-name">マイゴル熱田店</span><span class="acc-sub fee">非会員の施設利用料：<span class="nb"><b>2,200円</b>（税込）</span></span></span>
+                  <span class="acc-name">マイゴル熱田店</span>
                   <span class="acc-count">プロ 3名</span>
                 </summary>
                 <div class="pros">
@@ -1524,7 +1524,7 @@ fbq('track', 'PageView');
               </details>
               <details class="acc store">
                 <summary>
-                  <span class="acc-text"><span class="acc-name">マイゴルみよし店</span><span class="acc-sub fee">非会員の施設利用料：<span class="nb"><b>2,200円</b>（税込）</span></span></span>
+                  <span class="acc-name">マイゴルみよし店</span>
                   <span class="acc-count">プロ 2名</span>
                 </summary>
                 <div class="pros">
@@ -1552,7 +1552,7 @@ fbq('track', 'PageView');
               </details>
               <details class="acc store">
                 <summary>
-                  <span class="acc-text"><span class="acc-name">マイゴル刈谷店</span><span class="acc-sub fee">非会員の施設利用料：<span class="nb"><b>2,200円</b>（税込）</span></span></span>
+                  <span class="acc-name">マイゴル刈谷店</span>
                   <span class="acc-count">プロ 2名</span>
                 </summary>
                 <div class="pros">
@@ -1596,7 +1596,7 @@ fbq('track', 'PageView');
             <div class="acc-body">
               <details class="acc store">
                 <summary>
-                  <span class="acc-text"><span class="acc-name">マイゴル福岡昭代店</span><span class="acc-sub fee">非会員の施設利用料：<span class="nb"><b>2,200円</b>（税込）</span></span></span>
+                  <span class="acc-name">マイゴル福岡昭代店</span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
                 <div class="pros">
@@ -1614,7 +1614,7 @@ fbq('track', 'PageView');
               </details>
               <details class="acc store">
                 <summary>
-                  <span class="acc-text"><span class="acc-name">マイゴル天神南店</span><span class="acc-sub fee">非会員の施設利用料：<span class="nb"><b>2,200円</b>（税込）</span></span></span>
+                  <span class="acc-name">マイゴル天神南店</span>
                   <span class="acc-count">プロ 2名</span>
                 </summary>
                 <div class="pros">
@@ -1642,7 +1642,7 @@ fbq('track', 'PageView');
               </details>
               <details class="acc store">
                 <summary>
-                  <span class="acc-text"><span class="acc-name">マイゴルブランチ博多パピヨンガーデン店</span><span class="acc-sub fee">非会員の施設利用料：<span class="nb"><b>2,200円</b>（税込）</span></span></span>
+                  <span class="acc-name">マイゴルブランチ博多パピヨンガーデン店</span>
                   <span class="acc-count">プロ 1名</span>
                 </summary>
                 <div class="pros">
@@ -1704,8 +1704,8 @@ fbq('track', 'PageView');
       <li>お申し込みは2027年1月1日（金）〜1月29日（金）の期間に限ります（2026年12月28日（月）〜12月31日（木）は先行受付期間として、お申し込みいただけます）。お申し込み期間を過ぎてのご連絡は対応できませんので、ご了承ください。</li>
       <li>受講期間は2027年1月3日（日）〜1月31日（日）です。期間外は通常料金となります。</li>
       <li>キャンペーン価格のご利用は、レッスンプロごとにお一人さま1回までです。</li>
-      <li>会員の方・非会員の方どちらもご利用いただけます（一部の店舗は会員の方のみとなります。対象プロ一覧・お申し込みフォームの店舗名の下に記載しています）。</li>
-      <li><b>マイゴルのプランに登録していない方は、別途施設利用料金がかかります。</b>施設利用料金は店舗ごとに異なり、対象プロ一覧の各店舗に記載しています。また、プランによっては、プラン登録店舗以外で受講する場合も同様に施設利用料金がかかりますので、ご注意ください。</li>
+      <li>会員の方・非会員の方どちらもご利用いただけます（一部の店舗は会員の方のみとなります。対象プロ一覧では「会員限定」と表示しています）。</li>
+      <li><b>マイゴルのプランに登録していない方は、別途施設利用料金がかかります。</b>施設利用料金は店舗ごとに異なり、お申し込みフォームの店舗選択に記載しています。また、プランによっては、プラン登録店舗以外で受講する場合も同様に施設利用料金がかかりますので、ご注意ください。</li>
       <li>お申し込み後、公式LINEで日程を調整し、ご予約確定となります。お申し込みの時点では確定していません。</li>
       <li>お申し込み枠には限りがあります。</li>
       <li>お支払いは、お申し込み時の事前決済です。</li>
