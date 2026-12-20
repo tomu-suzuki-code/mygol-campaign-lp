@@ -1965,6 +1965,9 @@ fbq('track', 'PageView');
 (function(){
   var track=document.getElementById('pro-track'); if(!track) return;
   var cards=[].slice.call(track.querySelectorAll('.pro'));
+  // 表示順は開くたびにランダム（どのプロも平等に最初に出るように）
+  for(var i=cards.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=cards[i];cards[i]=cards[j];cards[j]=t;}
+  cards.forEach(function(c){track.appendChild(c);});
   var count=document.getElementById('pro-count'), auto=null, stopped=false, visible=false;
   var reduce=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   function pos(c){return c.offsetLeft-track.offsetLeft-(track.clientWidth-c.offsetWidth)/2;}
