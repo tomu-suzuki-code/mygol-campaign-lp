@@ -258,12 +258,12 @@
   #pro-intro .pros-lead{margin-top:-8px;margin-bottom:14px}
   .pro-track{
     display:flex !important;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;
-    margin:0 -22px;padding:4px 22px 10px;scroll-padding:0 22px;
+    margin:0 -22px;padding:4px calc(50% + 22px - min(140px,38vw)) 10px;
     scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
   }
   .pro-track::-webkit-scrollbar{display:none}
   #pro-intro .pro{
-    flex:0 0 72%;scroll-snap-align:start;scroll-margin-top:16px;
+    flex:0 0 min(280px,76vw);scroll-snap-align:center;scroll-margin-top:16px;
     display:flex !important;flex-direction:column;align-items:center;text-align:center;
     gap:0;padding:16px 14px 14px;transition:box-shadow .3s,border-color .3s;
   }
@@ -1897,8 +1897,9 @@ fbq('track', 'PageView');
   var cards=[].slice.call(track.querySelectorAll('.pro'));
   var count=document.getElementById('pro-count'), auto=null, stopped=false, visible=false;
   var reduce=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function cur(){var x=track.scrollLeft,best=0;cards.forEach(function(c,i){if(Math.abs(c.offsetLeft-track.offsetLeft-22-x)<Math.abs(cards[best].offsetLeft-track.offsetLeft-22-x))best=i;});return best;}
-  function go(i,smooth){i=(i+cards.length)%cards.length;track.scrollTo({left:cards[i].offsetLeft-track.offsetLeft-22,behavior:smooth===false?'auto':'smooth'});}
+  function pos(c){return c.offsetLeft-track.offsetLeft-(track.clientWidth-c.offsetWidth)/2;}
+  function cur(){var x=track.scrollLeft,best=0;cards.forEach(function(c,i){if(Math.abs(pos(c)-x)<Math.abs(pos(cards[best])-x))best=i;});return best;}
+  function go(i,smooth){i=(i+cards.length)%cards.length;track.scrollTo({left:pos(cards[i]),behavior:smooth===false?'auto':'smooth'});}
   function upd(){count.textContent=(cur()+1)+' / '+cards.length;}
   track.addEventListener('scroll',function(){clearTimeout(track._t);track._t=setTimeout(upd,80);},{passive:true});
   function stop(){stopped=true;clearInterval(auto);auto=null;}
