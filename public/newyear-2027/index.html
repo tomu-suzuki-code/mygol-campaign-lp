@@ -333,6 +333,27 @@
   .entry-form input:focus,.entry-form select:focus,.entry-form textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
   .entry-form .invalid{border-color:var(--red) !important;background-color:#fff6f5 !important}
   .dt-row{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px;margin-bottom:12px}
+  /* 希望日：ページ専用のカレンダー（日付を押したらすぐ閉じる） */
+  .date-btn{
+    width:100%;font:inherit;font-size:16px;color:var(--muted);background:#fff;text-align:left;cursor:pointer;
+    border:1px solid #d8cbb2;border-radius:6px;padding:11px 12px;position:relative;
+  }
+  .date-btn.has-val{color:var(--ink)}
+  .date-btn::after{content:"";position:absolute;right:12px;top:50%;width:14px;height:13px;margin-top:-7px;
+    border:2px solid var(--red);border-top-width:4px;border-radius:2px;box-sizing:border-box}
+  .date-btn:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+  .cal{grid-column:1/-1;background:#fff;border:1px solid #d8cbb2;border-radius:8px;padding:10px 10px 12px;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+  .cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+  .cal-head b{font-size:15px;color:var(--ink)}
+  .cal-close{border:none;background:none;font-size:22px;line-height:1;color:var(--muted);padding:2px 6px;cursor:pointer}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+  .cal-grid .wd{font-size:11px;color:var(--muted);padding:2px 0}
+  .cal-grid .wd.sun,.cal-grid button.sun{color:var(--red)}
+  .cal-grid .wd.sat,.cal-grid button.sat{color:#2a5ea8}
+  .cal-grid button{font:inherit;font-size:15px;color:var(--ink);background:var(--cream);border:1px solid transparent;border-radius:6px;padding:8px 0;cursor:pointer}
+  .cal-grid button:disabled{background:none;color:#c9c0b6 !important;cursor:default;text-decoration:line-through}
+  .cal-grid button.on{background:var(--red);color:#fff !important;font-weight:700}
+  .cal-note{margin:8px 2px 0;font-size:12px;color:var(--muted)}
   .dt-label{grid-column:1/-1;font-size:13px;font-weight:700}
   .chk-list,.radio-list{display:grid;gap:6px}
   .chk,.rad{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.5;cursor:pointer;
@@ -1677,18 +1698,18 @@ fbq('track', 'PageView');
         <p class="help">受講期間：1月3日（日）〜1月31日（日）／お申し込み日の2日後以降からお選びいただけます<br><b>時間帯は、レッスンを始める時間のご希望です（レッスンは50分間）。</b><br><span class="nb">例：「9:00〜11:00」→ 9:00〜11:00の間に</span><span class="nb">レッスン開始</span></p>
           <div class="dt-row" id="dt-row1">
             <span class="dt-label">第1希望<span class="req">必須</span></span>
-            <input type="date" name="date1" class="js-date" required>
+            <input type="hidden" name="date1" class="js-date"><button type="button" class="date-btn" data-for="date1" aria-haspopup="dialog">日付</button>
             <select name="time1" required><option value="">時間帯</option><option value="7:00〜9:00">7:00〜9:00</option><option value="9:00〜11:00">9:00〜11:00</option><option value="11:00〜13:00">11:00〜13:00</option><option value="13:00〜15:00">13:00〜15:00</option><option value="15:00〜17:00">15:00〜17:00</option><option value="17:00〜19:00">17:00〜19:00</option><option value="19:00〜21:00">19:00〜21:00</option></select>
           </div>
           <button type="button" class="next-btn" id="next-dates" data-next="field-worries" hidden>第2・第3希望はなしで次へ ›</button>
           <div class="dt-row" id="dt-row2">
             <span class="dt-label">第2希望<span class="opt">任意</span></span>
-            <input type="date" name="date2" class="js-date">
+            <input type="hidden" name="date2" class="js-date"><button type="button" class="date-btn" data-for="date2" aria-haspopup="dialog">日付</button>
             <select name="time2"><option value="">時間帯</option><option value="7:00〜9:00">7:00〜9:00</option><option value="9:00〜11:00">9:00〜11:00</option><option value="11:00〜13:00">11:00〜13:00</option><option value="13:00〜15:00">13:00〜15:00</option><option value="15:00〜17:00">15:00〜17:00</option><option value="17:00〜19:00">17:00〜19:00</option><option value="19:00〜21:00">19:00〜21:00</option></select>
           </div>
           <div class="dt-row" id="dt-row3">
             <span class="dt-label">第3希望<span class="opt">任意</span></span>
-            <input type="date" name="date3" class="js-date">
+            <input type="hidden" name="date3" class="js-date"><button type="button" class="date-btn" data-for="date3" aria-haspopup="dialog">日付</button>
             <select name="time3"><option value="">時間帯</option><option value="7:00〜9:00">7:00〜9:00</option><option value="9:00〜11:00">9:00〜11:00</option><option value="11:00〜13:00">11:00〜13:00</option><option value="13:00〜15:00">13:00〜15:00</option><option value="15:00〜17:00">15:00〜17:00</option><option value="17:00〜19:00">17:00〜19:00</option><option value="19:00〜21:00">19:00〜21:00</option></select>
           </div>
       </div>
@@ -1825,7 +1846,37 @@ fbq('track', 'PageView');
   function ymd(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
   var t=new Date(); t.setHours(0,0,0,0); t.setDate(t.getDate()+2);
   var min=ymd(t)>'2027-01-03'?ymd(t):'2027-01-03';
-  form.querySelectorAll('.js-date').forEach(function(el){el.min=min; el.max='2027-01-31';});
+  var W=['日','月','火','水','木','金','土'];
+  function label(v){var d=new Date(v+'T00:00:00');return (d.getMonth()+1)+'月'+d.getDate()+'日（'+W[d.getDay()]+'）';}
+  var cal=null, calBtn=null;
+  function closeCal(){if(cal){cal.remove();cal=null;} if(calBtn){calBtn.setAttribute('aria-expanded','false');calBtn=null;}}
+  function openCal(btn){
+    var same=calBtn===btn; closeCal(); if(same) return;
+    var input=form[btn.dataset.for], h='';
+    W.forEach(function(w,j){h+='<span class="wd'+(j===0?' sun':j===6?' sat':'')+'">'+w+'</span>';});
+    var first=new Date('2027-01-01T00:00:00').getDay();
+    for(var k=0;k<first;k++) h+='<span></span>';
+    for(var day=1;day<=31;day++){
+      var v='2027-01-'+('0'+day).slice(-2), wd=(first+day-1)%7;
+      h+='<button type="button" data-v="'+v+'" class="'+(wd===0?'sun':wd===6?'sat':'')+(input.value===v?' on':'')+'"'+(v<min?' disabled':'')+'>'+day+'</button>';
+    }
+    cal=document.createElement('div'); cal.className='cal'; cal.setAttribute('role','dialog'); cal.setAttribute('aria-label','希望日を選ぶ');
+    cal.innerHTML='<div class="cal-head"><b>2027年1月</b><button type="button" class="cal-close" aria-label="閉じる">×</button></div><div class="cal-grid">'+h+'</div>'
+      +'<p class="cal-note">'+(min>'2027-01-03'?'お申し込み日の2日後、'+label(min)+'から選べます。':'受講期間は1月3日（日）〜1月31日（日）です。')+'</p>';
+    btn.closest('.dt-row').appendChild(cal); calBtn=btn; btn.setAttribute('aria-expanded','true');
+    cal.addEventListener('click',function(e){
+      var b=e.target.closest('button'); if(!b) return;
+      if(b.classList.contains('cal-close')){closeCal();btn.focus();return;}
+      if(b.disabled||!b.dataset.v) return;
+      input.value=b.dataset.v; btn.textContent=label(b.dataset.v); btn.classList.add('has-val');
+      closeCal();
+      input.dispatchEvent(new Event('change',{bubbles:true}));
+    });
+    var on=cal.querySelector('button.on')||cal.querySelector('.cal-grid button:not(:disabled)'); if(on) on.focus({preventScroll:true});
+  }
+  form.querySelectorAll('.date-btn').forEach(function(b){b.addEventListener('click',function(){openCal(b);});});
+  document.addEventListener('click',function(e){if(cal&&!cal.contains(e.target)&&e.target!==calBtn) closeCal();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&cal){var b=calBtn;closeCal();b.focus();}});
 
   // お悩み：最大3つ
   var boxes=form.querySelectorAll('input[name=worry]'), cnt=document.getElementById('worry-count');
@@ -1937,7 +1988,7 @@ fbq('track', 'PageView');
   function showDone(){markSent(); done.hidden=false; document.body.style.overflow='hidden';}
   try{ if(localStorage.getItem(KEY)==='1'){ form.hidden=true; formDone.hidden=false; } }catch(e){}
   document.getElementById('form-again').addEventListener('click',function(e){
-    e.preventDefault(); form.reset(); upd(); fillPros(); toggleP(); form.querySelectorAll('.next-btn').forEach(function(b){b.hidden=true;}); applyMember(); try{ if(window.turnstile) turnstile.reset(); }catch(x){}
+    e.preventDefault(); form.reset(); form.querySelectorAll('.js-date').forEach(function(x){x.value='';}); form.querySelectorAll('.date-btn').forEach(function(b){b.textContent='日付';b.classList.remove('has-val','invalid');}); upd(); fillPros(); toggleP(); form.querySelectorAll('.next-btn').forEach(function(b){b.hidden=true;}); applyMember(); try{ if(window.turnstile) turnstile.reset(); }catch(x){}
     form.hidden=false; formDone.hidden=true;
     try{localStorage.removeItem(KEY);}catch(e){}
     form.scrollIntoView({behavior:'smooth'});
@@ -1984,14 +2035,13 @@ fbq('track', 'PageView');
       var out=[];
       for(var i=1;i<=3;i++){
         var de=form['date'+i], d=de.value, tm=form['time'+i].value, bad=false, k='第'+i+'希望';
-        if(de.validity&&de.validity.badInput){out.push(k+'の日付が正しくありません。カレンダーからお選びください。');bad=true;}
-        else if(onlyRange){}
+        if(onlyRange){}
         else if(i===1&&!d&&!tm){out.push('第1希望の日付と時間帯をお選びください。');bad=true;}
         else if(d&&!tm){out.push(k+'の時間帯をお選びください。');}
         else if(!d&&tm){out.push(k+'の日付をお選びください。');bad=true;}
         if(d&&d<min){out.push(k+'の日付（'+md(d)+'）は選べません。'+md(min)+'以降の日付をお選びください'+(min>'2027-01-03'?'（お申し込み日の2日後から選べます）':'（受講期間は1月3日からです）')+'。');bad=true;}
         else if(d&&d>'2027-01-31'){out.push(k+'の日付（'+md(d)+'）は受講期間外です。1月31日までの日付をお選びください。');bad=true;}
-        de.classList.toggle('invalid',bad);
+        de.classList.toggle('invalid',bad); form.querySelector('[data-for=date'+i+']').classList.toggle('invalid',bad);
         form['time'+i].classList.toggle('invalid',!onlyRange&&!!d&&!tm);
       }
       return out.join('\n');
