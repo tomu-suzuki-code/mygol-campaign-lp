@@ -1674,21 +1674,21 @@ fbq('track', 'PageView');
       </div>
       <div class="field" id="field-dates">
         <p class="label">希望日時（3つまで）</p>
-        <p class="help">受講期間：1月3日（日）〜1月31日（日）／お申し込み日の2日後以降からお選びいただけます<br><b>時間帯は、レッスンを始める時間のご希望です（レッスンは50分間）。</b><br><span class="nb">例：「9:00〜11:00」→ 9:00〜11:00の間に</span><span class="nb">レッスン開始</span></p>
+        <p class="help">受講期間：1月3日（日）〜1月31日（日）／お申し込み日の2日後以降の日付が選べます<br><b>時間帯は、レッスンを始める時間のご希望です（レッスンは50分間）。</b><br><span class="nb">例：「9:00〜11:00」→ 9:00〜11:00の間に</span><span class="nb">レッスン開始</span></p>
           <div class="dt-row" id="dt-row1">
             <span class="dt-label">第1希望<span class="req">必須</span></span>
-            <input type="date" name="date1" class="js-date" required>
+            <select name="date1" class="js-date" required><option value="">日付</option></select>
             <select name="time1" required><option value="">時間帯</option><option value="7:00〜9:00">7:00〜9:00</option><option value="9:00〜11:00">9:00〜11:00</option><option value="11:00〜13:00">11:00〜13:00</option><option value="13:00〜15:00">13:00〜15:00</option><option value="15:00〜17:00">15:00〜17:00</option><option value="17:00〜19:00">17:00〜19:00</option><option value="19:00〜21:00">19:00〜21:00</option></select>
           </div>
           <button type="button" class="next-btn" id="next-dates" data-next="field-worries" hidden>第2・第3希望はなしで次へ ›</button>
           <div class="dt-row" id="dt-row2">
             <span class="dt-label">第2希望<span class="opt">任意</span></span>
-            <input type="date" name="date2" class="js-date">
+            <select name="date2" class="js-date"><option value="">日付</option></select>
             <select name="time2"><option value="">時間帯</option><option value="7:00〜9:00">7:00〜9:00</option><option value="9:00〜11:00">9:00〜11:00</option><option value="11:00〜13:00">11:00〜13:00</option><option value="13:00〜15:00">13:00〜15:00</option><option value="15:00〜17:00">15:00〜17:00</option><option value="17:00〜19:00">17:00〜19:00</option><option value="19:00〜21:00">19:00〜21:00</option></select>
           </div>
           <div class="dt-row" id="dt-row3">
             <span class="dt-label">第3希望<span class="opt">任意</span></span>
-            <input type="date" name="date3" class="js-date">
+            <select name="date3" class="js-date"><option value="">日付</option></select>
             <select name="time3"><option value="">時間帯</option><option value="7:00〜9:00">7:00〜9:00</option><option value="9:00〜11:00">9:00〜11:00</option><option value="11:00〜13:00">11:00〜13:00</option><option value="13:00〜15:00">13:00〜15:00</option><option value="15:00〜17:00">15:00〜17:00</option><option value="17:00〜19:00">17:00〜19:00</option><option value="19:00〜21:00">19:00〜21:00</option></select>
           </div>
       </div>
@@ -1825,7 +1825,12 @@ fbq('track', 'PageView');
   function ymd(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
   var t=new Date(); t.setHours(0,0,0,0); t.setDate(t.getDate()+2);
   var min=ymd(t)>'2027-01-03'?ymd(t):'2027-01-03';
-  form.querySelectorAll('.js-date').forEach(function(el){el.min=min; el.max='2027-01-31';});
+  // 選べる日だけをリストに並べる（iPhone のカレンダーは範囲外の日もグレーにならないため）
+  var opts='', W=['日','月','火','水','木','金','土'];
+  for(var d=new Date(min+'T00:00:00'); ymd(d)<='2027-01-31'; d.setDate(d.getDate()+1)){
+    opts+='<option value="'+ymd(d)+'">'+(d.getMonth()+1)+'月'+d.getDate()+'日（'+W[d.getDay()]+'）</option>';
+  }
+  form.querySelectorAll('.js-date').forEach(function(el){el.insertAdjacentHTML('beforeend',opts);});
 
   // お悩み：最大3つ
   var boxes=form.querySelectorAll('input[name=worry]'), cnt=document.getElementById('worry-count');
