@@ -25,12 +25,12 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 # ---------- 本番 ----------
-# 本番の公開手順のときに、下の routes の「#」を外します（今は外さないでください）
+# 本番のアドレス campaign.mygol.golf で公開
 workers_dev = false
 preview_urls = false
-# routes = [
-#   { pattern = "campaign.mygol.golf", custom_domain = true }
-# ]
+routes = [
+  { pattern = "campaign.mygol.golf", custom_domain = true }
+]
 
 [vars]
 ALLOWED_HOSTNAMES = "campaign.mygol.golf"

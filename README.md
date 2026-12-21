@@ -73,7 +73,7 @@ npx wrangler secret list --env test
 ブランチ `claude/sweet-brahmagupta-7kh118` にプッシュすると、自動で `npx wrangler deploy --env test` が実行されます（手で実行する必要はありません）。
 反映されたかは `https://<テストURL>/api/health` の `version.deployed_at`（デプロイ日時）で分かります。
 
-本番（`mygol-campaign-lp`）はまだ GitHub とつないでいません。公開のときにつなぎます。
+本番（`mygol-campaign-lp`）は `main` ブランチとつなぎます。`main` にプッシュすると、自動で `npx wrangler deploy` が実行され、https://campaign.mygol.golf/ に反映されます。
 
 プッシュしても反映されないときは、Cloudflare の Worker の Settings → Builds に「disconnected from your Git account」と出ていないか見てください。
 出ていたら、GitHub の「Cloudflare Workers and Pages」アプリに、このリポジトリへのアクセスを許可します。
