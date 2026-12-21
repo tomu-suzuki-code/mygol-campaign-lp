@@ -53,6 +53,8 @@ simple = { limit = 3, period = 60 }
 name = "mygol-campaign-lp-test"
 workers_dev = true
 preview_urls = false
+# 本番のアドレスをテストに付けない（routes は env に引き継がれるので空にしておく）
+routes = []
 
 [env.test.vars]
 # テスト用のURLのホスト名（wrangler deploy --env test の出力から）
