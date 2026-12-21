@@ -439,7 +439,9 @@
     border-bottom:3px solid #06c755;padding:0 4px 2px;
   }
   .form-done .done-text{margin-top:10px}
-  .form-again{display:inline-block;margin-top:16px;font-size:12px;color:var(--muted)}
+  .form-again{display:block;margin:22px auto 0;max-width:340px;padding:13px 14px;font-size:14px;font-weight:700;line-height:1.5;
+    color:var(--red-dark);background:#fff;border:2px solid var(--red);border-radius:999px;text-decoration:none;text-align:center}
+  .form-again .arrow{margin-left:6px}
   .form-error b{display:block;font-size:15px;margin-bottom:4px}
   .btn-sm{
     display:inline-block;margin-top:14px;
@@ -1775,7 +1777,7 @@ fbq('track', 'PageView');
       <p class="done-text"><span class="nb">レッスンプロとの日程調整ののち、</span><span class="nb">ご予約確定のご連絡をいたしますので、</span><br><b><span class="nb">フォームの送信後、</span><span class="nb">公式LINEでフルネームを</span><span class="nb">お送りください。</span></b></p>
       <a class="done-line" href="https://lin.ee/ufuEt71" target="_blank" rel="noopener">公式LINEを友だち登録する<span class="arrow">›</span></a>
       <p class="done-note">※フルネームのご連絡がない場合は、自動キャンセルとなる場合がございます。</p>
-      <a class="form-again" href="#" id="form-again">別のプロのレッスンを追加で申し込む場合はこちら</a>
+      <a class="form-again" href="#" id="form-again"><span class="nb">別のプロのレッスンも</span><span class="nb">追加で申し込む<span class="arrow">›</span></span></a>
     </div>
     <!-- ▲ お申し込みフォームここまで -->
 
@@ -1954,13 +1956,15 @@ fbq('track', 'PageView');
   storeBoxes.forEach(function(b){b.addEventListener('change',updNextStores);});
   // 会員かどうかを選んだら店舗へ
   form.querySelectorAll('input[name=member]').forEach(function(r){r.addEventListener('change',function(){updNextStores(); goTo('field-stores');});});
-  // 希望日時：日付と時間がそろったら次の希望へ。第3希望のあとは「教わりたいこと」へ
+  // 希望日時：3つともそろったら「教わりたいこと」へ（1つだけなら「なしで次へ」ボタン）
   var nextDates=document.getElementById('next-dates');
   [1,2,3].forEach(function(i){
     function check(){
       var d=form['date'+i].value, ok=d && form['time'+i].value && d>=min && d<='2027-01-31';
       if(i===1) nextDates.hidden=!ok;
-      if(ok) goTo(i<3?'dt-row'+(i+1):'field-worries');
+      // 3つすべて入れたら「教わりたいこと」へ（途中で画面が動くと第2・第3希望が入れにくいため）
+      var all=[1,2,3].every(function(j){var v=form['date'+j].value;return v&&form['time'+j].value&&v>=min&&v<='2027-01-31';});
+      if(ok&&all) goTo('field-worries');
     }
     form['date'+i].addEventListener('change',check);
     form['time'+i].addEventListener('change',check);
