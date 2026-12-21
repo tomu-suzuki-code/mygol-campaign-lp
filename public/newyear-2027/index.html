@@ -1907,7 +1907,7 @@ fbq('track', 'PageView');
   var nextDates=document.getElementById('next-dates');
   [1,2,3].forEach(function(i){
     function check(){
-      var ok=form['date'+i].value && form['time'+i].value;
+      var d=form['date'+i].value, ok=d && form['time'+i].value && d>=min && d<='2027-01-31';
       if(i===1) nextDates.hidden=!ok;
       if(ok) goTo(i<3?'dt-row'+(i+1):'field-worries');
     }
@@ -1979,18 +1979,20 @@ fbq('track', 'PageView');
     {box:document.getElementById('field-stores'), run:function(){
       if(!selectedStores().length) return '希望店舗を1つ以上お選びください。';
     }},
-    {box:document.getElementById('field-dates'), run:function(){
+    {box:document.getElementById('field-dates'), run:function(onlyRange){
+      // onlyRange：日付を選んだ直後は「選べない日」だけを知らせる（時間帯の未選択は送信時に）
       var out=[];
       for(var i=1;i<=3;i++){
         var de=form['date'+i], d=de.value, tm=form['time'+i].value, bad=false, k='第'+i+'希望';
         if(de.validity&&de.validity.badInput){out.push(k+'の日付が正しくありません。カレンダーからお選びください。');bad=true;}
+        else if(onlyRange){}
         else if(i===1&&!d&&!tm){out.push('第1希望の日付と時間帯をお選びください。');bad=true;}
         else if(d&&!tm){out.push(k+'の時間帯をお選びください。');}
         else if(!d&&tm){out.push(k+'の日付をお選びください。');bad=true;}
         if(d&&d<min){out.push(k+'の日付（'+md(d)+'）は選べません。'+md(min)+'以降の日付をお選びください'+(min>'2027-01-03'?'（お申し込み日の2日後から選べます）':'（受講期間は1月3日からです）')+'。');bad=true;}
         else if(d&&d>'2027-01-31'){out.push(k+'の日付（'+md(d)+'）は受講期間外です。1月31日までの日付をお選びください。');bad=true;}
         de.classList.toggle('invalid',bad);
-        form['time'+i].classList.toggle('invalid',!!d&&!tm);
+        form['time'+i].classList.toggle('invalid',!onlyRange&&!!d&&!tm);
       }
       return out.join('\n');
     }},
@@ -2033,15 +2035,25 @@ fbq('track', 'PageView');
     if(!left.length){box.hidden=true;return;}
     box.querySelector('ul').innerHTML=left.map(function(t){var li=document.createElement('li');li.textContent=t;return li.innerHTML.replace(/\n/g,'<br>');}).map(function(x){return '<li>'+x+'</li>';}).join('');
   }
-  function checkAll(){var bad=[];CHECKS.forEach(function(c){var m=show(c,c.run()||'');if(m)bad.push({box:c.box,msg:m});});return bad;}
+  function checkAll(){var bad=[];dateCheck.rangeMode=false;CHECKS.forEach(function(c){var m=show(c,c.run()||'');if(m)bad.push({box:c.box,msg:m});});return bad;}
   // 打ち終わったら（欄から離れたら）チェック。全角の数字・英字は半角に直す
   [fTel,fMail].forEach(function(el){el.addEventListener('blur',function(){var v=z2h(el.value).trim();if(el===fMail)v=v.replace(/\s+/g,'');if(v!==el.value)el.value=v;});});
   CHECKS.forEach(function(c){
     (c.els||[]).forEach(function(el){if(el) el.addEventListener('blur',function(){if(el.value.trim()||c.box.classList.contains('has-err')) run(c);});});
     // 赤くなっている項目は、直したらすぐ消す
-    c.box.addEventListener('input',function(){if(c.box.classList.contains('has-err')) run(c);});
-    c.box.addEventListener('change',function(){if(c.box.classList.contains('has-err')) run(c);});
+    c.box.addEventListener('input',function(){if(!c.rangeMode&&c.box.classList.contains('has-err')) run(c);});
+    c.box.addEventListener('change',function(){
+      if(c.rangeMode){if(!show(c,c.run(true)||'')) c.rangeMode=false; refresh(); return;}
+      if(c.box.classList.contains('has-err')) run(c);
+    });
   });
+
+  // 日付を選んだらすぐ、選べない日かどうかを知らせる（メールアドレスと同じように）
+  var dateCheck=CHECKS.filter(function(c){return c.box.id==='field-dates';})[0];
+  // （送信前は、時間帯の未選択などは言わない。送信ボタンを押したら全部チェック）
+  [1,2,3].forEach(function(i){form['date'+i].addEventListener('change',function(){
+    if(!dateCheck.box.classList.contains('has-err')) dateCheck.rangeMode=true;
+  });});
 
   // 送信時チェック
   var err=document.getElementById('form-error');
