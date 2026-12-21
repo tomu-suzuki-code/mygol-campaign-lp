@@ -2152,7 +2152,7 @@ if (location.hostname === 'campaign.mygol.golf') {
       .then(function(res){
         if(res.body && res.body.ok){
           try{ if(window.gtag) gtag('event','generate_lead',{campaign_id:'newyear-2027',form_id:'entry-form',value:3000,currency:'JPY'}); }catch(x){}
-          try{ if(window.fbq) fbq('track','Lead',{content_name:'newyear-2027',value:3000,currency:'JPY'},{eventID:eventId}); }catch(x){}
+          try{ if(window.fbq) fbq('track','Lead',{content_name:'newyear-2027'},{eventID:eventId}); }catch(x){}
           showDone();
           return;
         }
