@@ -9,6 +9,7 @@
 
 import { validateEntry } from "./validate.js";
 import { sendMetaLead } from "./meta.js";
+import { sourceText } from "./sources.js";
 import newyear2027 from "./campaigns/newyear-2027.js";
 
 // キャンペーンを増やすときは、ここに足します
@@ -42,7 +43,8 @@ export default {
 
     if (url.pathname === "/") {
       // アドレスのトップだけを開いた人は、開催中のキャンペーンページへ（次のキャンペーンのときに書き換える）
-      return Response.redirect(new URL("/newyear-2027/", url).toString(), 302);
+      // ?utm_source=… などの目印は、移動先にそのまま引き継ぐ
+      return Response.redirect(new URL("/newyear-2027/" + url.search, url).toString(), 302);
     }
 
     if (url.pathname === "/api/health" && env.ENABLE_HEALTH === "1") {
@@ -215,13 +217,14 @@ export function slackMentions(value) {
     .join(" ");
 }
 
-function buildSlackText(campaign, d, env) {
+export function buildSlackText(campaign, d, env) {
   const received = new Date(Date.now() + 9 * 3600 * 1000).toISOString().replace("T", " ").slice(0, 16);
   const label = env.SLACK_LABEL ? `${env.SLACK_LABEL} ` : "";
   const mention = slackMentions(env.SLACK_MENTION);
   const lines = [
     `${mention ? mention + " " : ""}:tada: ${esc(label)}*${esc(campaign.title)}* に新しいお申し込みがありました`,
     `受付日時：${received}（日本時間）`,
+    `*流入元*：${esc(sourceText(d.utm))}`,
     "",
     `*氏名*：${esc(d.name)}`,
     `*電話番号*：${esc(d.tel)}`,

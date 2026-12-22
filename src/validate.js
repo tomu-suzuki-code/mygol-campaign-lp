@@ -20,6 +20,20 @@ function oneLine(v) {
   return str(v).replace(/[\r\n]+/g, " ");
 }
 
+// 流入元の目印（utm_source など）。英数字と - _ . だけ、各50文字まで
+function utmPart(v) {
+  return typeof v === "string" ? v.trim().slice(0, 50).replace(/[^A-Za-z0-9_.\-]/g, "") : "";
+}
+export function cleanUtm(v) {
+  const u = v && typeof v === "object" && !Array.isArray(v) ? v : {};
+  const out = {};
+  for (const k of ["source", "medium", "campaign", "content", "term"]) {
+    const x = utmPart(u[k]);
+    if (x) out[k] = x;
+  }
+  return out;
+}
+
 function arr(v) {
   return Array.isArray(v) ? v.filter((x) => typeof x === "string").map(oneLine) : [];
 }
@@ -160,6 +174,7 @@ export function validateEntry(input, campaign, now = new Date()) {
       detail,
       proChoice,
       pro: proName,
+      utm: cleanUtm(input.utm),
     },
   };
 }

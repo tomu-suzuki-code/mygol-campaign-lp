@@ -1844,6 +1844,18 @@ if (location.hostname === 'campaign.mygol.golf') {
   var STORE_PROS = {"マイゴルフレンジ高輪台店": ["大沼 裕介"], "マイゴルフレンジ ランドル高輪ゲートウェイ店": ["大沼 裕介", "緒方 亮達", "松浦 千優"], "マイゴルフレーン茨木市駅前店": ["西之辻 泰宏"], "マイゴルフレンジ恵比寿": ["小澤 勇之"], "マイゴルフレンジ六本木": ["小澤 勇之"], "マイゴル佐久平店": ["小澤 勇之"], "マイゴルみよし店": ["鷹見 修", "古賀 義邦"], "マイゴル藤が丘店": ["鷹見 修"], "マイゴル熱田店": ["鷹見 修", "荻田 裕次", "古賀 義邦"], "マイゴルららぽーと横浜店": ["井上 トモ", "川瀬 裕之"], "マイゴルフレーン白楽駅前店": ["井上 トモ"], "マイゴル西横浜店": ["井上 トモ", "斉藤 響貴", "川瀬 裕之"], "マイゴル福岡昭代店": ["山本 英樹"], "マイゴルブランチ博多パピヨンガーデン店": ["山本 英樹"], "マイゴル天神南店": ["山本 英樹", "濱田 和也"], "マイゴルフレンジ赤坂1st店": ["まさGOLF"], "マイゴルフレンジ赤坂2nd店": ["まさGOLF"], "マイゴルフレンジ代官山店": ["まさGOLF"], "マイゴルイオンタウン川西店": ["山本 直樹"], "マイゴルブランチ茅ヶ崎店": ["斉藤 響貴"], "マイゴル横浜藤が丘店": ["斉藤 響貴"], "マイゴルフレンジ恵比寿西店": ["緒方 亮達"], "マイゴル川口店": ["緒方 亮達"], "マイゴル刈谷店": ["古賀 義邦", "永田 侑也"], "マイゴルフレーン小手指店": ["西村 和也"], "マイゴル東村山駅前店": ["西村 和也"], "マイゴルフレーンイオンタウン守谷店": ["小林 豊司"], "マイゴルフレーン天王寺店": ["山本 雅彦"], "マイゴルフレンジ白金高輪": ["磯田 晃圭"], "マイゴルフレンジエグゼクティブ渋谷店": ["磯田 晃圭"], "マイゴル平野瓜破店": ["ATKゴルフスクール 安宅"], "マイゴル浅草店": ["山口 琢馬", "松浦 千優"], "マイゴルフレーン三河島駅前店": ["山口 琢馬"], "マイゴルフレーンイオン本牧店": ["川瀬 裕之"], "マイゴル草加（獨協大学前駅）店": ["古俣 佳吾"], "マイゴル厚木林店": ["徳山 歩"], "マイゴル武蔵中原駅前店": ["西本 尚功"], "マイゴル川崎野川店": ["西本 尚功"]};
   var form=document.getElementById('entry-form'); if(!form) return;
 
+  // 流入元の目印（?utm_source=… ）を覚えておき、申込みと一緒に送る（あとからページを開き直しても分かるように30日間）
+  var UTM_KEY='mygol_utm_newyear2027';
+  try{
+    var q=new URLSearchParams(location.search), u={};
+    ['source','medium','campaign','content','term'].forEach(function(k){var v=q.get('utm_'+k); if(v) u[k]=v.slice(0,50);});
+    if(u.source){u.at=Date.now(); localStorage.setItem(UTM_KEY,JSON.stringify(u));}
+  }catch(e){}
+  function savedUtm(){
+    try{var u=JSON.parse(localStorage.getItem(UTM_KEY)||'null'); if(u&&u.at&&Date.now()-u.at<30*864e5){delete u.at; return u;}}catch(e){}
+    return {};
+  }
+
   // 希望日：受講期間（1/3〜1/31）かつ申込日の2日後以降
   function ymd(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
   var t=new Date(); t.setHours(0,0,0,0); t.setDate(t.getDate()+2);
@@ -2143,6 +2155,7 @@ if (location.hostname === 'campaign.mygol.golf') {
       agree:form.agree.checked, privacy:form.privacy.checked,
       website:form.elements['website'].value,
       event_id:eventId,
+      utm:savedUtm(),
       turnstile_token:token
     };
     var btn=form.querySelector('button[type=submit]'), btnHtml=btn.innerHTML;
