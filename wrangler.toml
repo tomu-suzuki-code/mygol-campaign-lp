@@ -38,7 +38,7 @@ SLACK_LABEL = ""
 # 通知でメンションする相手（カンマ区切り）。人のメンバーID（U…）、ユーザーグループID（S…）、here、channel。空ならメンションなし
 SLACK_MENTION = "U05NNAE12N7,U089E5SBLSH"
 WORKER_LABEL = "production"
-META_PIXEL_ID = "1461672081667693"
+META_PIXEL_ID = "1018203316840521"
 META_GRAPH_VERSION = "v27.0"
 
 # 送りすぎ防止：同じ接続元から 1分に3回まで
@@ -63,7 +63,7 @@ SLACK_LABEL = "[テスト]"
 SLACK_MENTION = "U05NNAE12N7,U089E5SBLSH"
 WORKER_LABEL = "test"
 ENABLE_HEALTH = "1"
-META_PIXEL_ID = "1461672081667693"
+META_PIXEL_ID = "1018203316840521"
 META_GRAPH_VERSION = "v27.0"
 # イベントマネージャの「テストイベント」画面に出るコードを入れると、テストの CV がそこに表示されます
 META_TEST_EVENT_CODE = ""
