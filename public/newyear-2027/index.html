@@ -162,6 +162,13 @@
     background:#fff4f2;border:1px solid #f0c9c5;border-radius:6px;padding:8px 10px;
   }
   .pochi .facility strong{color:var(--red);font-size:14px}
+  .assure{list-style:none;margin:16px auto 0;padding:0;display:inline-block;text-align:left;font-size:13px;line-height:1.8}
+  .assure li{padding-left:1.3em;text-indent:-1.3em}
+  .assure li::before{content:"✓";display:inline-block;width:1.3em;text-indent:0;font-weight:700}
+  .hero .assure{color:#fff}
+  .hero .assure li::before{color:var(--gold-light)}
+  .entry-form .assure{display:block;margin:18px 0 0;padding:10px 14px;background:#f7f3ea;border-radius:8px;color:var(--ink)}
+  .entry-form .assure li::before{color:var(--red)}
   .hero .limited-hero{margin-top:18px;font-size:12px;color:var(--gold-light)}
   .hero .limited-hero + .period{margin-top:6px}
   .last .limited{font-weight:700;font-size:16px;margin-bottom:8px;color:var(--gold-light)}
@@ -756,6 +763,7 @@ if (location.hostname === 'campaign.mygol.golf') {
       <p class="price"><span class="pre">一律</span><span class="num">3,000</span><span class="yen">円</span></p>
       <p class="tax">※表示価格はすべて税込です</p>
       <p class="discount"><span class="nb">通常<strong>5,000円〜15,000円</strong>の</span><br><span class="nb">マンツーマンレッスンが</span><span class="nb">この価格に！？</span><br><b>最大12,000円割引！</b><small class="disc-note">※通常15,000円のレッスンプロの場合。割引額はレッスンプロにより異なります。</small></p>
+      <p class="facility">マイゴル会員の方は<strong>3,000円のみ</strong>。<br><span class="nb">会員でない方は、別途施設利用料</span><br><span class="nb">（店舗により1,100〜4,400円）</span><span class="nb">がかかります。</span></p>
     </div>
 
     <p class="limited-hero"><span class="nb">お申し込み枠には限りがあります。</span><span class="nb">お早めにお申し込みください。</span></p>
@@ -766,6 +774,11 @@ if (location.hostname === 'campaign.mygol.golf') {
     </dl>
 
     <a class="btn" href="#entry">お年玉価格で申し込む<span class="arrow">›</span></a>
+    <ul class="assure">
+      <li>申込み時点でのお支払いはありません</li>
+      <li>お支払いは、プロとの日程が確定してから</li>
+      <li>日程が合わなければ料金はかかりません</li>
+    </ul>
   </header>
 
   <!-- 2. キャンペーンの要点 -->
@@ -1697,6 +1710,11 @@ if (location.hostname === 'campaign.mygol.golf') {
       <div class="ts-wrap"><div class="cf-turnstile" data-sitekey="0x4AAAAAAG4gogE1O2BnaAWU" data-language="ja"></div></div>
 
       <p class="form-error" id="form-error" role="alert" hidden></p>
+      <ul class="assure">
+        <li>申込み時点でのお支払いはありません</li>
+        <li>お支払いは、プロとの日程が確定してから</li>
+        <li>日程が合わなければ料金はかかりません</li>
+      </ul>
       <button type="submit" class="btn">この内容で申し込む<span class="arrow">›</span></button>
       <p class="after-note">レッスンプロとの日程調整ののち、ご予約確定のご連絡をいたしますので、<b>フォームの送信後、公式LINEでフルネームをお送りください。</b><br>※フルネームのご連絡がない場合は、自動キャンセルとなる場合がございます（LINEをご利用でない方は、<a href="#faq">よくある質問</a>をご覧ください）。</p>
     </form>
@@ -2052,6 +2070,22 @@ if (location.hostname === 'campaign.mygol.golf') {
     if(!dateCheck.box.classList.contains('has-err')) dateCheck.rangeMode=true;
   });});
 
+  // GA に「どこまで進んだか」を記録する（本番だけ。テスト環境では gtag が無いので何もしない）
+  function ga(name,params){ try{ if(window.gtag) gtag('event',name,params||{}); }catch(x){} }
+  var sent={};
+  function gaOnce(name,params){ if(sent[name]) return; sent[name]=true; ga(name,params); }
+  // 店舗一覧の地域・店舗を開いた
+  var storesSec=document.getElementById('pros');
+  if(storesSec) storesSec.addEventListener('toggle',function(e){ if(e.target.open) gaOnce('open_store_list'); },true);
+  // フォームが画面に入った
+  if('IntersectionObserver' in window){
+    var fo=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ gaOnce('form_view'); fo.disconnect(); } }); });
+    fo.observe(form);
+  }
+  // フォームに入力し始めた
+  form.addEventListener('focusin',function(e){ if(e.target.name && e.target.name!=='website') gaOnce('form_start'); });
+  form.addEventListener('change',function(){ gaOnce('form_start'); });
+
   // 送信時チェック
   var err=document.getElementById('form-error');
   form.addEventListener('submit',function(e){
@@ -2060,6 +2094,7 @@ if (location.hostname === 'campaign.mygol.golf') {
       e.preventDefault();
       err.innerHTML='<b><span class="nb">入力内容に不備があるため、</span><span class="nb">送信されませんでした。</span></b>赤く表示した項目をご確認ください。<ul>'+bad.map(function(b){return '<li>'+b.msg.replace(/\n/g,'<br>')+'</li>';}).join('')+'</ul>';
       err.hidden=false;
+      ga('form_error',{error_fields:bad.map(function(b){return b.box.id||((b.box.querySelector('input,select,textarea')||{}).name)||'';}).join(',').slice(0,100)});
       bad[0].box.scrollIntoView({block:'center',behavior:'smooth'});
       return;
     }
@@ -2102,6 +2137,7 @@ if (location.hostname === 'campaign.mygol.golf') {
         }
         var m=(res.body && res.body.errors && res.body.errors.length)?res.body.errors.join('<br>'):'';
         if(res.status===429) m='短時間に送信が続いたため、受付を一時的に止めています。1分ほど待ってから、もう一度お試しください。';
+        ga('form_error',{error_fields:'server_'+res.status});
         showErr('<b><span class="nb">送信できませんでした。</span></b>'+(m||'時間をおいて、もう一度お試しください。解決しない場合は公式LINEからご連絡ください。'));
       })
       .catch(function(){
