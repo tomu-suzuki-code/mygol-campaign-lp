@@ -6,6 +6,7 @@ export const SOURCE_LABELS = {
   meta: "Meta広告",
   mygol_app: "マイゴルアプリ内配信",
   flyer: "チラシ",
+  pro: "レッスンプロからのご案内",
 };
 
 export function sourceText(utm) {
