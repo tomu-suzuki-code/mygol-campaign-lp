@@ -83,8 +83,8 @@ test("会員かどうかは必須", () => {
 test("会員ではない方は会員専用の店舗を選べない", () => {
   const non = "会員ではない（アプリだけ登録、はじめて）";
   assert.equal(c.options.memberOnlyStores.length, 6);
-  assert.equal(validateEntry({ ...base(), member: non, stores: ["マイゴルフレンジ六本木"], pro_choice: "マイゴルにお任せしたい" }, c, now).ok, false);
-  assert.equal(validateEntry({ ...base(), stores: ["マイゴルフレンジ六本木"], pro_choice: "マイゴルにお任せしたい" }, c, now).ok, true);
+  assert.equal(validateEntry({ ...base(), member: non, stores: ["マイゴルフレンジ表参道店"], pro_choice: "マイゴルにお任せしたい" }, c, now).ok, false);
+  assert.equal(validateEntry({ ...base(), stores: ["マイゴルフレンジ表参道店"], pro_choice: "マイゴルにお任せしたい" }, c, now).ok, true);
 });
 
 import { slackMentions } from "../src/index.js";
