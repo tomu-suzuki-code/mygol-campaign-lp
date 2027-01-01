@@ -6,7 +6,7 @@ import c from "../src/campaigns/newyear-2027.js";
 const now = new Date("2026-12-20T03:00:00Z");
 const base = () => ({
   name: "山田 太郎", tel: "090-1234-5678",
-  areas: ["東京都"], date1: "2027-01-10", time1: "9:00〜11:00",
+  areas: ["東京都"], stores: ["マイゴル浅草店"], date1: "2027-01-10", time1: "9:00〜11:00",
   date2: "", time2: "", date3: "", time3: "",
   worries: ["スイングフォームを改善したい"], worry_other: "", detail: "",
   pro_choice: "自分でレッスンプロを選びたい", pro: "山口 琢馬", agree: true, privacy: true,
@@ -29,12 +29,14 @@ test("プライバシー同意がないと止まる", () => {
 test("リストにないエリア・時間帯は止まる", () => {
   assert.equal(validateEntry({ ...base(), areas: ["北海道"] }, c, now).ok, false);
   assert.equal(validateEntry({ ...base(), areas: [] }, c, now).ok, false);
+  assert.equal(validateEntry({ ...base(), stores: [] }, c, now).ok, false);
+  assert.equal(validateEntry({ ...base(), stores: ["マイゴル天神南店"] }, c, now).ok, false);
   assert.equal(validateEntry({ ...base(), time1: "23:00〜24:00" }, c, now).ok, false);
   assert.equal(validateEntry({ ...base(), time1: "8:00〜10:00" }, c, now).ok, false);
 });
 test("選んだエリアの担当ではないプロは止まる", () => {
   assert.equal(validateEntry({ ...base(), pro: "山本 英樹" }, c, now).ok, false);
-  assert.equal(validateEntry({ ...base(), areas: ["福岡県"], pro: "山本 英樹" }, c, now).ok, true);
+  assert.equal(validateEntry({ ...base(), areas: ["福岡県"], stores: ["マイゴル天神南店"], pro: "山本 英樹" }, c, now).ok, true);
 });
 test("お悩みは3つまで・その他は記入必須", () => {
   const w = c.options.worries;
@@ -75,11 +77,11 @@ test("Meta 用の電話番号・メールの整え方", () => {
   assert.equal(isValidEventId("<script>"), false);
 });
 
-test("教わりたいこと・メール・会員は任意、店舗ではなくエリアで受け付ける", () => {
+test("教わりたいこと・メール・会員は任意、エリアと店舗の両方を受け付ける", () => {
   const r = validateEntry({ ...base(), worries: [], pro_choice: "マイゴルにお任せしたい" }, c, now);
   assert.equal(r.ok, true, JSON.stringify(r.errors));
   assert.deepEqual(r.data.areas, ["東京都"]);
-  assert.deepEqual(r.data.stores, []);
+  assert.deepEqual(r.data.stores, ["マイゴル浅草店"]);
   assert.equal(r.data.email, "");
   assert.equal(c.options.areas.length, 8);
 });

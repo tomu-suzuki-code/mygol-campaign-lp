@@ -230,7 +230,7 @@ export function buildSlackText(campaign, d, env) {
     `*電話番号*：${esc(d.tel)}`,
     ...(d.email ? [`*メール*：${esc(d.email)}`] : []),
     ...(d.member ? [`*会員*：${esc(d.member)}`] : []),
-    ...(d.areas && d.areas.length ? [`*希望エリア*：${d.areas.map(esc).join("、")}（店舗は日程調整のときにご案内）`] : []),
+    ...(d.areas && d.areas.length ? [`*希望エリア*：${d.areas.map(esc).join("、")}`] : []),
     ...(d.stores.length ? [`*希望店舗*：${d.stores.map(esc).join("、")}`] : []),
     `*希望日時*：`,
     ...d.slots.map((s) => `　第${s.rank}希望　${weekday(s.date)} ${esc(s.time)}`),

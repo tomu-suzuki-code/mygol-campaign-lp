@@ -102,7 +102,12 @@ export function validateEntry(input, campaign, now = new Date()) {
   if (useAreas) {
     if (areas.length === 0) errors.push("希望エリアを1つ以上お選びください。");
     else if (areas.some((a) => !o.areas.includes(a))) errors.push("希望エリアの選択に誤りがあります。");
-    else proStores = areas.flatMap((a) => o.areaStores[a] || []);
+    else {
+      // 店舗は、選んだエリアの中から1つ以上
+      const inAreas = new Set(areas.flatMap((a) => o.areaStores[a] || []));
+      if (stores.length === 0) errors.push("希望店舗を1つ以上お選びください。");
+      else if (stores.some((s) => !inAreas.has(s))) errors.push("希望店舗の選択に誤りがあります（選んだエリアの店舗をお選びください）。");
+    }
   }
   // 店舗（店舗方式のとき）
   else if (stores.length === 0) errors.push("希望店舗を1つ以上お選びください。");
@@ -176,7 +181,7 @@ export function validateEntry(input, campaign, now = new Date()) {
       tel,
       email,
       member: members.includes(member) ? member : "",
-      stores: useAreas ? [] : stores,
+      stores,
       areas: useAreas ? areas : [],
       slots,
       worries,

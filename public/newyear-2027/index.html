@@ -397,6 +397,10 @@
   .st-fee.ng{color:var(--red-dark)}
   .st-note{font-size:12px;line-height:1.6;color:var(--red-dark);background:#fff6f5;border:1px solid #f0c9c5;border-radius:6px;padding:8px 10px;margin-top:8px}
   .st-note[hidden]{display:none}
+  .st-empty{font-size:13px;color:var(--muted);background:#f7f3ea;border-radius:6px;padding:10px 12px}
+  .st-empty[hidden],.area-stores[hidden],.st-selected[hidden]{display:none}
+  .area-stores{display:grid;gap:6px}
+  .area-stores .st-pref{margin-top:4px}
   .st-list.nonmember .st-fee:not(.ng){color:var(--red);font-weight:700}
   /* 次の項目へ */
   .entry-form .field,.entry-form .dt-row,.entry-form .agree{scroll-margin-top:16px}
@@ -855,7 +859,7 @@ if (location.hostname === 'campaign.mygol.golf') {
     <ol class="flow">
       <li>
         <h3>お申し込み・LINE登録</h3>
-        <p>ページ下部のお申し込みフォームから、ご希望のエリアと日時を選んでお申し込みください（店舗は日程調整のときにご案内します）。日時は<b>お申し込み日の2日後以降</b>からお選びいただけます。お支払いは、LINEで日程確定のご連絡をする際にご案内いたします（LINEをご利用でない方には、SMSでご案内します）。</p>
+        <p>ページ下部のお申し込みフォームから、ご希望の店舗と日時を選んでお申し込みください。日時は<b>お申し込み日の2日後以降</b>からお選びいただけます。お支払いは、LINEで日程確定のご連絡をする際にご案内いたします（LINEをご利用でない方には、SMSでご案内します）。</p>
         <p>レッスンプロとの日程調整ののち、ご予約確定のご連絡をいたしますので、<b>フォームの送信後、公式LINEでフルネームをお送りください。</b><br><span class="flow-note">※フルネームのご連絡がない場合は、自動キャンセルとなる場合がございます（LINEをご利用でない方は、<a href="#faq">よくある質問</a>をご覧ください）。</span></p>
       </li>
       <li>
@@ -1625,9 +1629,9 @@ if (location.hostname === 'campaign.mygol.golf') {
         <label for="f-tel">電話番号<span class="req">必須</span></label>
         <input id="f-tel" type="tel" name="tel" autocomplete="tel" enterkeyhint="next" inputmode="tel" placeholder="例：090-1234-5678" required>
       </div>
-      <div class="field" id="field-stores">
+      <div class="field" id="field-areas">
         <p class="label">希望エリア（複数選択可）<span class="req">必須</span></p>
-        <p class="help">ご希望のエリアにチェックを入れてください。<b>店舗は、日程調整のときにご案内します。</b></p>
+        <p class="help">ご希望のエリアにチェックを入れると、下にそのエリアの店舗が表示されます。</p>
         <div class="chk-list" id="area-list">
             <label class="chk"><input type="checkbox" name="area" value="東京都"><span>東京都<small class="st-fee">対象店舗 14店舗</small></span></label>
             <label class="chk"><input type="checkbox" name="area" value="神奈川県"><span>神奈川県<small class="st-fee">対象店舗 9店舗</small></span></label>
@@ -1638,7 +1642,74 @@ if (location.hostname === 'campaign.mygol.golf') {
             <label class="chk"><input type="checkbox" name="area" value="愛知県"><span>愛知県<small class="st-fee">対象店舗 3店舗</small></span></label>
             <label class="chk"><input type="checkbox" name="area" value="福岡県"><span>福岡県<small class="st-fee">対象店舗 3店舗</small></span></label>
         </div>
-        <button type="button" class="next-btn" id="next-stores" data-next="field-dates" hidden>エリアを決めて次へ ›</button>
+      </div>
+      <div class="field" id="field-stores">
+        <p class="label">希望店舗（複数選択可）<span class="req">必須</span></p>
+        <p class="help">施設利用料は税込です。「会員の方のみ」の店舗は、マイゴルの月額プランにご登録の方のみご利用いただけます。</p>
+        <p class="st-empty" id="store-empty">先に、上の希望エリアを選んでください。</p>
+        <div class="chk-list" id="store-list">
+          <div class="area-stores" data-area="東京都" hidden>
+            <p class="st-pref">東京都</p>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴルフレンジ高輪台店"><span>マイゴルフレンジ高輪台店<small class="st-fee">非会員の施設利用料 3,300円</small></span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴルフレンジ ランドル高輪ゲートウェイ店"><span>マイゴルフレンジ ランドル高輪ゲートウェイ店<small class="st-fee">非会員の施設利用料 1,100円</small></span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴルフレンジ恵比寿西店"><span>マイゴルフレンジ恵比寿西店<small class="st-fee">非会員の施設利用料 3,300円</small></span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴルフレンジ表参道店" data-member-only><span>マイゴルフレンジ表参道店<small class="st-fee ng">会員の方のみ</small></span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴルフレンジ六本木" data-member-only><span>マイゴルフレンジ六本木<small class="st-fee ng">会員の方のみ</small></span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴルフレンジ赤坂1st店"><span>マイゴルフレンジ赤坂1st店<small class="st-fee">非会員の施設利用料 3,300円</small></span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴルフレンジ赤坂2nd店" data-member-only><span>マイゴルフレンジ赤坂2nd店<small class="st-fee ng">会員の方のみ</small></span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴルフレンジ代官山店"><span>マイゴルフレンジ代官山店<small class="st-fee">非会員の施設利用料 3,300円</small></span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴルフレンジ白金高輪"><span>マイゴルフレンジ白金高輪<small class="st-fee">非会員の施設利用料 3,300円</small></span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴルフレンジエグゼクティブ渋谷店"><span>マイゴルフレンジエグゼクティブ渋谷店<small class="st-fee">非会員の施設利用料 4,400円</small></span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴル浅草店"><span>マイゴル浅草店<small class="st-fee">非会員の施設利用料 2,200円</small></span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴルフレーン三河島駅前店"><span>マイゴルフレーン三河島駅前店<small class="st-fee">非会員の施設利用料 2,200円</small></span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴル東村山駅前店"><span>マイゴル東村山駅前店<small class="st-fee">非会員の施設利用料 2,200円</small></span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴル荻窪タウンセブンビル店"><span>マイゴル荻窪タウンセブンビル店<small class="st-fee">非会員の施設利用料 2,200円</small></span></label>
+          </div>
+          <div class="area-stores" data-area="神奈川県" hidden>
+            <p class="st-pref">神奈川県</p>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴルららぽーと横浜店"><span>マイゴルららぽーと横浜店<small class="st-fee">非会員の施設利用料 1,100円</small></span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴル西横浜店" data-member-only><span>マイゴル西横浜店<small class="st-fee ng">会員の方のみ</small></span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴル横浜藤が丘店"><span>マイゴル横浜藤が丘店<small class="st-fee">非会員の施設利用料 4,400円</small></span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴルフレーン白楽駅前店" data-member-only><span>マイゴルフレーン白楽駅前店<small class="st-fee ng">会員の方のみ</small></span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴルフレーンイオン本牧店" data-member-only><span>マイゴルフレーンイオン本牧店<small class="st-fee ng">会員の方のみ</small></span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴル武蔵中原駅前店" data-member-only><span>マイゴル武蔵中原駅前店<small class="st-fee ng">会員の方のみ</small></span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴル川崎野川店"><span>マイゴル川崎野川店<small class="st-fee">非会員の施設利用料 3,300円</small></span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴルブランチ茅ヶ崎店"><span>マイゴルブランチ茅ヶ崎店<small class="st-fee">非会員の施設利用料 2,200円</small></span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴル厚木林店"><span>マイゴル厚木林店<small class="st-fee">非会員の施設利用料 2,200円</small></span></label>
+          </div>
+          <div class="area-stores" data-area="埼玉県" hidden>
+            <p class="st-pref">埼玉県</p>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴル草加（獨協大学前駅）店"><span>マイゴル草加（獨協大学前駅）店<small class="st-fee">非会員の施設利用料 2,200円</small></span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴルフレーン小手指店"><span>マイゴルフレーン小手指店<small class="st-fee">非会員の施設利用料 3,300円</small></span></label>
+          </div>
+          <div class="area-stores" data-area="茨城県" hidden>
+            <p class="st-pref">茨城県</p>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴルフレーンイオンタウン守谷店"><span>マイゴルフレーンイオンタウン守谷店<small class="st-fee">非会員の施設利用料 3,300円</small></span></label>
+          </div>
+          <div class="area-stores" data-area="長野県" hidden>
+            <p class="st-pref">長野県</p>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴル佐久平店"><span>マイゴル佐久平店<small class="st-fee">非会員の施設利用料 2,200円</small></span></label>
+          </div>
+          <div class="area-stores" data-area="大阪府" hidden>
+            <p class="st-pref">大阪府</p>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴルフレーン茨木市駅前店"><span>マイゴルフレーン茨木市駅前店<small class="st-fee">非会員の施設利用料 2,200円</small></span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴルフレーン天王寺店"><span>マイゴルフレーン天王寺店<small class="st-fee">非会員の施設利用料 2,200円</small></span></label>
+          </div>
+          <div class="area-stores" data-area="愛知県" hidden>
+            <p class="st-pref">愛知県</p>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴル藤が丘店"><span>マイゴル藤が丘店<small class="st-fee">非会員の施設利用料 2,200円</small></span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴル熱田店"><span>マイゴル熱田店<small class="st-fee">非会員の施設利用料 2,200円</small></span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴル刈谷店"><span>マイゴル刈谷店<small class="st-fee">非会員の施設利用料 2,200円</small></span></label>
+          </div>
+          <div class="area-stores" data-area="福岡県" hidden>
+            <p class="st-pref">福岡県</p>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴル福岡昭代店"><span>マイゴル福岡昭代店<small class="st-fee">非会員の施設利用料 2,200円</small></span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴル天神南店"><span>マイゴル天神南店<small class="st-fee">非会員の施設利用料 2,200円</small></span></label>
+            <label class="chk"><input type="checkbox" name="store" value="マイゴルブランチ博多パピヨンガーデン店"><span>マイゴルブランチ博多パピヨンガーデン店<small class="st-fee">非会員の施設利用料 2,200円</small></span></label>
+          </div>
+        </div>
+        <p class="st-selected" id="store-selected" hidden>選択中の店舗：なし</p>
+        <button type="button" class="next-btn" id="next-stores" data-next="field-dates" hidden>店舗を決めて次へ ›</button>
       </div>
       <div class="field" id="field-dates">
         <p class="label">希望日時（3つまで）</p>
@@ -1854,20 +1925,33 @@ if (location.hostname === 'campaign.mygol.golf') {
   }
   boxes.forEach(function(b){b.addEventListener('change',upd);});
 
-  // 希望エリア（複数選択）とプロ選択：選んだエリアの店舗を担当するプロを出す
-  var proWrap=document.getElementById('pro-select'), pro=document.getElementById('f-pro');
-  var storeBoxes=form.querySelectorAll('input[name=area]');
+  // 希望エリア → そのエリアの店舗を表示 → 店舗（複数選択）とプロ選択
+  var proWrap=document.getElementById('pro-select'), pro=document.getElementById('f-pro'), selTxt=document.getElementById('store-selected');
+  var areaBoxes=form.querySelectorAll('input[name=area]'), storeBoxes=form.querySelectorAll('input[name=store]');
+  var storeEmpty=document.getElementById('store-empty');
   function selectedAreas(){return Array.prototype.map.call(form.querySelectorAll('input[name=area]:checked'),function(b){return b.value;});}
-  function selectedStores(){var out=[];selectedAreas().forEach(function(a){(AREA_STORES[a]||[]).forEach(function(x){out.push(x);});});return out;}
+  function selectedStores(){return Array.prototype.map.call(form.querySelectorAll('input[name=store]:checked'),function(b){return b.value;});}
+  function showAreaStores(){
+    var ar=selectedAreas();
+    form.querySelectorAll('.area-stores').forEach(function(g){
+      var on=ar.indexOf(g.getAttribute('data-area'))>=0;
+      g.hidden=!on;
+      if(!on) g.querySelectorAll('input[name=store]:checked').forEach(function(b){b.checked=false;});
+    });
+    storeEmpty.hidden=ar.length>0;
+    fillPros(); updNextStores();
+  }
   function fillPros(){
     var st=selectedStores(), map={}, order=[];
     st.forEach(function(x){(STORE_PROS[x]||[]).forEach(function(n){if(!map[n]){map[n]=[];order.push(n);} map[n].push(x);});});
     var cur=pro.value; pro.innerHTML='';
     var o=document.createElement('option'); o.value='';
-    o.textContent=st.length?'レッスンプロを選択してください':'先に希望エリアを選択してください'; pro.appendChild(o);
+    o.textContent=st.length?'レッスンプロを選択してください':'先に希望店舗を選択してください'; pro.appendChild(o);
     order.forEach(function(n){var x=document.createElement('option'); x.value=n; x.textContent=n+'（'+map[n].join('・')+'）'; pro.appendChild(x);});
     if(map[cur]) pro.value=cur;
+    selTxt.hidden=!st.length; selTxt.textContent='選択中の店舗：'+(st.length?st.join('、'):'なし');
   }
+  areaBoxes.forEach(function(b){b.addEventListener('change',function(){ showAreaStores(); if(b.checked) goTo('field-stores'); });});
   storeBoxes.forEach(function(b){b.addEventListener('change',fillPros);});
   function toggleP(){
     var c=form.querySelector('input[name=pro_choice]:checked');
@@ -1893,10 +1977,10 @@ if (location.hostname === 'campaign.mygol.golf') {
       if(e.key!=='Enter'||e.isComposing) return;
       e.preventDefault();
       if(i<textOrder.length-1) document.getElementById(textOrder[i+1]).focus();
-      else { this.blur(); goTo('field-stores'); }
+      else { this.blur(); goTo('field-areas'); }
     });
   });
-  // エリア：選んだら「次へ」ボタンを出す（複数選べるので自動では動かさない）
+  // 店舗：選んだら「次へ」ボタンを出す（複数選べるので自動では動かさない）
   var nextStores=document.getElementById('next-stores');
   function updNextStores(){nextStores.hidden=!selectedStores().length;}
   storeBoxes.forEach(function(b){b.addEventListener('change',updNextStores);});
@@ -1936,7 +2020,7 @@ if (location.hostname === 'campaign.mygol.golf') {
   function showDone(){submittedOk=true; markSent(); done.hidden=false; document.body.style.overflow='hidden';}
   try{ if(localStorage.getItem(KEY)==='1'){ form.hidden=true; formDone.hidden=false; } }catch(e){}
   document.getElementById('form-again').addEventListener('click',function(e){
-    e.preventDefault(); form.reset(); form.querySelectorAll('.js-date').forEach(function(x){x.value='';}); form.querySelectorAll('.date-btn').forEach(function(b){b.textContent='日付';b.classList.remove('has-val','invalid');}); upd(); fillPros(); toggleP(); form.querySelectorAll('.next-btn').forEach(function(b){b.hidden=true;}); try{ if(window.turnstile) turnstile.reset(); }catch(x){}
+    e.preventDefault(); form.reset(); form.querySelectorAll('.js-date').forEach(function(x){x.value='';}); form.querySelectorAll('.date-btn').forEach(function(b){b.textContent='日付';b.classList.remove('has-val','invalid');}); upd(); fillPros(); toggleP(); form.querySelectorAll('.next-btn').forEach(function(b){b.hidden=true;}); showAreaStores(); try{ if(window.turnstile) turnstile.reset(); }catch(x){}
     form.hidden=false; formDone.hidden=true;
     try{localStorage.removeItem(KEY);}catch(e){}
     form.scrollIntoView({behavior:'smooth'});
@@ -1962,8 +2046,11 @@ if (location.hostname === 'campaign.mygol.golf') {
       if(n<10) return '電話番号の桁数が足りません（いま'+n+'桁）。市外局番から、10〜11桁でご入力ください。';
       if(n>15||v.length>20) return '電話番号の桁数が多すぎます（いま'+n+'桁）。';
     }},
-    {box:document.getElementById('field-stores'), run:function(){
+    {box:document.getElementById('field-areas'), run:function(){
       if(!selectedAreas().length) return '希望エリアを1つ以上お選びください。';
+    }},
+    {box:document.getElementById('field-stores'), run:function(){
+      if(!selectedStores().length) return selectedAreas().length?'希望店舗を1つ以上お選びください。':'先に希望エリアを選び、表示された店舗から1つ以上お選びください。';
     }},
     {box:document.getElementById('field-dates'), run:function(onlyRange){
       // onlyRange：日付を選んだ直後は「選べない日」だけを知らせる（時間帯の未選択は送信時に）
@@ -1994,7 +2081,7 @@ if (location.hostname === 'campaign.mygol.golf') {
     {box:document.getElementById('field-pro'), els:[pro], run:function(){
       var c=checked('pro_choice');
       if(!c) return 'レッスンプロの選択方法をお選びください。';
-      if(c.value==='自分でレッスンプロを選びたい'&&!pro.value) return selectedAreas().length?'レッスンプロをお選びください。':'先に希望エリアを選ぶと、そのエリアのレッスンプロを選べます。';
+      if(c.value==='自分でレッスンプロを選びたい'&&!pro.value) return selectedStores().length?'レッスンプロをお選びください。':'先に希望店舗を選ぶと、その店舗のレッスンプロを選べます。';
     }},
     {box:form.agree.closest('.agree'), run:function(){
       if(!form.agree.checked) return '注意事項をご確認のうえ、チェックを入れてください。';
@@ -2098,7 +2185,7 @@ if (location.hostname === 'campaign.mygol.golf') {
     var eventId=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():('l'+Date.now().toString(36)+Math.random().toString(36).slice(2,12));
     var data={
       name:form.elements['name'].value, tel:form.elements['tel'].value,
-      areas:all('area'),
+      areas:all('area'), stores:all('store'),
       date1:form.date1.value, time1:form.time1.value,
       date2:form.date2.value, time2:form.time2.value,
       date3:form.date3.value, time3:form.time3.value,
