@@ -2020,7 +2020,7 @@ if (location.hostname === 'campaign.mygol.golf') {
     form.hidden=true; formDone.hidden=false;
     try{localStorage.setItem(KEY,'1');}catch(e){}
   }
-  function showDone(){markSent(); done.hidden=false; document.body.style.overflow='hidden';}
+  function showDone(){submittedOk=true; markSent(); done.hidden=false; document.body.style.overflow='hidden';}
   try{ if(localStorage.getItem(KEY)==='1'){ form.hidden=true; formDone.hidden=false; } }catch(e){}
   document.getElementById('form-again').addEventListener('click',function(e){
     e.preventDefault(); form.reset(); form.querySelectorAll('.js-date').forEach(function(x){x.value='';}); form.querySelectorAll('.date-btn').forEach(function(b){b.textContent='日付';b.classList.remove('has-val','invalid');}); upd(); fillPros(); toggleP(); form.querySelectorAll('.next-btn').forEach(function(b){b.hidden=true;}); applyMember(); try{ if(window.turnstile) turnstile.reset(); }catch(x){}
@@ -2156,9 +2156,29 @@ if (location.hostname === 'campaign.mygol.golf') {
   form.addEventListener('focusin',function(e){ if(e.target.name && e.target.name!=='website') gaOnce('form_start'); });
   form.addEventListener('change',function(){ gaOnce('form_start'); });
 
+  // 入力の途中でページを離れたら、最後に触っていた項目を「quit_項目名」として記録する
+  // （GA のイベント一覧にそのまま名前が出るので、設定なしで見られる）
+  var lastField='', leftSent=false, submittedOk=false;
+  function fieldKey(el){
+    var box=el&&el.closest&&el.closest('.field,.agree'); if(!box) return '';
+    if(box.id) return box.id.replace(/^field-/,'');
+    var inp=box.querySelector('input,select,textarea'); return inp&&inp.name||'';
+  }
+  function touch(e){ var k=fieldKey(e.target); if(k && k!=='website') lastField=k; }
+  form.addEventListener('focusin',touch);
+  form.addEventListener('change',touch);
+  form.addEventListener('click',touch);
+  function onLeave(){
+    if(leftSent||submittedOk||!sent.form_start||!lastField) return;
+    leftSent=true; ga('quit_'+lastField,{transport_type:'beacon'});
+  }
+  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='hidden') onLeave(); });
+  window.addEventListener('pagehide',onLeave);
+
   // 送信時チェック
   var err=document.getElementById('form-error');
   form.addEventListener('submit',function(e){
+    ga('form_submit');
     var bad=checkAll();
     if(bad.length){
       e.preventDefault();
@@ -2172,7 +2192,7 @@ if (location.hostname === 'campaign.mygol.golf') {
     err.hidden=true;
     var tokenEl=form.querySelector('[name="cf-turnstile-response"]');
     var token=tokenEl?tokenEl.value:'';
-    if(!token){showErr('<b>送信前の確認が完了していません。</b>「確認」の表示が終わるまで少しお待ちいただき、もう一度お試しください。'); return;}
+    if(!token){ga('form_error_turnstile'); showErr('<b>送信前の確認が完了していません。</b>「確認」の表示が終わるまで少しお待ちいただき、もう一度お試しください。'); return;}
     function all(n){return Array.prototype.map.call(form.querySelectorAll('input[name='+n+']:checked'),function(b){return b.value;});}
     var pc=form.querySelector('input[name=pro_choice]:checked');
     var mb=form.querySelector('input[name=member]:checked');
@@ -2211,6 +2231,7 @@ if (location.hostname === 'campaign.mygol.golf') {
         showErr('<b><span class="nb">送信できませんでした。</span></b>'+(m||'時間をおいて、もう一度お試しください。解決しない場合は公式LINEからご連絡ください。'));
       })
       .catch(function(){
+        ga('form_error_network');
         showErr('<b><span class="nb">送信できませんでした。</span></b>通信状態をご確認のうえ、もう一度お試しください。');
       })
       .then(function(){
