@@ -68,6 +68,7 @@ export function validateEntry(input, campaign, now = new Date()) {
   const email = oneLine(input.email);
   const member = oneLine(input.member);
   const stores = [...new Set(arr(input.stores))];
+  const areas = [...new Set(arr(input.areas))];
   const worries = [...new Set(arr(input.worries))];
   const worryOther = oneLine(input.worry_other);
   const detail = str(input.detail);
@@ -83,8 +84,8 @@ export function validateEntry(input, campaign, now = new Date()) {
   else if (tel.length > LIMITS.tel || !/^[0-9０-９+()\-‐－ー\s]+$/.test(tel) || telDigits.length < 10 || telDigits.length > 15)
     errors.push("電話番号の形式が正しくありません。");
 
-  if (!email) errors.push("メールアドレスをご入力ください。");
-  else if (email.length > LIMITS.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+  // メールアドレスは任意（入力されたときだけ形式を確かめる）
+  if (email && (email.length > LIMITS.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)))
     errors.push("メールアドレスの形式が正しくありません。");
 
   // 会員かどうか（選択肢の1つ目が会員、2つ目が会員ではない）
@@ -95,8 +96,16 @@ export function validateEntry(input, campaign, now = new Date()) {
   }
   const isNonMember = members.length > 1 && member === members[1];
 
-  // 店舗
-  if (stores.length === 0) errors.push("希望店舗を1つ以上お選びください。");
+  // 希望エリア（エリア方式のとき）。プロの確認には、そのエリアの店舗を使う
+  const useAreas = Array.isArray(o.areas) && o.areas.length > 0;
+  let proStores = stores;
+  if (useAreas) {
+    if (areas.length === 0) errors.push("希望エリアを1つ以上お選びください。");
+    else if (areas.some((a) => !o.areas.includes(a))) errors.push("希望エリアの選択に誤りがあります。");
+    else proStores = areas.flatMap((a) => o.areaStores[a] || []);
+  }
+  // 店舗（店舗方式のとき）
+  else if (stores.length === 0) errors.push("希望店舗を1つ以上お選びください。");
   else if (stores.some((s) => !o.stores.includes(s))) errors.push("希望店舗の選択に誤りがあります。");
   else if (isNonMember) {
     const ng = stores.filter((s) => (o.memberOnlyStores || []).includes(s));
@@ -131,9 +140,8 @@ export function validateEntry(input, campaign, now = new Date()) {
     slots.push({ rank: i, date: d, time: t });
   }
 
-  // 教わりたいこと
-  if (worries.length === 0) errors.push("教わりたいことを1つ以上お選びください。");
-  else if (worries.length > 3) errors.push("教わりたいことは3つまでお選びください。");
+  // 教わりたいこと（任意・3つまで）
+  if (worries.length > 3) errors.push("教わりたいことは3つまでお選びください。");
   else if (worries.some((w) => !o.worries.includes(w))) errors.push("教わりたいことの選択に誤りがあります。");
   if (worries.includes("その他")) {
     if (!worryOther) errors.push("「その他」の内容をご記入ください。");
@@ -148,9 +156,10 @@ export function validateEntry(input, campaign, now = new Date()) {
   let proName = "";
   if (proChoice === o.proChoices[0]) {
     // 「自分でレッスンプロを選びたい」→ 選んだ店舗にいるプロであること
-    const allowed = new Set(stores.flatMap((s) => o.storePros[s] || []));
+    const allowed = new Set(proStores.flatMap((s) => o.storePros[s] || []));
     if (!pro) errors.push("レッスンプロをお選びください。");
-    else if (pro.length > LIMITS.pro || !allowed.has(pro)) errors.push("選択されたレッスンプロは、希望店舗の担当ではありません。");
+    else if (pro.length > LIMITS.pro || !allowed.has(pro))
+      errors.push(useAreas ? "選択されたレッスンプロは、希望エリアの担当ではありません。" : "選択されたレッスンプロは、希望店舗の担当ではありません。");
     else proName = pro;
   }
 
@@ -167,7 +176,8 @@ export function validateEntry(input, campaign, now = new Date()) {
       tel,
       email,
       member: members.includes(member) ? member : "",
-      stores,
+      stores: useAreas ? [] : stores,
+      areas: useAreas ? areas : [],
       slots,
       worries,
       worryOther: worries.includes("その他") ? worryOther : "",

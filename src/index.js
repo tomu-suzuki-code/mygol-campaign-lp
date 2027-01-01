@@ -228,12 +228,13 @@ export function buildSlackText(campaign, d, env) {
     "",
     `*氏名*：${esc(d.name)}`,
     `*電話番号*：${esc(d.tel)}`,
-    `*メール*：${esc(d.email)}`,
+    ...(d.email ? [`*メール*：${esc(d.email)}`] : []),
     ...(d.member ? [`*会員*：${esc(d.member)}`] : []),
-    `*希望店舗*：${d.stores.map(esc).join("、")}`,
+    ...(d.areas && d.areas.length ? [`*希望エリア*：${d.areas.map(esc).join("、")}（店舗は日程調整のときにご案内）`] : []),
+    ...(d.stores.length ? [`*希望店舗*：${d.stores.map(esc).join("、")}`] : []),
     `*希望日時*：`,
     ...d.slots.map((s) => `　第${s.rank}希望　${weekday(s.date)} ${esc(s.time)}`),
-    `*教わりたいこと*：${d.worries.map(esc).join("／")}`,
+    `*教わりたいこと*：${d.worries.length ? d.worries.map(esc).join("／") : "（未記入）"}`,
   ];
   if (d.worryOther) lines.push(`　その他：${esc(d.worryOther)}`);
   lines.push(`*プロの選び方*：${esc(d.proChoice)}${d.pro ? `（希望：${esc(d.pro)}）` : ""}`);

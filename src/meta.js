@@ -46,10 +46,10 @@ export async function sendMetaLead({ env, request, campaign, data, eventId }) {
   if (!env.META_CAPI_TOKEN || !env.META_PIXEL_ID || !env.META_GRAPH_VERSION) return;
 
   const userData = {
-    em: [await sha256(normalizeEmail(data.email))],
     client_user_agent: request.headers.get("User-Agent") || undefined,
     client_ip_address: request.headers.get("CF-Connecting-IP") || undefined,
   };
+  if (data.email) userData.em = [await sha256(normalizeEmail(data.email))];
   const ph = normalizePhone(data.tel);
   if (ph) userData.ph = [await sha256(ph)];
   const fbp = cookie(request, "_fbp");

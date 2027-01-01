@@ -13,7 +13,12 @@ const unescape = (v) =>
   v.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
 const values = (re) => [...html.matchAll(re)].map((m) => unescape(m[1]));
 
-const stores = values(/name="store" value="([^"]*)"/g);
+// 希望エリア方式のページ（var AREA_STORES = {...}）なら、店舗はそこから取る
+const areaStoresMatch = html.match(/var AREA_STORES = (\{.*?\});/);
+const areaStores = areaStoresMatch ? JSON.parse(areaStoresMatch[1]) : null;
+const areas = areaStores ? values(/name="area" value="([^"]*)"/g) : [];
+const stores = areaStores ? Object.values(areaStores).flat() : values(/name="store" value="([^"]*)"/g);
+if (areaStores) for (const a of areas) if (!areaStores[a]) throw new Error(`AREA_STORES にないエリアがフォームにあります: ${a}`);
 const worries = values(/name="worry" value="([^"]*)"/g);
 const proChoices = values(/name="pro_choice" value="([^"]*)"/g);
 const members = values(/name="member" value="([^"]*)"/g);
@@ -28,6 +33,7 @@ for (const s of Object.keys(storePros)) {
 }
 
 const options = { stores, worries, times: timeValues, proChoices, members, memberOnlyStores, storePros };
+if (areaStores) Object.assign(options, { areas, areaStores });
 const path = `src/campaigns/${id}.js`;
 const src = readFileSync(path, "utf8");
 const start = src.indexOf("  options: ");

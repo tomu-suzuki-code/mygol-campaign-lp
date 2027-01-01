@@ -5,9 +5,8 @@ import c from "../src/campaigns/newyear-2027.js";
 
 const now = new Date("2026-12-20T03:00:00Z");
 const base = () => ({
-  name: "山田 太郎", tel: "090-1234-5678", email: "taro@example.com",
-  member: "会員（月額プランに登録している）",
-  stores: ["マイゴル浅草店"], date1: "2027-01-10", time1: "9:00〜11:00",
+  name: "山田 太郎", tel: "090-1234-5678",
+  areas: ["東京都"], date1: "2027-01-10", time1: "9:00〜11:00",
   date2: "", time2: "", date3: "", time3: "",
   worries: ["スイングフォームを改善したい"], worry_other: "", detail: "",
   pro_choice: "自分でレッスンプロを選びたい", pro: "山口 琢馬", agree: true, privacy: true,
@@ -21,19 +20,21 @@ test("正しい入力は通る", () => {
 test("必須が空なら止まる", () => {
   const r = validateEntry({}, c, now);
   assert.equal(r.ok, false);
-  assert.ok(r.errors.length >= 7);
+  assert.ok(r.errors.length >= 5);
 });
 test("プライバシー同意がないと止まる", () => {
   const r = validateEntry({ ...base(), privacy: false }, c, now);
   assert.deepEqual(r.errors, ["プライバシーポリシーへの同意にチェックしてください。"]);
 });
-test("リストにない店舗・時間帯は止まる", () => {
-  assert.equal(validateEntry({ ...base(), stores: ["存在しない店"] }, c, now).ok, false);
+test("リストにないエリア・時間帯は止まる", () => {
+  assert.equal(validateEntry({ ...base(), areas: ["北海道"] }, c, now).ok, false);
+  assert.equal(validateEntry({ ...base(), areas: [] }, c, now).ok, false);
   assert.equal(validateEntry({ ...base(), time1: "23:00〜24:00" }, c, now).ok, false);
   assert.equal(validateEntry({ ...base(), time1: "8:00〜10:00" }, c, now).ok, false);
 });
-test("担当外のプロは止まる", () => {
-  assert.equal(validateEntry({ ...base(), pro: "大沼 裕介" }, c, now).ok, false);
+test("選んだエリアの担当ではないプロは止まる", () => {
+  assert.equal(validateEntry({ ...base(), pro: "山本 英樹" }, c, now).ok, false);
+  assert.equal(validateEntry({ ...base(), areas: ["福岡県"], pro: "山本 英樹" }, c, now).ok, true);
 });
 test("お悩みは3つまで・その他は記入必須", () => {
   const w = c.options.worries;
@@ -57,6 +58,7 @@ test("長すぎる入力は止まる", () => {
   assert.equal(validateEntry({ ...base(), detail: "あ".repeat(1001) }, c, now).ok, false);
   assert.equal(validateEntry({ ...base(), tel: "123" }, c, now).ok, false);
   assert.equal(validateEntry({ ...base(), email: "abc" }, c, now).ok, false);
+  assert.equal(validateEntry({ ...base(), email: "" }, c, now).ok, true);
 });
 test("おまかせの場合はプロ名を無視", () => {
   const r = validateEntry({ ...base(), pro_choice: "マイゴルにお任せしたい", pro: "適当" }, c, now);
@@ -73,18 +75,13 @@ test("Meta 用の電話番号・メールの整え方", () => {
   assert.equal(isValidEventId("<script>"), false);
 });
 
-test("会員かどうかは必須", () => {
-  assert.equal(validateEntry({ ...base(), member: "" }, c, now).ok, false);
-  assert.equal(validateEntry({ ...base(), member: "たぶん会員" }, c, now).ok, false);
-  const r = validateEntry({ ...base(), member: "会員ではない（アプリだけ登録、はじめて）" }, c, now);
+test("教わりたいこと・メール・会員は任意、店舗ではなくエリアで受け付ける", () => {
+  const r = validateEntry({ ...base(), worries: [], pro_choice: "マイゴルにお任せしたい" }, c, now);
   assert.equal(r.ok, true, JSON.stringify(r.errors));
-  assert.equal(r.data.member, "会員ではない（アプリだけ登録、はじめて）");
-});
-test("会員ではない方は会員専用の店舗を選べない", () => {
-  const non = "会員ではない（アプリだけ登録、はじめて）";
-  assert.equal(c.options.memberOnlyStores.length, 7);
-  assert.equal(validateEntry({ ...base(), member: non, stores: ["マイゴルフレンジ表参道店"], pro_choice: "マイゴルにお任せしたい" }, c, now).ok, false);
-  assert.equal(validateEntry({ ...base(), stores: ["マイゴルフレンジ表参道店"], pro_choice: "マイゴルにお任せしたい" }, c, now).ok, true);
+  assert.deepEqual(r.data.areas, ["東京都"]);
+  assert.deepEqual(r.data.stores, []);
+  assert.equal(r.data.email, "");
+  assert.equal(c.options.areas.length, 8);
 });
 
 import { slackMentions } from "../src/index.js";
