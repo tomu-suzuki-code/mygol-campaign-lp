@@ -22,7 +22,7 @@ if (areaStores) for (const a of areas) if (!areaStores[a]) throw new Error(`AREA
 const worries = values(/name="worry" value="([^"]*)"/g);
 const proChoices = values(/name="pro_choice" value="([^"]*)"/g);
 const members = values(/name="member" value="([^"]*)"/g);
-const memberOnlyStores = values(/name="store" value="([^"]*)" data-member-only/g);
+const memberOnlyStores = [...new Set(values(/name="store" value="([^"]*)" data-member-only/g))];
 const timeSelect = html.match(/<select name="time1"[^>]*>([\s\S]*?)<\/select>/);
 const timeValues = timeSelect ? [...timeSelect[1].matchAll(/value="([^"]+)"/g)].map((m) => m[1]) : [];
 const storeProsMatch = html.match(/var STORE_PROS = (\{.*?\});/);

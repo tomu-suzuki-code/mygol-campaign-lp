@@ -226,6 +226,7 @@ export function buildSlackText(campaign, d, env) {
     `受付日時：${received}（日本時間）`,
     `*流入元*：${esc(sourceText(d.utm))}`,
     "",
+    ...(d.formVersion === "lite" ? ["*フォーム*：かんたん版（広告から来た方。会員かどうか・メールは未確認）"] : []),
     `*氏名*：${esc(d.name)}`,
     `*電話番号*：${esc(d.tel)}`,
     ...(d.email ? [`*メール*：${esc(d.email)}`] : []),

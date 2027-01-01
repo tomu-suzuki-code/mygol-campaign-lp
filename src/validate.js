@@ -69,6 +69,8 @@ export function validateEntry(input, campaign, now = new Date()) {
   const member = oneLine(input.member);
   const stores = [...new Set(arr(input.stores))];
   const areas = [...new Set(arr(input.areas))];
+  // かんたん版（広告から来た人向け）は areas を送ってくる。メール・会員・教わりたいことは任意
+  const lite = Array.isArray(input.areas) && Array.isArray(o.areas) && o.areas.length > 0;
   const worries = [...new Set(arr(input.worries))];
   const worryOther = oneLine(input.worry_other);
   const detail = str(input.detail);
@@ -84,20 +86,21 @@ export function validateEntry(input, campaign, now = new Date()) {
   else if (tel.length > LIMITS.tel || !/^[0-9０-９+()\-‐－ー\s]+$/.test(tel) || telDigits.length < 10 || telDigits.length > 15)
     errors.push("電話番号の形式が正しくありません。");
 
-  // メールアドレスは任意（入力されたときだけ形式を確かめる）
-  if (email && (email.length > LIMITS.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)))
+  // メールアドレス（かんたん版は任意。入力されたときだけ形式を確かめる）
+  if (!email && !lite) errors.push("メールアドレスをご入力ください。");
+  else if (email && (email.length > LIMITS.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)))
     errors.push("メールアドレスの形式が正しくありません。");
 
   // 会員かどうか（選択肢の1つ目が会員、2つ目が会員ではない）
   const members = o.members || [];
-  if (members.length) {
+  if (members.length && !lite) {
     if (!member) errors.push("マイゴルの会員かどうかをお選びください。");
     else if (!members.includes(member)) errors.push("会員かどうかの選択に誤りがあります。");
   }
   const isNonMember = members.length > 1 && member === members[1];
 
   // 希望エリア（エリア方式のとき）。プロの確認には、そのエリアの店舗を使う
-  const useAreas = Array.isArray(o.areas) && o.areas.length > 0;
+  const useAreas = lite;
   let proStores = stores;
   if (useAreas) {
     if (areas.length === 0) errors.push("希望エリアを1つ以上お選びください。");
@@ -145,8 +148,9 @@ export function validateEntry(input, campaign, now = new Date()) {
     slots.push({ rank: i, date: d, time: t });
   }
 
-  // 教わりたいこと（任意・3つまで）
-  if (worries.length > 3) errors.push("教わりたいことは3つまでお選びください。");
+  // 教わりたいこと（かんたん版は任意）・3つまで
+  if (worries.length === 0 && !lite) errors.push("教わりたいことを1つ以上お選びください。");
+  else if (worries.length > 3) errors.push("教わりたいことは3つまでお選びください。");
   else if (worries.some((w) => !o.worries.includes(w))) errors.push("教わりたいことの選択に誤りがあります。");
   if (worries.includes("その他")) {
     if (!worryOther) errors.push("「その他」の内容をご記入ください。");
@@ -180,7 +184,8 @@ export function validateEntry(input, campaign, now = new Date()) {
       name,
       tel,
       email,
-      member: members.includes(member) ? member : "",
+      member: !lite && members.includes(member) ? member : "",
+      formVersion: lite ? "lite" : "full",
       stores,
       areas: useAreas ? areas : [],
       slots,
